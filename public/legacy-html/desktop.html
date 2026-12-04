@@ -1,0 +1,349 @@
+
+<!doctype html>
+<html style="font-size: 104px;">
+<head>
+    <meta charset="utf-8">
+    <title id="J_desktopTitle">Pay Of Pi</title>
+    <meta http-equiv="cache-control" content="no-cache"/>
+    <meta content="yes" name="apple-touch-fullscreen"/>
+    <meta content="yes" name="apple-mobile-web-app-capable"/>
+    <meta content="white" name="apple-mobile-web-app-status-bar-style"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, minimal-ui"/>
+    <link
+        id="J_desktopIcon"
+        sizes="114x114"
+        rel="apple-touch-icon-precomposed"
+        href="image/favicon.png"
+    />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+    
+        html,body {
+            height: 100%;
+            width: 100%;
+            /*overflow: hidden;*/
+            background: #F3F2F2;
+            text-align: center;
+            font-family: PingFangSC-Medium;
+        }
+    
+        .backguide {
+            height: 100%;
+            width: 100%;
+        }
+    
+        .backguide .enter {
+            position: absolute;
+            height: 0.44rem;
+            width: calc(100% - 0.32rem);
+            line-height: 0.44rem;
+            background: #6d2b8a;
+            border: 0;
+            font-size: 0.18rem;
+            color: white;
+            bottom: 0.52rem;
+            left: 0.16rem;
+            border-radius: 0.02rem;
+            text-decoration: none;
+        }
+    
+        .backguide .tips {
+            margin-top: 1.29rem;
+            font-size: 0.14rem;
+            line-height: 0.2rem;
+            color: #999999;
+        }
+    
+        .backguide .icon {
+            height: 0.71rem;
+            width: 0.71rem;
+            border-radius: 0.14rem;
+        }
+    
+        .backguide .appname {
+            font-size: 0.18rem;
+            line-height: 0.25rem;
+            color: #333333;
+            margin-top: -0.14rem;
+        }
+    
+        .main {
+            color: #333;
+            text-align: center;
+        }
+    
+        .subject {
+            margin-top: .3rem;
+            font-size: 0.2rem;
+        }
+    
+        .preview {
+            margin-top: 0.36rem;
+            position: relative;
+        }
+    
+        .preview .content {
+            position: relative;
+            margin: 0 0.55rem;
+        }
+    
+        .preview .bg {
+            width: 2.5rem;
+            margin-left: 0.05rem;
+            position: relative;
+        }
+    
+        .preview .icon {
+            position: absolute;
+            display: block;
+            border-radius: 21%;
+        }
+    
+        .preview .title {
+            position: absolute;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    
+        .preview .icon.large {
+            width: 1.25rem;
+            height: 1.25rem;
+            left: 1.22rem;
+            top: .42rem
+        }
+    
+        .preview .title.large {
+            width: 1.5rem;
+            left: 1.13rem;
+            top: 1.70rem;
+            font-size: 0.17rem;
+        }
+    
+        .preview .icon.small {
+            width: 0.14rem;
+            height: 0.14rem;
+            left: 0.8rem;
+            top: 1.125rem;
+        }
+    
+        .preview .title.small {
+            width: 0.16rem;
+            left: 0.78rem;
+            top: 1.266rem;
+            font-size: 0.025rem;
+        }
+    
+        .guide-v13 {
+            /*display: none;*/
+        }
+    
+        html.ios-v13, html.ios-v13 body {
+            height: auto;
+            overflow: auto;
+        }
+    
+        .ios-v13 .preview {
+            margin: 0.36rem 0 0.32rem;
+        }
+    
+        .ios-v13 .preview .content {
+            font-size: 0;
+        }
+    
+        .ios-v13 .guide {
+            display: none;
+        }
+    
+        .ios-v13 .guide-v13 {
+            display: block;
+        }
+    
+        .guide-v13 {
+            margin: 0 0.25rem 0 0.275rem;
+            font-size: 0;
+            left: 0;
+        }
+    
+        .guide-v13 .tips {
+            font-size: .16rem;
+            color: #333333;
+            letter-spacing: 0;
+            text-align: left;
+            line-height: .225rem;
+        }
+    
+        .guide-v13 .tips label {
+            color: #1677FF;
+        }
+    
+        .guide-v13 .toolbar {
+            width: 100%;
+            margin: 0.14rem 0 0.235rem;
+        }
+    
+        .guide-v13 .toolbar .action-sheet {
+            margin-bottom: 0;
+        }
+        #W_container {
+            font-size: 14px;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+    <script type="text/javascript" charset="utf-8">
+        function getUa(){
+          let ua = navigator.userAgent;
+          let uas = ua.toLowerCase();
+          let  mobile = /mobile|tablet|ip(ad|hone|od)|android/i.test(ua) || (uas.indexOf('safari') > -1 && /Mac OS/i.test(ua) && /Macintosh/i.test(ua));
+          let android = mobile && (uas.indexOf('android') > -1 || uas.indexOf('linux') > -1) || uas.indexOf('adr') > -1;
+          let ios = mobile && !android && /Mac OS/i.test(ua);
+          let iphone = ios && uas.indexOf('iphone') > -1;
+          let ipad = ios && !iphone;
+          let wx = /MicroMessenger/i.test(ua);
+          let chrome = (/CriOS/i.test(ua) || /Chrome/i.test(ua));
+          let tiktok = mobile && /aweme/i.test(ua);
+          let weibo = mobile && /Weibo/i.test(ua);
+          let safari = ios && !chrome && !wx && !weibo && !tiktok && /Safari|Macintosh/i.test(ua);
+          let res = {
+            ua,
+            mobile,
+            android,
+            ios,
+            wx,
+            chrome,
+            iphone,
+            ipad,
+            safari,
+            tiktok,
+            weibo
+          };
+          //   return isUA && res.hasOwnProperty(isUA) ? res[isUA] : false;
+          return res;
+        }
+        function getQueryVariable(variable) {
+            var query = window.location.search.substring(1);
+            var vars = query.split("&");
+            for (var i=0;i<vars.length;i++) {
+                var pair = vars[i].split("=");
+                if(pair[0] == variable){return pair[1];}
+            }
+            return(false);
+        }
+        const datas = {
+            'zh-CN': {
+                'B_title': '你即将进入',
+                'B_enter_now': '立即进入',
+                'J_add_app_to_desk': '添加Pi应用到桌面',
+                'J_step_1': '第一步',
+                'J_click_bottom_tool': '点击此按钮',
+                'J_step_2': '第二步',
+                'J_click_add': '在弹出框中点击“添加到主屏幕”',
+                'W_container': '安卓手机请使用Chrome浏览器访问，苹果手机请使用Safari浏览器访问。',
+            },
+            'en-US': {
+                'B_title': 'You are about to enter',
+                'B_enter_now': 'Enter Now',
+                'J_add_app_to_desk': 'Add pi app to desktop',
+                'J_step_1': 'First Step',
+                'J_click_bottom_tool': 'Click this button',
+                'J_step_2': 'Second Step',
+                'J_click_add': 'Click "Add to Home Screen" in the popup',
+                'W_container': 'For Android phones, please use the Chrome browser to access, and for Apple phones, please use the Safari browser to access.',
+            },
+            'id': {
+                'B_title': 'Anda akan masuk',
+                'B_enter_now': 'Masuk Sekarang',
+                'J_add_app_to_desk': 'Tambahkan aplikasi pi ke desktop',
+                'J_step_1': 'Langkah pertama',
+                'J_click_bottom_tool': 'Klik tombol ini',
+                'J_step_2': 'Tahap kedua',
+                'J_click_add': 'Klik "Tambahkan ke Layar Beranda" di sembulan',
+                'W_container': 'Untuk ponsel Android, silakan gunakan browser Chrome untuk mengakses, dan untuk ponsel Apple, gunakan browser Safari untuk mengakses.',
+            },
+            'ko-KR': {
+                'B_title': '당신은 입력하려고합니다',
+                'B_enter_now': '지금 입력',
+                'J_add_app_to_desk': '데스크톱에 Pi 앱 추가',
+                'J_step_1': '첫 번째 단계',
+                'J_click_bottom_tool': '이 버튼을 클릭',
+                'J_step_2': '두번째 단계',
+                'J_click_add': '팝업에서 "홈 화면에 추가"를 클릭합니다',
+                'W_container': '안드로이드 폰의 경우 크롬 브라우저를 이용하여 접속하시고, 애플 폰의 경우 사파리 브라우저를 이용하여 접속하시기 바랍니다.',
+            },
+        }
+    </script>
+    
+</head>
+<body>
+    <div id="B_container" class="backguide" style="display: none;">
+        <div id="B_title" class="tips">你即将进入</div>
+        <img id="B_icon" class="icon" src="image/favicon.png" />
+        <div id="B_appname" class="appname">Pay Of Pi</div>
+        <a id="B_enter_now" class="enter" href="pi://payofpi.click">立即进入</a>
+    </div>
+    <div class="main" id="J_container" style="display: none;">
+        <div id="J_add_app_to_desk" class="subject" data-language="string-0">添加服务到桌面</div>
+        <div class="preview">
+            <div class="content">
+                <img class="bg" src="https://gw.alipayobjects.com/zos/rmsportal/ceOiTFtaubdHkhSrNfPj.jpg">
+                <img id="J_iconsmall" class="icon small" src="image/favicon.png">
+                <img id="J_iconlarge" class="icon large" src="image/favicon.png">
+                <div id="J_appname" class="title large">Pay Of Pi</div>
+            </div>
+        </div>
+        <div class="guide-v13">
+            <p class="tips">
+                <label id="J_step_1" data-language="string-1">第一步</label>
+                <span id="J_click_bottom_tool" data-language="string-2">：点击此按钮</span>
+            </p>
+            <img class="toolbar" id="J_step_1_img_ios" style="display:none;" src="https://gw.alipayobjects.com/mdn/rms_b17773/afts/img/A*x5gFQIzsNm8AAAAAAAAAAAAAARQnAQ"/>
+            <img class="toolbar" id="J_step_1_img_android" style="display:none;" src="image/favicon.png"/>
+            <p class="tips">
+                <label id="J_step_2" data-language="string-3">第二步</label>
+                <span id="J_click_add" data-language="string-4">：在弹出框中点击“添加到主屏幕”</span>
+            </p>
+            <img data-language="img-0" id="J_step_2_img_ios" style="display:none;" class="toolbar action-sheet" src="https://gw.alipayobjects.com/mdn/rms_b17773/afts/img/A*8h3WTaVxiAAAAAAAAAAAAAAAARQnAQ"/>
+            <img data-language="img-0" id="J_step_2_img_android" style="display:none;" class="toolbar action-sheet" src="image/favicon.png"/>
+        </div>
+    </div>
+    <div class="main" id="W_container" style="display: none;">
+        安卓手机请使用Chrome浏览器访问，苹果手机请使用Safari浏览器访问。
+    </div>
+    <script type="text/javascript" charset="utf-8">
+        
+        const data = datas[getQueryVariable('locale')] || datas['en-US'];
+        for (let key of Object.keys(data)) {
+            // console.log(key + ': ', document.getElementById(key));
+            document.getElementById(key).textContent = data[key];
+        }
+    
+        const UA = getUa();
+        if (UA.mobile === false || (!UA.ios && !UA.android) || ((UA.ios && !UA.safari) || (UA.android && !UA.chrome))) {
+            document.getElementById('W_container').style.display = 'block';
+        } else {
+            if (UA.android) {
+                document.getElementById('J_step_1_img_android').style.display = 'block';
+                document.getElementById('J_step_2_img_android').style.display = 'block';
+            } else {
+                
+                document.getElementById('J_step_1_img_ios').style.display = 'block';
+                document.getElementById('J_step_2_img_ios').style.display = 'block';
+            }
+            function isStandalone() {
+                return window.navigator.standalone || (window.matchMedia('(display-mode: fullscreen)').matches)||(window.matchMedia('(display-mode: standalone)').matches);
+            }
+            if (isStandalone()) {
+                document.getElementById('B_container').style.display = 'block';
+                window.location.href = 'pi://payofpi.click';
+            } else {
+                document.getElementById('J_container').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

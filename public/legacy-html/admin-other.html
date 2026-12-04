@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duyệt Thanh Toán - Admin</title>
+  <script src="secure/admin4525.js"></script>
+  <script src="secure/lang.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding-bottom: 80px; /* Để chừa khoảng cho footer cố định */
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+     
+    header img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .boddy {
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+    .username {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 5px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    tr.clickable { cursor: pointer; }
+
+    th {
+      background-color: #f9fafc;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    .approve {
+      background-color: #00c853;
+      color: white;
+    }
+
+    .reject {
+      background-color: yellow;
+      color: white;
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <img src="payheader.jpg" alt="Click To Pay" />
+  </header>
+  <div id="username" style="display:none;"></div>
+  <div class="boddy">
+    <h2>📋 Các giao dịch chờ duyệt</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Usename</th>
+          <th>Phone</th>
+          <th>Code</th>
+          <th>VNĐ</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="paymentTable">
+        <tr><td colspan="6" style="text-align:center;">🔄 Đang tải...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Popup xem ảnh -->
+  <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.8); text-align:center; z-index:9999;">
+    <span onclick="closeImage()" 
+      style="color:red; position:absolute; top:35px; right:50px; font-size:30px; cursor:pointer;">&times;</span>
+    <img id="modalImg" src="" style="max-width:90%; max-height:90%; margin-top:40px;">
+  </div>
+<script>
+    async function loadPayments() {
+      const res = await fetch("/wallet-backend-v2/api/admin/pending-other");
+      const data = await res.json();
+
+      const tbody = document.getElementById("paymentTable");
+      tbody.innerHTML = "";
+
+      if (!data.length) {
+        tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>✅ Không có giao dịch chờ duyệt.</td></tr>";
+        return;
+      }
+
+      data.forEach(item => {
+        const row = document.createElement("tr");
+        row.classList.add("clickable");
+
+        row.innerHTML = `
+          <td>${item.username}</td>
+          <td>${item.phone}</td>
+          <td>${item.customer_code}</td>
+          <td>${item.vnd_amount.toLocaleString()}₫</td>
+          <td>${new Date(item.created_at).toLocaleString("vi-VN")}</td>
+          <td>
+            <button class="btn approve" onclick="event.stopPropagation(); approve('${item.payment_id}')">✅</button>
+            <button class="btn reject" onclick="event.stopPropagation(); reject('${item.payment_id}')">❌</button>
+          </td>
+        `;
+
+        // 👇 Bấm vào cả hàng để xem ảnh (nếu có)
+        row.addEventListener("click", () => {
+          if (item.image_url) {
+            showImage(item.image_url);
+          } else {
+            alert("❌ Giao dịch này không có ảnh hóa đơn.");
+          }
+        });
+
+        tbody.appendChild(row);
+      });
+    }
+
+    function showImage(url) {
+      document.getElementById("modalImg").src = url;
+      document.getElementById("imageModal").style.display = "block";
+    }
+
+    function closeImage() {
+      document.getElementById("imageModal").style.display = "none";
+    }
+
+    async function approve(paymentId) {
+      if (!confirm("✅ Bạn muốn duyệt giao dịch này?")) return;
+      await fetch("/wallet-backend-v2/api/admin/approve-other", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentId })
+      });
+      loadPayments();
+    }
+
+    async function reject(paymentId) {
+      if (!confirm("⚠️ Bạn chắc chắn muốn từ chối giao dịch này?")) return;
+      await fetch("/wallet-backend-v2/api/admin/reject-other", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentId })
+      });
+      loadPayments();
+    }
+
+    loadPayments();
+  </script>
+    <!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

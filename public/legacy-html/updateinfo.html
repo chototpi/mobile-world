@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cập nhật thông tin</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="secure/pisdk.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      padding: 0px 0px;
+      margin: 0;
+      text-align: center;
+    }
+    .bodyy {
+      font-family: Arial;
+      padding: 18px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h2 {
+      color: #6898b3;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 90%;
+      padding: 1px;
+      font-size: 16px;
+      margin-left: 20px;
+    }
+    .input-group input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+    }
+	.input-group select {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+    }
+    .toggle-password {
+      margin-left: 8px;
+      white-space: nowrap;
+      color: #7b2cbf;
+      font-size: 14px;
+      cursor: pointer;
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 14px;
+      color: #6a1b9a;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      width: fit-content;
+      margin: 10px auto;
+      background-color: #6898b3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: block;
+    }
+    button:hover {
+      background-color: #6898b3;
+    }
+    #notice {
+      color: red;
+      font-weight: bold;
+      margin-top: 0px;
+    }
+   .suggestions {
+      position: absolute;
+      top: 105%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 1000;
+      display: none;
+    }
+    .suggestions div {
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .suggestions div:hover {
+      background: #f0f0ff;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <img src="payheader.jpg" 
+       alt="Pay of Pi Network" 
+       style="max-width: 100%; height: auto;" />
+</header>
+<div class="bodyy">
+<h2 data-i18n="update_info_title">Cập nhật thông tin tài khoản</h2>
+
+<p id="notice" style="display:none; color:red;"></p>
+
+<!-- Form cập nhật bảo mật -->
+<form id="security-form" style="display:none;">
+  <div class="bodyy">
+    <p>
+      <span data-i18n="username_label">Tên người dùng:</span>
+      <strong id="username">...</strong>
+    </p>
+    <p style="color: red; font-weight: bold;" data-i18n="important_notice">
+      Quan trọng: Bạn cần gửi chính xác thông tin để có thể nhận mã otp khi thực hiện giao dịch.
+    </p>
+  </div>
+  
+  <div class="input-group">
+    <select id="countryInput" required>
+        <option value="" data-i18n="placeholder_country">--Chọn quốc gia--</option>
+    </select>
+  </div><br>
+
+  <div class="input-group">
+    <input type="text" id="name" placeholder="Họ và tên" data-i18n-placeholder="placeholder_name_info" required>
+  </div><br>
+
+  <div class="input-group">
+    <input type="tel" id="phone_number" placeholder="Số điện thoại" data-i18n-placeholder="placeholder_phone_info" required>
+  </div><br>
+
+  <div class="input-group">
+    <input type="email" id="email" placeholder="Email" data-i18n-placeholder="placeholder_email" required>
+  </div><br>
+  
+  <button type="button" onclick="saveSecurity()" data-i18n="btn_save">Lưu thông tin</button>
+</form>
+</div>
+<br><br><br><br>
+<!-- Modal thành công -->
+<div id="successModal" style="display:none; position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
+  background: white; border: 2px solid #4CAF50; padding: 20px 30px; border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2); z-index: 999;">
+  <p style="color: #4CAF50; font-weight: bold;" data-i18n="update_success">Cập nhật thành công!</p>
+  <button onclick="window.location.href='account-info.html'" style="margin-top: 10px; padding: 6px 12px;" data-i18n="btn_exit">Thoát</button>
+</div>
+<script>
+(function() {
+  // ⚙️ Hàm hiển thị form
+  function showSecurityForm() {
+    const piUsername = localStorage.getItem("username");
+    const uid = localStorage.getItem("uid");
+    const accessToken = localStorage.getItem("accessToken");
+    const form = document.getElementById("security-form");
+    const message = document.getElementById("notice");
+
+    console.log("🔍 Kiểm tra thông tin đăng nhập:", { piUsername, uid, accessToken });
+
+    // ✅ Nếu có đủ thông tin đăng nhập
+    if (piUsername && uid && accessToken) {
+      form.style.display = "block";
+      message.style.display = "none";
+      document.getElementById("username").innerText = piUsername;
+    } 
+    // ❌ Nếu thiếu thông tin
+    else {
+      form.style.display = "none";
+      message.style.display = "block";
+      message.innerText = (window.t ? t("update_info_notice") : "⚠️ Vui lòng đăng nhập để cập nhật thông tin.");
+    }
+  }
+
+  // ✅ Gắn callback để gọi lại khi ngôn ngữ sẵn sàng
+  window.onLanguageLoaded = showSecurityForm;
+
+  // ✅ Dự phòng nếu callback không được gọi
+  document.addEventListener("DOMContentLoaded", () => {
+    // Chờ 1 giây để localStorage sẵn sàng
+    setTimeout(() => {
+      const form = document.getElementById("security-form");
+      // form vẫn bị ẩn thì mới ép hiển thị
+      if (form && (form.style.display === "" || form.style.display === "none")) {
+        console.warn("⚠️ onLanguageLoaded chưa được gọi → ép khởi động hiển thị form...");
+        showSecurityForm();
+      }
+    }, 1000);
+  });
+})();
+</script>
+<script>
+// ✅ Gửi thông tin cập nhật
+function saveSecurity() {
+  const name = document.getElementById("name").value.trim();
+  const phone_number = document.getElementById("phone_number").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const country = document.getElementById("countryInput").value.trim();
+  const username = localStorage.getItem("username");
+  const uid = localStorage.getItem("uid");
+  const message = document.getElementById("notice");
+  const accessToken = localStorage.getItem("accessToken");
+
+  if (!username || !uid || !accessToken) {
+    message.style.display = "block";
+    message.innerText = window.t ? t("pi_account_error") : "⚠️ Phiên đăng nhập quá hạn, vui lòng đăng nhập lại.";
+    return;
+  }
+
+  if (!country || !name || !phone_number || !email) {
+    message.style.display = "block";
+    message.innerText = window.t ? t("please_update_info") : "⚠️ Vui lòng nhập đầy đủ thông tin.";
+    return;
+  }
+
+  fetch("/wallet-backend-v2/api/security", {
+    method: "POST",
+    headers: {
+		"Content-Type": "application/json"
+	},
+	body: JSON.stringify({
+		username,
+		uid,
+		accessToken,
+		name,
+		phone_number,
+		email,
+		country
+	})
+  })
+  .then(async res => {
+	const data = await res.json().catch(() => ({}));
+
+	if (!res.ok || !data.success) {
+		throw new Error(
+			data.error || data.message || `Lỗi HTTP ${res.status}`
+		);
+	}
+
+	document.getElementById("successModal").style.display = "block";
+  })
+  .catch(err => {
+	console.error("❌ Lỗi lưu thông tin:", err);
+
+	message.style.display = "block";
+	message.innerText = "❌ " + err.message;
+  });
+}
+</script>
+
+<script>
+const countries = [
+    "Vietnam", "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
+    "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+    "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus",
+    "Belgium", "Belize", "Benin", "Bhutan", "Bolivia",
+    "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei",
+    "Bulgaria", "Cambodia", "Cameroon", "Canada", "Chile",
+    "China", "Colombia", "Costa Rica", "Croatia", "Cuba",
+    "Cyprus", "Czech Republic", "Denmark", "Dominican Republic",
+    "Ecuador", "Egypt", "El Salvador", "Estonia", "Ethiopia",
+    "Finland", "France", "Georgia", "Germany", "Ghana", "Greece",
+    "Guatemala", "Honduras", "Hong Kong", "Hungary", "Iceland",
+    "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel",
+    "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya",
+    "Korea, South", "Kuwait", "Kyrgyzstan", "Laos", "Latvia",
+    "Lebanon", "Lithuania", "Luxembourg", "Madagascar", "Malaysia",
+    "Maldives", "Mali", "Malta", "Mexico", "Moldova", "Monaco",
+    "Mongolia", "Morocco", "Mozambique", "Myanmar", "Namibia",
+    "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger",
+    "Nigeria", "North Macedonia", "Norway", "Oman", "Pakistan",
+    "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines",
+    "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda",
+    "Saudi Arabia", "Senegal", "Serbia", "Singapore", "Slovakia",
+    "Slovenia", "South Africa", "Spain", "Sri Lanka", "Sudan",
+    "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan",
+    "Tanzania", "Thailand", "Tunisia", "Turkey", "Uganda",
+    "Ukraine", "United Arab Emirates", "United Kingdom",
+    "United States", "Uruguay", "Uzbekistan", "Venezuela",
+    "Yemen", "Zambia", "Zimbabwe"
+];
+
+const countrySelect = document.getElementById("countryInput");
+
+countries.forEach(country => {
+    const option = document.createElement("option");
+    option.value = country;
+    option.textContent = country;
+
+    countrySelect.appendChild(option);
+});
+</script>
+<script src="secure/lang.js"></script>
+
+<!-- Footer tải động -->
+<div id="footer"></div>
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("footer").innerHTML = html;
+    });
+</script>
+</body>
+</html>

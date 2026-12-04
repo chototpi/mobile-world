@@ -1,0 +1,25 @@
+  let username = localStorage.getItem("username") || "";
+  let uid = localStorage.getItem("uid") || "";
+
+  // Nếu chưa có uid / username thì authenticate
+  if (!username || !uid) {
+    const scopes = ["username", "payments"];
+
+    Pi.authenticate(scopes, () => {})
+      .then(auth => {
+        if (!auth || !auth.user) return;
+
+        const username = auth.user.username;
+        const uid = auth.user.uid;
+        const accessToken = auth.accessToken;
+
+        localStorage.setItem("username", username);
+        localStorage.setItem("uid", uid);
+        localStorage.setItem("accessToken", accessToken);
+
+        console.log("✅ Đăng nhập thành công !");
+      })
+      .catch(err => {
+        console.error("❌ Auth error:", err);
+      });
+  }

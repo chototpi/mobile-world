@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xác minh danh tính (KYC) | Pay Of Pi</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #f8f5ff;
+    margin: 0;
+    padding: 0px;
+    color: #333;
+  }
+  h2 { text-align: center; color: #6c2bd9; }
+  h3 { text-align: center; color: #6c2bd9; }
+  form {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 520px;
+    margin: 20px auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  label {
+        margin-top: 12px;
+        display: block;
+        font-weight: 500;
+    }
+
+input,
+    select {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fafafa;
+        box-sizing: border-box;
+    }
+
+    input[type="tel"] {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fafafa;
+        box-sizing: border-box;
+    }
+
+select:focus,
+input[type="text"]:focus {
+  border-color: #ffcc00;
+  outline: none;
+  background-color: #fff;
+}
+  .photo-box {
+    margin-top: 10px;
+    text-align: center;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background: #fafafa;
+  }
+  .photo-box img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 6px;
+    margin-top: 10px;
+    object-fit: cover;
+  }
+  button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+  button:hover { background: #7c3aed; }
+
+  /* ====== POPUP CAMERA ====== */
+#cameraPopup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;          /* toàn bộ chiều rộng viewport */
+  height: 100vh;         /* toàn bộ chiều cao màn hình */
+  background: rgba(0,0,0,0.9);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9999;
+  overflow: hidden;       /* tránh tràn nội dung */
+}
+
+/* Tiêu đề popup */
+#cameraTitle {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Khung video và canvas hiển thị vừa khung */
+#video, #canvas {
+  width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;  /* Giữ nguyên tỷ lệ */
+  background: #000;
+  border-radius: 8px;
+}
+
+/* Thanh nút điều khiển bên dưới */
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  position: sticky;
+  bottom: 0;
+}
+
+/* Nút bấm chụp, đóng, dùng ảnh */
+.camera-controls button {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+#btnCapture { background: #4caf50; }   /* Nút chụp */
+#btnUse { background: #2196f3; }       /* Nút dùng ảnh */
+#btnRetake { background: #ff9800; }    /* Nút chụp lại */
+#btnClose { background: #f44336; }     /* Nút đóng */
+
+.suggestions {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+}
+
+.suggestions div {
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.suggestions div:hover {
+  background: #f0f0ff;
+}
+</style>
+</head>
+<body>
+<header>
+    <img src="payheader.jpg"
+       alt="Pay of Pi Network"
+       style="max-width: 100%; height: auto;" />
+</header>
+<div style="padding:16px;">
+    <h2 data-i18n="title_kyc">XÁC MINH KYC</h2>
+
+    <form id="kycForm">
+        <h3 data-i18n="section_info">1. ĐIỀN THÔNG TIN</h3>
+
+        <label data-i18n="label_fullname">Họ và tên</label>
+        <input type="text" id="full_name" placeholder="Nhập họ và tên đầy đủ" data-i18n-placeholder="placeholder_fullname" required>
+
+        <label data-i18n="label_birth">Ngày sinh</label>
+        <input type="date" id="birth_date" required>
+        <!--
+        <label data-i18n="label_phone">Số điện thoại</label>
+        <input type="tel" id="phone" placeholder="VD: 0912345678" data-i18n-placeholder="placeholder_phone" required>
+
+        <label data-i18n="label_email">Địa chỉ email</label>
+        <input type="text" id="email" placeholder="VD: yourmail@mail.com" data-i18n-placeholder="placeholder_email" required>
+        -->
+        <div class="input-group" style="position: relative;">
+            <label data-i18n="label_country">Quốc gia</label>
+            <input type="text" id="countryInput" placeholder="Nhập tên quốc gia..." data-i18n-placeholder="placeholder_country" required>
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <label data-i18n="label_address">Địa chỉ cư trú</label>
+        <input type="text" id="address" placeholder="Nhập địa chỉ cư trú hiện tại" data-i18n-placeholder="placeholder_address" required>
+
+        <label data-i18n="label_id_type">Loại giấy tờ</label>
+        <select id="id_type" required>
+      <option value="" data-i18n="option_select_id">--Chọn loại ID--</option>
+      <option value="CCCD" data-i18n="option_cccd">Căn cước công dân (CCCD)</option>
+      <option value="DRIVER" data-i18n="option_driver">Bằng lái xe</option>
+      <option value="PASSPORT" data-i18n="option_passport">Hộ chiếu</option>
+    </select>
+
+        <label data-i18n="label_id_number">Số giấy tờ</label>
+        <input type="text" id="id_number" placeholder="Nhập số CCCD / GPLX / Hộ chiếu" data-i18n-placeholder="placeholder_id_number" required>
+
+        <label data-i18n="label_id_expiry">Ngày hết hạn giấy tờ</label>
+        <input type="date" id="id_expiry" required>
+
+        <hr>
+        <h3 data-i18n="section_photo">2. CHỤP ẢNH</h3>
+
+        <div class="photo-box">
+            <p data-i18n="photo_front">MẶT TRƯỚC GIẤY TỜ</p>
+            <button type="button" onclick="openCamera('front')" data-i18n="btn_capture">📷 Chụp ảnh</button>
+            <img id="preview-front" style="display:none;">
+        </div>
+
+        <div class="photo-box">
+            <p data-i18n="photo_back">MẶT SAU GIẤY TỜ</p>
+            <button type="button" onclick="openCamera('back')" data-i18n="btn_capture">📷 Chụp ảnh</button>
+            <img id="preview-back" style="display:none;">
+        </div>
+
+        <div class="photo-box">
+            <p data-i18n="photo_selfie">ẢNH SELFIE CẦM GIẤY TỜ</p>
+            <button type="button" onclick="openCamera('selfie')" data-i18n="btn_capture">📷 Chụp ảnh</button>
+            <img id="preview-selfie" style="display:none;">
+        </div>
+
+    <hr>
+    <h3 data-i18n="section_confirm">3. XÁC NHẬN VÀ GỬI</h3>
+    <button id="submitKYCBtn" type="button" onclick="submitKYC()" data-i18n="btn_submit" style="font-size:14px;">🚀 GỬI XÁC MINH KYC</button>
+  </form>
+</div>
+<br><br><br><br>
+<!-- Popup camera -->
+<div id="cameraPopup">
+  <div id="cameraTitle" data-i18n="popup_camera_title">📷 Chụp ảnh</div>
+
+  <video id="video" autoplay playsinline></video>
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <!-- Thanh điều khiển -->
+  <div class="camera-controls">
+    <button id="btnCapture" data-i18n="btn_capture">Chụp</button>
+    <button id="btnRetake" style="display:none;" data-i18n="btn_retake">Chụp lại</button>
+    <button id="btnUse" style="display:none;" data-i18n="btn_use">Dùng ảnh</button>
+    <button id="btnClose" data-i18n="btn_close">Đóng</button>
+  </div>
+</div>
+<script>
+const countries = [
+  "Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia",
+  "Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+  "Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina",
+  "Botswana","Brazil","Brunei","Bulgaria","Cambodia","Cameroon","Canada","Chile",
+  "China","Colombia","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic",
+  "Denmark","Dominican Republic","Ecuador","Egypt","El Salvador","Estonia","Ethiopia",
+  "Finland","France","Georgia","Germany","Ghana","Greece","Guatemala","Honduras",
+  "Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland",
+  "Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Korea, South",
+  "Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lithuania","Luxembourg",
+  "Madagascar","Malaysia","Maldives","Mali","Malta","Mexico","Moldova","Monaco",
+  "Mongolia","Morocco","Mozambique","Myanmar","Namibia","Nepal","Netherlands",
+  "New Zealand","Nicaragua","Niger","Nigeria","North Macedonia","Norway","Oman",
+  "Pakistan","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland",
+  "Portugal","Qatar","Romania","Russia","Rwanda","Saudi Arabia","Senegal","Serbia",
+  "Singapore","Slovakia","Slovenia","South Africa","Spain","Sri Lanka","Sudan",
+  "Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand",
+  "Tunisia","Turkey","Uganda","Ukraine","United Arab Emirates","United Kingdom",
+  "United States","Uruguay","Uzbekistan","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+const input = document.getElementById("countryInput");
+const suggestions = document.getElementById("suggestions");
+
+// Gợi ý khi nhập
+input.addEventListener("input", function () {
+  const value = this.value.toLowerCase();
+  suggestions.innerHTML = "";
+
+  if (!value) {
+    suggestions.style.display = "none";
+    return;
+  }
+
+  const filtered = countries.filter(c => c.toLowerCase().includes(value));
+
+  if (filtered.length === 0) {
+    suggestions.style.display = "none";
+    return;
+  }
+
+  filtered.forEach(c => {
+    const div = document.createElement("div");
+    div.textContent = c;
+    div.addEventListener("click", () => {
+      input.value = c;
+      suggestions.innerHTML = "";
+      suggestions.style.display = "none";
+    });
+    suggestions.appendChild(div);
+  });
+
+  suggestions.style.display = "block";
+});
+
+//  ❌ Không cho rời input nếu không phải quốc gia hợp lệ
+input.addEventListener("blur", () => {
+  const value = input.value.trim();
+  if (value && !countries.includes(value)) {
+    input.value = ""; // tự reset
+  }
+});
+
+//  ❌ Chặn submit nếu quốc gia không hợp lệ
+document.querySelector("form").addEventListener("submit", (e) => {
+  const value = input.value.trim();
+  if (!countries.includes(value)) {
+    e.preventDefault();
+    alert("⚠️ Quốc gia không hợp lệ. Vui lòng chọn từ danh sách.");
+  }
+});
+
+// Ẩn popup khi click ngoài
+document.addEventListener("click", function (e) {
+  if (!document.querySelector(".input-group").contains(e.target)) {
+    suggestions.style.display = "none";
+  }
+});
+</script>
+<script src="/secure/jsgoc/verifyuser.js"></script>
+<script src="/secure/lang.js"></script>
+<!-- Footer (tải động) -->
+<div id="footer"></div>
+<script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+</script>
+</body>
+</html>

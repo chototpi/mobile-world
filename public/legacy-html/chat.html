@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Pay of Pi</title>  	
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+        }
+
+        .chat-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f7f7f7;
+        }
+
+        .message {
+            margin: 5px 10px 16px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: #bccfd1;
+            color: #2d3436;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            background: #dfe6e9;
+            color: #2d3436;
+            margin-right: auto;
+        }
+
+        .chat-input-bar {
+            position: fixed;
+            bottom: 70px;
+            /* ngay trên footer */
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid #ddd;
+            display: flex;
+            padding: 8px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+            z-index: 999;
+        }
+
+        .chat-input-bar input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            /* ✅ tránh zoom iOS */
+
+            border-radius: 6px;
+            margin-right: 8px;
+            width: 100%;
+
+            box-sizing: border-box;
+            border: 1px solid transparent;
+
+            outline: none;
+        }
+
+        .chat-input-bar button {
+            padding: 10px 16px;
+            font-size: 14px;
+            border: none;
+            background: #6c5ce7;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 998;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer a {
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .footer img {
+            width: 24px;
+            height: 24px;
+            display: block;
+            margin: 0 auto 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <img src="payheader.jpg" alt="Payofpi" style="max-width: 100%; height: auto;" />
+    </header>
+
+    <!-- Chat messages -->
+    <div class="chat-wrapper">
+  <div id="chat-messages" class="chat-messages">
+    <div class="message bot"><span data-i18n="chat_hello">Xin chào </span><span id="username"></span> 👋 !</div>
+    <div class="message bot" >
+      <span data-i18n="chat_intro">
+      Tôi là trợ lý ảo của Pay Of Pi. Chức năng Trợ lý ảo hiện đang xây dựng. 
+      Để được hỗ trợ nhanh hơn hãy tham gia kênh telegram của chúng tôi theo liên kết 
+      </span>
+      <a href="https://t.me/payofpi" target="_blank">https://t.me/payofpi</a>
+    </div>
+  </div>
+  <br><br><br><br><br><br><br>
+</div>
+
+<!-- Chat input -->
+<div class="chat-input-bar">
+  <input id="chat-input" type="text" data-i18n-placeholder="chat_placeholder" placeholder="Nhập tin nhắn..." />
+  <button id="send-btn" data-i18n="chat_send">Gửi</button>
+</div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="/index.html" style="text-align: center; text-decoration: none; color: #333; font-size: 13px;">
+	    <img src="/home.png" alt="home" style="width:24px; height:24px; display:block; margin:0 auto 6px;">
+	    <div data-i18n="footer_home"">Trang chủ</div>
+	  </a>
+	
+	  <a href="/pifind/pifind.html" style="text-align: center; text-decoration: none; color: #333; font-size: 13px;">
+	    <img src="/image/pifind.svg" alt="pifind" style="width:22px; height:24px; display:block; margin:0 auto 6px;">
+	    <div data-i18n="footer_pifind">Pi find</div>
+	  </a>
+	
+	  <a href="/assets.html" style="text-align: center; text-decoration: none; color: #333; font-size: 13px;">
+	    <img src="/asset.png" alt="asset" style="width:24px; height:24px; display:block; margin:0 auto 6px;">
+	    <div data-i18n="footer_asset">Tài sản</div>
+	  </a>
+	
+	  <a href="/chat.html" style="text-align: center; text-decoration: none; color: #333; font-size: 13px;">
+	    <img src="/chat.png" alt="chat" style="width:24px; height:24px; display:block; margin:0 auto 6px;">
+	    <div data-i18n="footer_speech">Trò chuyện</div>
+	  </a>
+	
+	  <a href="/me.html" style="text-align: center; text-decoration: none; color: #333; font-size: 13px;">
+	    <img src="/account.png" alt="account" style="width:24px; height:24px; display:block; margin:0 auto 6px;">
+	    <div data-i18n="footer_account">Của tôi</div>
+	  </a>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const displayEl = document.getElementById("username");
+    const linked = localStorage.getItem("linked-username");
+    const pi = localStorage.getItem("username");
+
+    displayEl.innerText = linked || pi || "Ẩn danh";
+  });
+  </script>
+  <script>
+    const messages = document.getElementById("chat-messages");
+    const input = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function appendMessage(text, cls) {
+      const el = document.createElement("div");
+      el.className = `message ${cls}`;
+      el.innerText = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      input.value = "";
+      setTimeout(() => appendMessage("" + text, "bot"), 600);
+    });
+
+    input.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendBtn.click();
+    });
+  </script>
+  <script src="secure/lang.js"></script>
+</body>
+</html>

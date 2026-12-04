@@ -1,0 +1,135 @@
+<style>
+    #lang-modal {
+        display: none;
+        position: absolute;
+        top: 125px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 300px;
+        background-color: #e3f1fa;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        font-family: Arial, sans-serif;
+        z-index: 9999;
+        overflow: hidden;
+    }
+
+    .tab-buttons {
+        display: flex;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tab-buttons button {
+        flex: 1;
+        padding: 10px;
+        background: #eee;
+        border: none;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .tab-buttons button.active {
+        background: #89ccf5;
+        color: white;
+    }
+
+    .tab-content {
+        display: none;
+        padding: 10px;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    ul.menu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    ul.menu-list li {
+        padding: 8px;
+        margin: 4px 0;
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        transition: background-color 0.2s;
+        font-size: 14px;
+    }
+
+    ul.menu-list li:hover {
+        background-color: #eee;
+    }
+
+    ul.menu-list li.selected {
+        background-color: #89ccf5;
+        color: white;
+        border-color: #89ccf5;
+    }
+
+    #btn-save-lang {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #89ccf5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #btn-save-country {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #89ccf5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+<div id="lang-modal">
+    <div class="tab-buttons">
+        <button id="tab-lang" class="active" data-i18n="language">🔤 Language</button>
+        <button id="tab-country" data-i18n="quocgia">🌎 Country</button>
+    </div>
+
+    <div id="lang-content" class="tab-content active">
+        <ul class="menu-list" id="lang-list">
+            <li data-lang="en">🇺🇸 English</li>
+            <li data-lang="vi">🇻🇳 Tiếng Việt</li>
+            <li data-lang="id">🇮🇩 Bahasa Indonesia</li>
+            <li data-lang="ms">🇲🇾 Bahasa Melayu</li>
+            <li data-lang="zh">🇨🇳 中文</li>
+            <li data-lang="ko">🇰🇷 한국어</li>
+            <li data-lang="jp">🇯🇵 日本語</li>
+            <li data-lang="hi">🇮🇳 हिंदी</li>
+        </ul>
+        <button id="btn-save-lang">OK</button>
+    </div>
+
+    <div id="country-content" class="tab-content">
+        <ul class="menu-list" id="country-list">
+            <li data-country="United States">🇺🇸 United States</li>
+            <li data-country="Việt Nam">🇻🇳 Việt Nam</li>
+            <li data-country="China">🇨🇳 China</li>
+            <li data-country="Japan">🇯🇵 Japan</li>
+            <li data-country="Korea">🇰🇷 Korea</li> 
+            <li data-country="India">🇮🇳 India</li>          
+            <li data-country="Nigeria">🇳🇬 Nigeria</li>
+            <li data-country="Philippines">🇵🇭 Philippines</li>
+            <li data-country="Indonesia">🇮🇩 Indonesia</li>
+            <li data-country="Malaysia">🇲🇾 Malaysia</li>
+        </ul>
+        <button id="btn-save-country">OK</button>
+    </div>
+</div>

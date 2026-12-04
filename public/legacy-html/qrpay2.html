@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nạp Tiền - Pi Payment</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    Pi.init({version: "2.0", sandbox: false});
+  </script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f9fc;
+      padding: 0px;
+      margin: 0px;
+      color: #333;
+    }
+
+    .bodyy {
+      background: #f7f9fc;
+      padding: 12px;
+    }
+
+    .section {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      border: 1px solid #e0e6ed;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    label {
+      margin-top: 12px;
+      display: block;
+      font-weight: 500;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+      box-sizing: border-box;
+    }
+
+    input[type="tel"] {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+      box-sizing: border-box;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: #ffcc00;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .price-info {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #007f00;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: block;
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #ffce00, #ffd633);
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #ffd633, #ffe066);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .countdown {
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 11px;
+      /* 👈 Giảm cỡ chữ toàn bảng */
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+    }
+
+    .history-table thead tr {
+      background: #fafafa;
+    }
+
+/* POPUP CAMERA (sửa) */
+#qrPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;   /* bắt đầu từ trên để dễ canh bằng padding-top */
+  padding-top: 110px;             /* <-- đẩy nội dung xuống để nhìn thoáng, tăng để đưa vùng quét lên cao hơn */
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Canvas / video nền */
+#qrPopup canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;                 /* phủ toàn màn hình nhưng không dịch bằng negative top */
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Khung quét (scan-region) nằm trên canvas, căn giữa */
+.scan-region {
+  width: 330px;
+  height: 330px;
+  border: 2px solid #00ff00;
+  border-radius: 16px;
+  position: relative;
+  z-index: 3;                    /* trên canvas */
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.6); /* tối mờ background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nếu muốn đưa vùng quét lên cao hơn nữa, tăng negative translateY */
+.scan-region.shift-up {
+  transform: translateY(-200px); /* tăng số âm để đẩy lên cao */
+}
+
+/* Controls ở dưới nhưng đảm bảo không bị canvas che */
+.scan-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.qrbtn { width: 38%; margin: 10px 10px 0 10px; background: #6c5ce7; color: #fff; padding: 8px; border: none; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 600; margin-bottom: 110px; transition: 0.2s; }
+.qrbtn:active { transform: scale(0.98); }
+.qrbtn.close { background: #6c5ce7; margin-top: 10px; }
+
+/* Bao ngoài để căn giữa */
+.qr-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Nút */
+.qr-btn {
+    display: flex;
+    flex-direction: column; /* ảnh trên, chữ dưới */
+    align-items: center;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+/* Ảnh */
+.qr-btn img {
+    width: 90px;   /* bạn đổi tùy ý */
+    height: 90px;
+    margin-bottom: 8px; 
+    transition: 0.2s;
+}
+
+/* Chữ */
+.qr-btn span {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Hiệu ứng hover */
+.qr-btn:hover img {
+    transform: scale(1.1);
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+
+<body>
+<!-- Popup xem ảnh -->
+<div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.8); text-align:center; z-index:9999;">
+  <span onclick="closeImage()" 
+    style="color:red; position:absolute; top:35px; right:50px; font-size:30px; cursor:pointer;">&times;</span>
+  <img id="modalImg" src="" style="max-width:90%; max-height:90%; margin-top:40px;">
+</div>
+
+<script>
+function showImage(base64) {
+  const modal = document.getElementById("imageModal");
+  const img = document.getElementById("modalImg");
+  img.src = base64;
+  modal.style.display = "block";
+}
+
+function closeImage() {
+  document.getElementById("imageModal").style.display = "none";
+}
+</script>
+  <header>
+    <img src="payheader.jpg" alt="Click To Pay" style="max-width: 100%; height: auto;" />
+  </header>
+
+  <div class="bodyy">
+    <div class="section">
+      <h2 data-i18n="service_qr">QR Payment</h2>
+      <p style="text-align:center;">
+        <span data-i18n="greeting_user">Xin chào</span>
+        <span id="username"></span>
+      </p>
+
+      <div id="pi-price" style="text-align:center; margin-bottom: 10px;" data-i18n="loading_price">🔄 Đang lấy giá Pi...
+      </div>
+      <div id="countdown" class="countdown" data-i18n="countdown_update">⏳ Cập nhật giá sau: </div>
+
+      <div class="qr-wrapper">
+        <button class="qr-btn" onclick="openScanner()">
+          <img src="qrcode.png" alt="QR Scan">
+          <span data-i18n="scan_qrcode">Quét Mã QR</span>
+        </button>
+      </div>
+
+      <label data-i18n="label_bank">Ngân hàng:</label>
+      <input id="bank" readonly>
+    
+      <label data-i18n="label_account_number">Số tài khoản:</label>
+      <input id="accountNumber" readonly>
+    
+      <label style="display: none">Tên người nhận (nếu có):</label>
+      <input id="fullname" style="display: none" placeholder="Tên chủ tài khoản" readonly>
+
+      <label style="display: none">Nội dung (Raw):</label>
+      <input id="raw" style="font-size: 12px; color: #999; display: none;" readonly>
+
+      <label for="amount" data-i18n="buypi_amount_vnd">Số tiền (VNĐ):</label>
+      <input type="number" id="amount" placeholder="VD: 200000" data-i18n-placeholder="placeholder_deposit_amount" min="10000" max="10000000" required />
+
+      <div class="price-info">
+        <span data-i18n="pi_payment_amount">Số Pi cần thanh toán:</span>
+        <span id="pi-amount">...</span>
+      </div>
+
+      <button id="submitBtn" class="btn" onclick="submitPayment()" data-i18n="btn_pay">Thanh Toán</button>
+    </div>
+
+    <div class="section" style="margin-top: 30px;">
+      <h3 style="text-align:center;" data-i18n="history_title">📜 Lịch sử nạp tiền</h3>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Bank</th>
+            <th>Pi</th>
+            <th>Bill</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr>
+            <td colspan="5" style="text-align:center;">🔄 Đang tải...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <br><br><br><br>
+  </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const username = localStorage.getItem("username") || "";
+  document.getElementById("username").innerText = username ? ` ${username}` : "";
+  loadHistory();
+});
+
+async function loadHistory() {
+  const uid = localStorage.getItem("uid") || "";
+  const username = localStorage.getItem("username") || "";
+
+  const tbody = document.getElementById("historyBody");
+
+  if (!uid && !username) {
+    tbody.innerHTML =
+      "<tr><td colspan='5' style='text-align:center;'>Chưa đăng nhập</td></tr>";
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      `/wallet-backend-v2/api/qrpay-history?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`
+    );
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    const data = await res.json();
+    tbody.innerHTML = "";
+
+    if (!data || !data.length) {
+      tbody.innerHTML =
+        "<tr><td colspan='5' style='text-align:center;'>Không có dữ liệu.</td></tr>";
+      return;
+    }
+
+    data.forEach(item => {
+      const billCell = `
+        <button onclick="openBill(${item.id})"
+          style="padding:6px 12px; background:#6a5acd; color:white; border:none; border-radius:6px; cursor:pointer;">
+          Xem
+        </button>`;
+
+      tbody.innerHTML += `
+        <tr>
+          <td style="padding:8px;">${new Date(item.created_at).toLocaleString("vi-VN")}</td>
+          <td style="padding:8px;">${item.bank || "-"}</td>
+          <td style="padding:8px;">${parseFloat(item.pi_amount).toFixed(2)}</td>
+          <td style="padding:8px;text-align:center;">${billCell}</td>
+          <td style="padding:8px;">${item.status}</td>
+        </tr>
+      `;
+    });
+
+  } catch (err) {
+    console.error("❌ Lỗi tải lịch sử:", err);
+    tbody.innerHTML =
+      "<tr><td colspan='5'>⚠️ Lỗi khi tải lịch sử.</td></tr>";
+  }
+}
+
+// ===============================
+// 📌 Khi ấn "XEM"
+// ===============================
+async function openBill(id) {
+  try {
+    const res = await fetch(`/wallet-backend-v2/api/qrpay-transaction/${id}`);
+    const json = await res.json();
+
+    if (!json.success) {
+      alert("Không thể tải giao dịch!");
+      return;
+    }
+
+    const tx = json.data;
+
+    if (tx.status === "approved") {
+      showImage(tx.bill_image);
+    }
+    else if (tx.status === "pending") {
+      if (tx.seconds_left <= 0) {
+        alert("Giao dịch đã hết hạn và bị hủy!");
+        return;
+      }
+      showCountdown(tx.seconds_left);
+    }
+    else if (tx.status === "cancelled") {
+      alert("Giao dịch đã hết hạn, số Pi sẽ được hoàn lại.");
+      location.reload();
+    }
+    else if (tx.status === "refunded") {
+      alert("Giao dịch đã được hoàn Pi. Vui lòng kiểm tra email!");
+    }
+  } catch (err) {
+    console.error("❌ openBill error:", err);
+    alert("Không thể tải giao dịch!");
+  }
+}
+</script>
+<style>
+/* Overlay mờ */
+#countdownOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Hộp popup */
+#countdownBox {
+  background: white;
+  padding: 22px;
+  width: 85%;
+  max-width: 420px;
+  border-radius: 14px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.35);
+  text-align: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+#countdownTimer {
+  font-size: 28px;
+  font-weight: bold;
+  color: #6a5acd;
+  margin-top: 10px;
+}
+
+#countdownClose {
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6a5acd;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<script>
+let countdownInterval;
+
+function showCountdown(totalSeconds) {
+  // Xóa popup cũ nếu tồn tại
+  removeCountdown(false); // false = không reload khi auto xoá
+
+  // Tạo overlay
+  const overlay = document.createElement("div");
+  overlay.id = "countdownOverlay";
+
+  // Tạo box chính
+  const box = document.createElement("div");
+  box.id = "countdownBox";
+  box.innerHTML = `
+      <h3>⏳ Giao dịch đang xử lý</h3>
+      <p>Vui lòng chờ ứng dụng xác nhận giao dịch của bạn. Hết thời hạn 10 phút sẽ tự động hủy và hoàn Pi để bạn thực hiện thanh toán bằng cách khác.</p>
+      <div id="countdownTimer">00:00</div>
+      <button id="countdownClose">Đóng</button>
+  `;
+
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+
+  // Nút đóng popup
+  document.getElementById("countdownClose").onclick = () => removeCountdown(true);
+
+  // Bắt đầu đếm ngược
+  function updateTimer() {
+    if (totalSeconds <= 0) {
+      clearInterval(countdownInterval);
+      document.getElementById("countdownTimer").innerText = "00:00";
+      return;
+    }
+
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("countdownTimer").innerText =
+      `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    totalSeconds--;
+  }
+
+  updateTimer();
+  countdownInterval = setInterval(updateTimer, 1000);
+}
+
+// Xóa popup
+function removeCountdown(shouldReload = false) {
+  clearInterval(countdownInterval);
+
+  const el = document.getElementById("countdownOverlay");
+  if (el) el.remove();
+
+  // Reload trang nếu admin bấm "Đóng"
+  if (shouldReload) {
+    location.reload();
+  }
+}
+</script>
+<script src="/secure/lang.js"></script>
+
+<div id="qrPopup">
+  <div class="scan-region"></div>
+  <canvas id="canvas"></canvas>
+  <div class="scan-controls">
+    <button class="qrbtn close" onclick="document.getElementById('qr-file-input').click()" data-i18n="btn_imageqr">Tải ảnh QR</button>
+    <input type="file" id="qr-file-input" accept="image/*" style="display: none;" onchange="scanImage(event)">
+    <button class="qrbtn close" onclick="closeScanner()" data-i18n="btn_close">Đóng</button>
+  </div>
+</div>
+
+<script>
+// DANH SÁCH MÃ BIN NGÂN HÀNG PHỔ BIẾN (Tra cứu từ BIN -> Tên)
+const BIN_BANK_MAP = {
+    "970436": "Vietcombank", "970415": "VietinBank", "970418": "BIDV",
+    "970405": "Agribank", "970448": "OCB", "970422": "MBBank",
+    "970407": "Techcombank", "970416": "ACB", "970432": "VPBank",
+    "970423": "TPBank", "970403": "Sacombank", "970437": "HDBank",
+    "970454": "BvBank", "970429": "SCB", "970441": "VIB", "458761": "HSBC",
+    "970443": "SHB", "970400": "SaigonBank", "970428": "NamABank",
+    "970412": "PVComBank", "970414": "MBV", "970439": "PublicBank",
+    "970431": "Eximbank", "970406": "VikkiBank", "970452": "Kien Long Bank",
+    "970425": "ABBANK", "970409": "Bac A Bank", "970419": "NCB",
+    "970449": "LPBank", "970426": "MSB", "970424": "ShinhanVN",
+    "970430": "PGBank", "970433": "VietBank", "970438": "BaoVietBank",
+    "970408": "GPBank", "970427": "VietABank", "971005": "ViettelMoney",
+    "971011": "VNPTMoney", "971025": "MOMO",
+};
+
+let video = document.createElement("video");
+let canvasElement = document.getElementById("canvas");
+let canvas = canvasElement.getContext("2d");
+let stream = null;
+let scanning = false;
+
+// Hàm hỗ trợ đọc cấu trúc Tag-Length-Value (TLV)
+const readTLV = (data) => {
+    let res = {};
+    let i = 0;
+    while (i < data.length) {
+        let id = data.substr(i, 2);
+        let lenStr = data.substr(i + 2, 2);
+        let len = parseInt(lenStr);
+        let val = data.substr(i + 4, len);
+        res[id] = val;
+        i += 4 + len;
+        
+        if (isNaN(len) || i > data.length) {
+            console.warn("Dữ liệu TLV lỗi tại ID:", id);
+            break;
+        }
+    }
+    return res;
+};
+
+
+// Các hàm Scanner (giữ nguyên)
+// ------------------------------------
+async function openScanner() {
+  try {
+    // 1️⃣ Kiểm tra trạng thái dịch vụ QRPay
+    const res = await fetch("/wallet-backend-v2/api/service-status/qrpay");
+    const data = await res.json();
+
+    if (!data.success || !data.enabled) {
+      alert(window.i18n?.service_disabled || "Chức năng đang tạm đóng, vui lòng quay lại sau!");
+      return;
+    }
+
+    // 2️⃣ Mở popup
+    document.getElementById("qrPopup").style.display = "flex";
+
+    // Reset input file
+    document.getElementById("qr-file-input").value = null;
+
+    // 3️⃣ Mở camera sau
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" }
+    })
+    .then(s => {
+      stream = s;
+      video.srcObject = s;
+      video.setAttribute("playsinline", true);
+      video.play();
+      scanning = true;
+      requestAnimationFrame(tick);
+    })
+    .catch(err => {
+      alert("Lỗi Camera");
+      console.error(err);
+    });
+
+  } catch (err) {
+    console.error("❌ Check service error:", err);
+    alert("Không kiểm tra được trạng thái dịch vụ");
+  }
+}
+
+function closeScanner() {
+    scanning = false;
+    document.getElementById("qrPopup").style.display = "none";
+    if (stream) stream.getTracks().forEach(t => t.stop());
+}
+
+function tick() {
+    if (!scanning) return;
+    
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvasElement.height = video.videoHeight;
+        canvasElement.width = video.videoWidth;
+        canvas.drawImage(video, 0, 0, canvasElement.width, canvasElement.height);
+        
+        let imageData = canvas.getImageData(0, 0, canvasElement.width, canvasElement.height);
+        let code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: "dontInvert" });
+
+        if (code) {
+            scanning = false;
+            closeScanner();
+            handleQRResult(code.data);
+        }
+    }
+    if(scanning) requestAnimationFrame(tick);
+}
+// ------------------------------------
+
+/**
+ * Hàm mới: Xử lý quét QR Code từ ảnh được tải lên (Gallery/Library)
+ */
+function scanImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    closeScanner(); // Đảm bảo camera được tắt
+    // Mở popup để người dùng thấy quá trình load/quét (mặc dù nhanh)
+    document.getElementById("qrPopup").style.display = "flex"; 
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            // Thiết lập kích thước canvas bằng kích thước ảnh
+            canvasElement.width = img.width;
+            canvasElement.height = img.height;
+            canvas.drawImage(img, 0, 0, img.width, img.height);
+
+            // Quét mã QR từ dữ liệu ảnh trên canvas
+            let imageData = canvas.getImageData(0, 0, canvasElement.width, canvasElement.height);
+            let code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: "dontInvert" });
+
+            // Đóng popup sau khi quét xong
+            document.getElementById("qrPopup").style.display = "none";
+
+            if (code) {
+                handleQRResult(code.data);
+            } else {
+                alert("Không tìm thấy QR Code hợp lệ trong ảnh.");
+            }
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+
+// === XỬ LÝ DATA QR (GIỮ NGUYÊN) ===
+function handleQRResult(text) {
+    // Reset input
+    document.getElementById("bank").value = "";
+    document.getElementById("accountNumber").value = "";
+    document.getElementById("fullname").value = "";
+    document.getElementById("raw").value = text;
+
+    // 1. Xử lý VietQR & EMVCo (Bao gồm QR Ngân hàng/VNPAY)
+    if (text.includes("000201")) {
+        let vietQRData = parseVietQR(text);
+        
+        // KIỂM TRA BẮT BUỘC: Phải có Số tài khoản/ID (accountNo) VÀ Tên Ngân hàng/BIN (bankName/bin)
+        if (vietQRData && vietQRData.accountNo && (vietQRData.bankName || vietQRData.bin)) {
+            document.getElementById("bank").value = vietQRData.bankName || vietQRData.bin;
+            document.getElementById("accountNumber").value = vietQRData.accountNo;
+            document.getElementById("fullname").value = vietQRData.accountName || "";
+            return;
+        } else {
+            // Nếu là EMVCo nhưng thiếu thông tin bắt buộc (chỉ có Tên, không có Số TK,...)
+            alert("Mã QR này không được hỗ trợ.");
+            return;
+        }
+    }
+
+    // 2. Xử lý MoMo
+    if (text.includes("momo.vn")) {
+        document.getElementById("bank").value = "Ví MoMo";
+        let phoneFound = false;
+        try {
+            let url = new URL(text);
+            let phone = url.searchParams.get('phone');
+            let name = url.searchParams.get('fullname');
+            
+            if (phone) {
+                document.getElementById("accountNumber").value = phone;
+                phoneFound = true;
+            }
+            if (name) {
+                document.getElementById("fullname").value = decodeURIComponent(name.replace(/\+/g, ' '));
+            }
+        } catch(e) {
+            console.error("Lỗi phân tích MoMo URL", e);
+        }
+        
+        // KIỂM TRA BẮT BUỘC: Phải tìm thấy SĐT (số tài khoản/ID) của MoMo
+        if (phoneFound) {
+            return;
+        } else {
+             alert("Mã QR này không được hỗ trợ .");
+             return;
+        }
+    }
+    
+    // 3. Loại trừ QR Text/URL Chung
+    if (text.length > 0) {
+        alert("Mã QR này không được hỗ trợ.");
+        return;
+    }
+
+    // Trường hợp cuối (Không đọc được data hoặc data rỗng)
+    alert("Không thể quét hoặc dữ liệu không hợp lệ.");
+}
+
+// === HÀM PHÂN TÍCH EMVCo (VietQR, Ngân hàng, VNPAY) (GIỮ NGUYÊN) ===
+function parseVietQR(str) {
+    let result = {
+        bin: "",
+        bankName: "",
+        accountNo: "",
+        accountName: "" 
+    };
+
+    try {
+        let root = readTLV(str);
+        result.accountName = root["59"] || ""; // Lấy tên thụ hưởng từ Tag 59
+
+        // 1️⃣ ƯU TIÊN: QR CHUẨN VIETQR (Tag 38)
+        if (root["38"]) {
+            let tag38 = readTLV(root["38"]);
+            if (tag38["00"] === "A000000727") { // GUID của VietQR
+                let tag01 = readTLV(tag38["01"]);
+                
+                result.bin = tag01["00"];
+                result.accountNo = tag01["01"]; 
+                result.bankName = BIN_BANK_MAP[result.bin] || "Ngân hàng lạ (" + result.bin + ")";
+                
+                return result; 
+            }
+        }
+
+        // 2️⃣ QUÉT CÁC TAG KHÁC (Tag 26 → 51)
+        for (let i = 26; i <= 51; i++) {
+            let tag = i.toString().padStart(2, "0");
+            if (!root[tag]) continue;
+
+            let sub = readTLV(root[tag]);
+            let currentBIN = "";
+            let currentAccountNo = "";
+
+            // Nhận diện QR Ngân hàng KHÔNG CHUẨN
+            if (sub["00"]) {   // GUID
+                let possibleBIN = sub["00"].slice(-6); 
+                if (BIN_BANK_MAP[possibleBIN]) {
+                    currentBIN = possibleBIN;
+                }
+            }
+
+            currentAccountNo = sub["01"] || sub["02"] || ""; 
+
+            if (currentAccountNo && currentBIN) {
+                result.bin = currentBIN;
+                result.bankName = BIN_BANK_MAP[currentBIN];
+                result.accountNo = currentAccountNo;
+                return result;
+            }
+        }
+        
+        return result; 
+
+    } catch (err) {
+        console.error("❌ Lỗi phân tích QR:", err);
+    }
+
+    return null;
+}
+</script>
+<script src="/secure/jsgoc/qrpay.js"></script>
+
+<!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+  
+</body>
+
+</html>

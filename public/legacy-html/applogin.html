@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Đăng nhập tài khoản liên kết</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      text-align: center;
+      margin: 0px;
+      padding: 0px;
+    }
+    h2 {
+      color: #6898b3;
+    }
+    #notice {
+      color: red;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+    form {
+      margin-top: 30px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      width: 250px;
+    }
+    button {
+      display: block;
+      padding: 8px 12px;
+      width: 40%;
+      margin: 10px auto 0 auto;
+      background-color: #6898b3;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      background-color: #6898b3;
+    }
+
+    .back {
+      text-align: center;
+      margin: 10px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="payheader.jpg" alt="Pay of Pi" style="max-width:100%; height:auto;" />
+  </header>
+
+  <h2 data-i18n="login_linked_account">Đăng nhập tài khoản liên kết</h2>
+  <div id="notice" style="display:none; color: red;"></div>
+
+  <!-- Form login -->
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username Pi của bạn" required /><br />
+    <input type="password" id="password" placeholder="Mật khẩu" required /><br /><br />
+    <button type="button" onclick="login()">Login</button>
+  </form>
+
+  <br><br>
+  <a href="connect.html" class="back">&larr; Back</a>
+
+  <!-- Modal OTP -->
+  <div id="otpModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+      background:rgba(0,0,0,0.6); z-index:999; justify-content:center; align-items:center;">
+    <div style="background:#fff; padding:20px; border-radius:8px; text-align:center; max-width:300px; margin:auto;">
+      <h3 data-i18n="otp_title">🔒 Xác thực OTP</h3>
+      <p data-i18n="otp_message">Mã OTP đã được gửi về email của bạn.</p>
+      <input type="text" id="otpInput" data-i18n-placeholder="otp_input_placeholder" placeholder="Nhập OTP" maxlength="6" style="text-align:center;font-size:18px;">
+      <br><br>
+      <button onclick="confirmOtp()" data-i18n="otp_confirm">Xác nhận</button>
+      <button onclick="closeOtpModal()" data-i18n="otp_cancel">Hủy</button>
+    </div>
+  </div>
+
+
+<script src="/secure/applogin.js"></script>
+<script src="/secure/lang.js"></script>
+<!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

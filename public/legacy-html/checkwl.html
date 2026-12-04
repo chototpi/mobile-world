@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Check ví Pi (M/G)</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    input { width: 400px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #0056b3; }
+    #result { margin-top: 20px; padding: 10px; border: 1px solid #eee; border-radius: 4px; white-space: pre-wrap; }
+    .success { color: green; }
+    .warning { color: orange; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h3>Check ví Pi (M/G)</h3>
+  <input id="address" placeholder="Nhập ví M hoặc G">
+  <button onclick="checkWallet()">Check</button>
+  <pre id="result"></pre>
+
+  <!-- chỉ cần stellar-base để encode lại G -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/10.0.0/stellar-sdk.min.js"></script>
+<script>
+ async function checkWallet() {
+  const addr = document.getElementById("address").value.trim();
+  const resultElem = document.getElementById("result");
+  resultElem.innerText = "⏳ Đang kiểm tra...";
+
+  try {
+    const res = await fetch("https://chototpi-a2upython.onrender.com/api/check-wallet", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address: addr })
+    });
+    const data = await res.json();
+    resultElem.innerText = data.message + "\n" + (data.address || "");
+  } catch (err) {
+    resultElem.innerText = "❌ Lỗi kết nối backend.";
+  }
+}
+</script>
+</body>
+</html>

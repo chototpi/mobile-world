@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Duyệt KYC | Pay Of Pi</title>
+<script src="secure/admin4525.js"></script>
+<script src="secure/lang.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; background: #fafafa; margin: 0; }
+  header img { width: 100%; height: auto; display: block; }
+  h2 { text-align: center; margin-bottom: 10px; margin-top: 5px; }
+  .container { padding: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+  th { background: #6c2bd9; color: white; }
+  img { width: 60px; height: 40px; object-fit: cover; margin: 2px; border-radius: 4px; }
+  .approved { color: green; font-weight: bold; }
+  .pending { color: orange; font-weight: bold; }
+  .rejected { color: red; font-weight: bold; }
+  .approve { background: #4CAF50; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+  .reject { background: #f44336; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; margin-left: 5px; }
+  button.view-detail {
+    background: #2196F3; color: white; border: none;
+    padding: 6px 10px; border-radius: 4px; cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <img src="payheader.jpg" alt="Click To Pay" />
+  </header>
+  <div id="username" style="display:none;"></div>
+  <div class="container">
+    <h2>📋 Danh sách KYC chờ duyệt</h2>
+    <table id="kycTable">
+      <thead>
+        <tr>
+          <th>Họ tên</th>
+          <th>Ngày sinh</th>
+          <th>Quốc gia</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan="5" style="text-align:center;">Đang tải...</td></tr></tbody>
+    </table>
+  </div>
+<script>
+const API_BASE = "https://payofpi.click/payment-backend/api-proxy";
+const FILE_BASE = "https://payofpi.click/payment-backend/api-proxy";
+const admin_user = localStorage.getItem("username") || "admin";
+
+// ===========================
+// 🧩 1️⃣ Tải danh sách KYC
+// ===========================
+async function loadKYCList() {
+  try {
+    console.log("🔍 Gọi API:", `${API_BASE}/list-kyc`);
+    const res = await fetch(`${API_BASE}/list-kyc`, { headers: { "Accept": "application/json" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const tbody = document.querySelector("#kycTable tbody");
+    tbody.innerHTML = "";
+
+    if (!data.success || !Array.isArray(data.list) || data.list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Không có yêu cầu KYC nào đang chờ duyệt.</td></tr>`;
+      return;
+    }
+
+    function formatDate(dateStr) {
+          if (!dateStr) return "-";
+          try {
+          const date = new Date(dateStr);
+          return date.toLocaleDateString("vi-VN", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "Asia/Ho_Chi_Minh"
+            });
+          } catch {
+            return dateStr;
+          }
+        }
+
+    data.list.forEach(user => {
+      const imgSet = [
+        `${FILE_BASE}${user.id_front_url}`,
+        `${FILE_BASE}${user.id_back_url}`,
+        `${FILE_BASE}${user.selfie_url}`,
+      ];
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${user.full_name || "-"}</td>
+        <td>${formatDate(user.birth_date)}</td>
+        <td>${user.country}</td>
+        <td>
+          <button class="view-detail" onclick="openKycDetail('${user.uid}')">🔍 Xem</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+  } catch (err) {
+    console.error("❌ Lỗi tải danh sách:", err);
+    alert("Không thể tải danh sách KYC. Xem console để biết thêm chi tiết.");
+  }
+}
+
+// ===========================
+// 🪟 2️⃣ Mở popup chi tiết KYC
+// ===========================
+function openKycDetail(uid) {
+  // Tạo iframe popup
+  const iframe = document.createElement("iframe");
+  iframe.src = `popup-kyc.html?uid=${uid}`;
+  iframe.style.cssText = `
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    border: none; z-index: 9999;
+  `;
+  iframe.id = "kycPopup";
+  document.body.appendChild(iframe);
+}
+
+// 🎯 Nhận message từ popup
+window.addEventListener("message", (e) => {
+  if (e.data.action === "closePopup") {
+    document.getElementById("kycPopup")?.remove();
+  } else if (e.data.action === "refreshKYCList") {
+    loadKYCList();
+  }
+});
+
+// 🚀 Khi trang load
+loadKYCList();
+</script>
+
+<!-- Footer -->
+<div id="footer"></div>
+<script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("footer").innerHTML = html);
+</script>
+</body>
+</html>

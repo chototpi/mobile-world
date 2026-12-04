@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tài Khoản - Pay of Pi</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="secure/pisdk.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding-bottom: 80px; /* Để chừa khoảng cho footer cố định */
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+    }
+
+    .bodyy {
+      padding: 20px;
+    }
+
+    h2, h3 {
+      margin: 10;
+      font-weight: 600;
+      text-align: center;
+      color: #444;
+    }
+
+    header img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .donate-box {
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        input {
+            width: 92%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            background: #7b2cbf;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #5a189a;
+        }
+
+        .sponsors {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .sponsor-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sponsor-item span {
+            float: right;
+            color: #5a2d82;
+            font-weight: bold;
+        }
+  </style>
+</head>
+  <body>
+    <!-- Header -->
+  <header>
+    <img src="payheader.jpg" alt="Click To Pay" />
+  </header>
+  <div class="bodyy">
+    <h3>ỦNG HỘ</h3>
+    <h2>ĐỒNG BÀO BỊ LŨ LỤT</h2>
+
+    <div class="donate-box">
+        <input type="number" id="donateAmount" placeholder="Nhập số π" step="0.01" min="0.1" />
+        <button class="btn" onclick="submitDonation()">ỦNG HỘ</button>
+        <h3 id="totalDonate">Tổng số Pi: 0π</h3>
+    </div>
+
+ <div class="sponsors">
+  <h3>DANH SÁCH ỦNG HỘ</h3>
+  <div id="sponsorList"></div>
+</div>
+
+<style>
+  .sponsor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+  .sponsor-username {
+    font-weight: 500;
+    color: #333;
+  }
+  .sponsor-time {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+  }
+  .sponsor-amount {
+    font-weight: bold;
+    color: #333;
+  }
+</style>
+
+<script>
+async function loadDonations() {
+  try {
+    const res = await fetch("/wallet-backend-v2/api/get-donations");
+    const data = await res.json();
+
+    if (data.success) {
+      document.getElementById("totalDonate").innerText =
+        "Tổng số Pi: " + parseFloat(data.total).toFixed(6) + " (π)";
+
+      const listDiv = document.getElementById("sponsorList");
+      listDiv.innerHTML = "";
+
+      data.data.forEach(d => {
+        const item = document.createElement("div");
+        item.className = "sponsor-item";
+        item.innerHTML = `
+          <div class="sponsor-username">@${d.username}</div>
+          <div class="sponsor-time">${new Date(d.created_at).toLocaleString()}</div>
+          <div class="sponsor-amount">${parseFloat(d.amount).toFixed(4)}π</div>
+        `;
+        listDiv.appendChild(item);
+      });
+    }
+  } catch (err) {
+    console.error("❌ Lỗi load donations:", err);
+  }
+}
+
+// Gọi khi load trang
+loadDonations();
+</script>
+   <script>
+  let username = localStorage.getItem("username") || "";
+  let uid = localStorage.getItem("uid") || "";
+
+  // Nếu chưa có uid/username thì authenticate
+  if (!username || !uid) {
+    const scopes = ["username", "payments"];
+    Pi.authenticate(scopes, () => {})
+      .then(auth => {
+        username = auth.user.username;
+        uid = auth.user.uid;
+        localStorage.setItem("username", username);
+        localStorage.setItem("uid", uid);
+      })
+      .catch(err => {
+        console.error("❌ Auth error:", err);
+      });
+  }
+
+  const DONATION_ACTIVE = false; // ✅ đổi sang true để mở lại
+
+  async function submitDonation() {
+    if (!DONATION_ACTIVE) {
+      alert("🎉 Chương trình ủng hộ đã kết thúc. Cảm ơn bạn đã quan tâm 💜");
+      return;
+    }
+    const amount = parseFloat(document.getElementById("donateAmount").value);
+    if (!amount || amount <= 0) {
+      alert("⚠️ Please enter a valid Pi amount.");
+      return;
+    }
+
+    try {
+      Pi.createPayment(
+        {
+          amount: amount,
+          memo: `Ủng hộ đồng bào lũ lụt`,
+          metadata: { username, uid, amount } // 👈 luôn gửi username + uid
+        },
+        {
+          onReadyForServerApproval(paymentId) {
+            fetch("/wallet-backend-v2/api/approve-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId })
+            })
+              .then(res => res.json())
+              .then(data => console.log("✅ Approve:", data))
+              .catch(err => console.error("❌ Approve error:", err));
+          },
+          onReadyForServerCompletion(paymentId, txid) {
+            fetch("/wallet-backend-v2/api/complete-donate-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId, txid })
+            })
+              .then(res => res.json())
+              .then(data => {
+                console.log("✅ Complete:", data);
+                window.location.reload();
+              })
+              .catch(err => console.error("❌ Complete error:", err));
+          },
+          onCancel(paymentId) {
+            alert("❌ Donation cancelled.");
+          },
+          onError(error, payment) {
+            console.error("❌ Payment error:", error);
+            alert("⚠️ Error: " + error);
+          }
+        }
+      );
+    } catch (err) {
+      console.error("❌ Payment error:", err);
+      alert("⚠️ Unable to process donation.");
+    }
+  }
+</script>
+    <script src="secure/lang.js"></script>
+  <!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+</body>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const username = localStorage.getItem("username") || "...";
+    const uid = localStorage.getItem("uid") || "...";
+
+    document.getElementById("username").textContent = username;
+    document.getElementById("uid").textContent = uid;
+});
+</script>
+<script src="secure/lang.js"></script>
+  <!-- Footer (tải động) -->
+    <div id="footer"></div>
+    <script>
+    fetch("footer.html")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("footer").innerHTML = html;
+    if (typeof applyTranslations === "function") {
+      applyTranslations(); // 🔥 đảm bảo dịch footer sau khi chèn
+    }
+  });
+    </script>
+</body>
+</html>

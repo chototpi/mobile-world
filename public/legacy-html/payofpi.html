@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pay Of Pi</title>
+  <meta name="description" content="Pay Of Pi – Pi Payment.">
+  <meta property="og:title" content="Pay Of Pi">
+  <meta property="og:description" content="Pay of Pi is a payment platform for everyday services such as mobile top-ups, electricity and water bill payments, and many other services.">
+  <meta property="og:image" content="https://payofpi.click/image/favicon.png">
+  <link rel="icon" type="image/png" href="image/favicon.png" />
+  <link rel="apple-touch-icon" href="image/favicon.png" />
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="secure/pisdk.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 0px;
+      margin: 0px;
+    }
+    .bodyy {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;  /* giữ nguyên tỉ lệ, có thể có khoảng trắng */
+  display: block;
+  margin: 10px auto;
+}
+
+    .card-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #444;
+    }
+    
+    .footer {
+      margin-top: 40px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    #langBtn {
+  position: absolute;
+  top: 90px;
+  right: 20px; /* đối diện avatar */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #87bad6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: 0.2s;
+}
+
+#langBtn:hover {
+  background: #87bad6;
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="payheader.jpg"
+       alt="Pay Of Pi"
+       style="max-width: 100%; height: auto;" />
+  </header>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const displayEl = document.getElementById("username");
+        const linked = localStorage.getItem("linked-username");
+        const pi = localStorage.getItem("username");
+        if (displayEl) {
+          displayEl.innerText = linked || pi || "Ẩn danh";
+        }
+      });
+      </script>
+
+      <!-- ✅ Script kiểm tra đăng nhập -->
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const accessToken = localStorage.getItem("accessToken");
+  const isPiBrowser = /PiBrowser/i.test(navigator.userAgent);
+
+  // 👉 Nếu không phải Pi Browser thì chuyển sang Pi Browser luôn
+  if (!isPiBrowser) {
+    window.location.href = "pi://payofpi.click/account.html";
+    return;
+  }
+
+  // 👉 Nếu là Pi Browser nhưng chưa có accessToken thì cũng chuyển
+  if (!accessToken || accessToken === "null" || accessToken === "undefined" || accessToken.trim() === "") {
+    window.location.href = "pi://payofpi.click/account.html";
+  } else {
+    document.getElementById("postTypeContent").style.display = "block";
+  }
+});
+</script>
+    </main>
+
+    <aside class="sidebar right-sidebar">
+      <!-- Nội dung bên phải -->
+    </aside>
+  </div>
+  <script src="secure/lang.js"></script>
+    <!-- Footer (tải động) -->
+  <!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+</body>
+
+</html>

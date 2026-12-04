@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#673de6">
+<title>Đối tác liên kết | Pay Of Pi</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #25243a;
+    padding-bottom: 35px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 10px;
+}
+
+header img {
+		width: 100%;
+		height: auto;
+		display: block;
+}
+
+.header h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.header p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: .9;
+}
+
+.section {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.045);
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.code-box {
+    background: #f8f7fc;
+    border-radius: 12px;
+    padding: 15px 12px;
+    min-width: 0;
+}
+
+.code-label {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.code-value {
+    color: black;
+		text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {border:0;border-radius:9px;background:#6898b3;color:#fff;font-weight:700;padding:10px 22px;margin-top:5px;min-width:180px}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-card {
+    background: #f8f7fc;
+    border-radius: 12px;
+    padding: 15px 12px;
+    min-width: 0;
+}
+
+.stat-card .label {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.stat-card .value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #673de6;
+    overflow-wrap: anywhere;
+}
+
+.stat-card .unit {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 510px;
+    font-size: 12px;
+}
+
+th {
+    background: #f5f3fb;
+    color: #666;
+    text-align: left;
+    padding: 12px 9px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 9px;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status.paid {
+    color: #16844b;
+    background: #e5f8ed;
+}
+
+.status.pending {
+    color: #a36b00;
+    background: #fff3d6;
+}
+
+.status.approved {
+    color: #2859bd;
+    background: #e8efff;
+}
+
+.status.rejected {
+    color: #c43b3b;
+    background: #ffe9e9;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+.notice {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #777;
+    margin-top: 12px;
+		margin-bottom: 12px;
+}
+
+.message {
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+}
+
+.message.error {
+    display: block;
+    background: #ffeaea;
+    color: #b42318;
+}
+
+.message.success {
+    display: block;
+    background: #e5f8ed;
+    color: #16844b;
+}
+
+.loading {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.back-btn {
+    display: inline-block;
+    color: #673de6;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.inviter-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.inviter-input-group input {
+    flex: 1;
+		padding: 7px;
+		font-size: 13px;
+		/* ✅ tránh zoom iOS */
+
+		border-radius: 6px;
+		width: 50%;
+}
+
+.inviter-input-group button {
+    display: block;
+    margin: 0 auto;
+}
+
+.referral-section {
+    width: 100%;
+    margin: 25px auto;
+    text-align: center;
+}
+
+.referral-section h3 {
+    margin-bottom: 18px;
+}
+
+.referral-total-box {
+    background: #f8f7fc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.referral-total-box strong {
+    font-size: 22px;
+    color: black;
+}
+
+.referral-total-box span {
+    font-size: 15px;
+}
+
+.referral-total-box small {
+    color: #777;
+}
+
+.referral-list-box {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.referral-list-box h4 {
+    margin: 0 0 15px;
+}
+
+.referral-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.referral-item:last-child {
+    border-bottom: none;
+}
+
+.referral-item span {
+    font-weight: 600;
+}
+
+.referral-item small {
+    color: #888;
+}
+
+.referral-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.referral-pagination button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2878d0;
+    color: white;
+    cursor: pointer;
+}
+
+.referral-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#referralsLoading,
+#referralsEmpty,
+#referralsError {
+    padding: 15px;
+    color: #777;
+}
+	
+@media(max-width:380px) {
+    .stat-card .value {
+        font-size: 17px;
+    }
+	
+		.referral-list-box {
+        padding: 10px;
+    }
+
+    .referral-pagination {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+	<img src="/payheader.jpg" alt="Click To Pay" />
+</header>
+<div class="container">
+<!--
+<a href="javascript:history.back()" class="back-btn">
+    ← Quay lại
+</a>
+
+<div class="header">
+    <h2>🤝 Đối tác liên kết</h2>
+    <p>
+        Chia sẻ Pay Of Pi đến cộng đồng Pioneer.
+        Nhận hoa hồng từ các giao dịch hợp lệ
+        của người dùng được bạn giới thiệu.
+    </p>
+</div>
+-->
+<!-- TẠO MÃ GIỚI THIỆU -->
+	<div class="section">
+	    <div id="loadingReferral" class="notice" style="margin-top:0;margin-bottom:13px">
+	        Đang tải mã giới thiệu...
+	    </div>
+	
+	    <div id="codeArea" style="display:none">
+	        <div class="code-box">
+	            <div class="code-label">MÃ GIỚI THIỆU</div>
+							<p class="notice">
+			          Gửi mã này cho bạn bè và giới thiệu Pay Of Pi cho họ để nhận được những phần thưởng từ chương trình đối tác liên kết. 
+		        	</p>
+	            <div class="code-value" id="refCode">---</div>
+							<div id="message" class="message"></div>
+	        </div>
+	    </div>
+	</div>
+
+	<div class="section">
+	    <div id="inviterLoading" class="notice">
+	        Đang kiểm tra thông tin...
+	    </div>
+	    <div id="inviterForm" style="display:none">
+				<div class="code-box">
+	        <div class="code-label">NGƯỜI GIỚI THIỆU</div>
+					<p class="notice">
+	            Nhập mã giới thiệu của người mời bạn tham gia Pay Of Pi.
+	        </p>
+	       	<div class="inviter-input-group">
+				    <input
+				        type="text"
+				        id="inviterCodeInput"
+				        placeholder="Nhập mã giới thiệu"
+				        maxlength="50"
+				        autocomplete="off"
+				        autocapitalize="none"
+				        spellcheck="false"
+				    >
+				
+				    <button
+				        class="copy-btn"
+				        id="bindInviterBtn"
+				        onclick="bindInviter()"
+				    >
+				        Xác nhận
+				    </button>
+				</div>
+				</div>
+	    </div>
+	
+	    <div id="inviterBound" style="display:none">
+	        <div class="code-box">
+	            <div class="code-label">NGƯỜI GIỚI THIỆU</div>
+	            <div class="code-value" id="boundInviterCode">---</div>
+	        </div>
+					<div id="inviterMessage" class="message"></div>
+	    </div>
+	
+	</div>
+	<div class="section">
+		<div class="referral-section">
+		
+		    <h3>Mạng lưới giới thiệu</h3>
+		
+		    <div class="referral-total-box">
+		        <span>Tổng số người đã giới thiệu</span>
+		        <strong id="totalReferrals">0</strong>
+		    </div>
+		
+		    <div class="referral-list-box">
+		
+		        <h4>Danh sách Ref</h4>
+		
+		        <div id="referralsLoading">
+		            Đang tải danh sách...
+		        </div>
+		
+		        <div id="referralsList"></div>
+		
+		        <div id="referralsEmpty" style="display:none;">
+		            Bạn chưa có người được giới thiệu.
+		        </div>
+		
+		        <div id="referralsError" style="display:none;"></div>
+		
+		        <div class="referral-pagination" id="referralPagination"
+		             style="display:none;">
+		
+		            <button id="refPrevBtn" onclick="changeReferralPage(-1)">
+		                Trước
+		            </button>
+		
+		            <span id="referralPageInfo"></span>
+		
+		            <button id="refNextBtn" onclick="changeReferralPage(1)">
+		                Tiếp
+		            </button>
+		
+		        </div>
+		
+		    </div>
+		</div>
+	</div>
+</div>
+<script>
+let currentReferralPage = 1;
+let totalReferralPages = 0;
+
+// ===== Tải danh sách Ref =====
+async function loadReferrals(page = 1) {
+
+    const loading = document.getElementById("referralsLoading");
+    const list = document.getElementById("referralsList");
+    const empty = document.getElementById("referralsEmpty");
+    const errorBox = document.getElementById("referralsError");
+    const pagination = document.getElementById("referralPagination");
+
+    loading.style.display = "block";
+    list.replaceChildren();
+    empty.style.display = "none";
+    errorBox.style.display = "none";
+    pagination.style.display = "none";
+
+    try {
+        const accessToken = localStorage.getItem("accessToken");
+
+        if (!accessToken) {
+            throw new Error("Đăng nhập để tải danh sách");
+        }
+
+        const response = await fetch(
+            "/wallet-backend-v2/api/affiliate/referrals",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    accessToken,
+                    page
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Không thể tải danh sách Ref");
+        }
+
+        // Tổng số Ref
+        document.getElementById("totalReferrals").textContent =
+            Number(data.total || 0).toLocaleString("vi-VN");
+
+        currentReferralPage = data.page;
+        totalReferralPages = data.totalPages;
+
+        loading.style.display = "none";
+
+        // Không có Ref
+        if (!data.referrals || data.referrals.length === 0) {
+            empty.style.display = "block";
+            return;
+        }
+
+        // Hiển thị danh sách username
+        data.referrals.forEach((ref, index) => {
+
+            const item = document.createElement("div");
+            item.className = "referral-item";
+
+            const username = document.createElement("span");
+            username.textContent = ref.username
+                ? "@" + ref.username
+                : "Chưa có username";
+
+            const number = document.createElement("small");
+            number.textContent =
+                "Ref #" + ((currentReferralPage - 1) * 20 + index + 1);
+
+            item.appendChild(username);
+            item.appendChild(number);
+
+            list.appendChild(item);
+        });
+
+        // Phân trang
+        if (totalReferralPages > 1) {
+            pagination.style.display = "flex";
+
+            document.getElementById("referralPageInfo").textContent =
+                `Trang ${currentReferralPage}/${totalReferralPages}`;
+
+            document.getElementById("refPrevBtn").disabled =
+                currentReferralPage <= 1;
+
+            document.getElementById("refNextBtn").disabled =
+                currentReferralPage >= totalReferralPages;
+        }
+			} catch (error) {
+
+		    console.error("Load referrals error:", error);
+		
+		    loading.style.display = "none";
+		
+		    if (error.message.includes("USER_SECURITY_NOT_FOUND")) {
+		
+		        alert(
+		            "Bạn chưa cập nhật thông tin tài khoản!\n\n" +
+		            "Vui lòng cập nhật thông tin để sử dụng chức năng giới thiệu."
+		        );
+		
+		        window.location.href = "/updateinfo.html";
+		        return;
+		
+		    }
+		
+		    errorBox.style.display = "block";
+		    errorBox.textContent = "Lỗi: " + error.message;
+		}
+}
+
+// ===== Chuyển trang =====
+function changeReferralPage(direction) {
+
+    const nextPage = currentReferralPage + direction;
+
+    if (nextPage < 1 || nextPage > totalReferralPages) {
+        return;
+    }
+
+    loadReferrals(nextPage);
+}
+
+	// ===== TỰ ĐỘNG TẢI KHI MỞ TRANG =====
+document.addEventListener("DOMContentLoaded", function () {
+		loadReferralCode();
+		loadReferrals();
+});
+</script>
+<script>
+// ===== TẢI MÃ GIỚI THIỆU =====
+async function loadReferralCode() {
+
+    const loading = document.getElementById("loadingReferral");
+    const codeArea = document.getElementById("codeArea");
+    const message = document.getElementById("message");
+
+    try {
+
+        const accessToken = localStorage.getItem("accessToken");
+
+        if (!accessToken) {
+            throw new Error("Bạn chưa đăng nhập Pi.");
+        }
+
+        const response = await fetch(
+            "/wallet-backend-v2/api/affiliate/referral-code",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ accessToken })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.error || "Không thể lấy mã giới thiệu."
+            );
+        }
+
+        if (!data.referral_code) {
+            throw new Error("Mã giới thiệu không hợp lệ.");
+        }
+
+        // Hiển thị mã
+        document.getElementById("refCode").textContent =
+            data.referral_code;
+
+        loading.style.display = "none";
+        codeArea.style.display = "block";
+        message.textContent = "";
+
+    } catch (error) {
+
+        loading.style.display = "none";
+        message.textContent = error.message;
+
+        console.error("Referral error:", error);
+    }
+}
+
+
+// ===== SAO CHÉP MÃ GIỚI THIỆU =====
+async function copyCode() {
+
+    const code = document.getElementById("refCode").textContent;
+    const message = document.getElementById("message");
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+
+        message.textContent = "Đã sao chép mã giới thiệu!";
+        
+    } catch (error) {
+
+        // Dự phòng cho Pi Browser
+        const input = document.createElement("textarea");
+        input.value = code;
+
+        document.body.appendChild(input);
+        input.select();
+
+        try {
+            document.execCommand("copy");
+            message.textContent = "Đã sao chép mã giới thiệu!";
+        } catch (e) {
+            message.textContent = "Không thể sao chép mã.";
+        }
+
+        input.remove();
+    }
+}
+
+// ===== TỰ ĐỘNG TẢI KHI MỞ TRANG =====
+document.addEventListener("DOMContentLoaded", loadReferralCode);
+</script>
+<script>
+const AFFILIATE_API =
+    "/wallet-backend-v2/api/affiliate/";
+
+async function bindInviter() {
+
+    const input = document.getElementById("inviterCodeInput");
+    const button = document.getElementById("bindInviterBtn");
+    const message = document.getElementById("inviterMessage");
+
+    const referralCode = input.value.trim().toLowerCase();
+
+    if (!referralCode) {
+        message.textContent = "Vui lòng nhập mã giới thiệu.";
+        return;
+    }
+
+    const accessToken = localStorage.getItem("accessToken");
+
+    if (!accessToken) {
+        message.textContent = "Bạn chưa đăng nhập Pi.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Đang xác nhận...";
+    message.textContent = "";
+
+    try {
+
+        const response = await fetch(
+            AFFILIATE_API + "bind-inviter",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    accessToken,
+                    referralCode
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 409 &&
+            data.error === "INVITER_ALREADY_BOUND") {
+
+            showBoundInviter(data.inviter_username);
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+
+            const errors = {
+                REFERRAL_CODE_NOT_FOUND: "Mã giới thiệu không tồn tại.",
+                CANNOT_REFER_SELF: "Bạn không thể sử dụng mã của chính mình.",
+                INVALID_REFERRAL_CODE: "Mã giới thiệu không hợp lệ.",
+                USER_SECURITY_NOT_FOUND: "Không tìm thấy tài khoản của bạn.",
+								REFERRAL_CYCLE_NOT_ALLOWED: "Bạn không thể sử dụng mã của ref"
+            };
+
+            throw new Error(
+                errors[data.error] || "Không thể liên kết mã giới thiệu."
+            );
+        }
+
+        showBoundInviter(data.inviter_username);
+				loadInviterStatus();
+
+        message.textContent = "Liên kết mã giới thiệu thành công!";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        alert("Lỗi: " + error.message);
+				
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Xác nhận";
+    }
+}
+
+
+// Hiển thị mã đã liên kết
+function showBoundInviter(username) {
+  document.getElementById("inviterLoading").style.display = "none";
+  document.getElementById("inviterForm").style.display = "none";
+  document.getElementById("inviterBound").style.display = "block";
+
+  document.getElementById("boundInviterCode").textContent =
+    username ? "@" + username : "Không xác định";
+}
+
+
+// Kiểm tra trạng thái liên kết khi mở trang
+async function loadInviterStatus() {
+  const loading = document.getElementById("inviterLoading");
+  const form = document.getElementById("inviterForm");
+  const bound = document.getElementById("inviterBound");
+  const message = document.getElementById("inviterMessage");
+
+  try {
+    loading.style.display = "block";
+    form.style.display = "none";
+    bound.style.display = "none";
+
+    const accessToken = localStorage.getItem("accessToken");
+
+    if (!accessToken) {
+      throw new Error("Không tìm thấy accessToken");
+    }
+
+    const response = await fetch(
+      "/wallet-backend-v2/api/affiliate/inviter-status",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ accessToken })
+      }
+    );
+
+    const data = await response.json();
+
+    console.warn("Inviter status response:", data);
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Không thể kiểm tra người giới thiệu");
+    }
+
+    if (data.is_bound === true) {
+      // Đã liên kết: chỉ hiển thị username
+      showBoundInviter(data.inviter_username);
+    } else {
+      // Chưa liên kết: hiển thị ô nhập mã
+      loading.style.display = "none";
+      bound.style.display = "none";
+      form.style.display = "block";
+    }
+
+  } catch (error) {
+    console.error("Load inviter status error:", error);
+
+    loading.style.display = "none";
+    form.style.display = "none";
+    bound.style.display = "none";
+
+    if (message) {
+      message.textContent = "Lỗi: " + error.message;
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadInviterStatus);
+</script>
+<script src="/secure/lang.js"></script>
+<!-- Footer (tải động) -->
+<div id="footer"></div>
+<script>
+fetch("/footer.html")
+  .then(res => res.text())
+  .then(html => {
+	document.getElementById("footer").innerHTML = html;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pay Of Pi</title>
+  <meta name="description" content="Pay Of Pi – Pi Payment.">
+  <meta property="og:title" content="Pay Of Pi">
+  <meta property="og:description" content="Pay of Pi is a payment platform for everyday services such as mobile top-ups, electricity and water bill payments, and many other services.">
+  <meta property="og:image" content="https://payofpi.click/image/favicon.png">
+  <link rel="icon" type="image/png" href="image/favicon.png" />
+  <link rel="apple-touch-icon" href="image/favicon.png" />
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+	<script src="/secure/signin.js?v=20112026"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JX0WGFE8H"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8JX0WGFE8H');
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 0px;
+      margin: 0px;
+    }
+    .bodyy {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 20px;
+    }
+
+		/* Header luôn phủ toàn bộ chiều ngang màn hình */
+    header {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    header img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+		
+    h3 h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .card {
+      background: #f5fdff;
+      border-radius: 12px;
+      padding: 30px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+		  width: 70px;
+		  height: 70px;
+		  object-fit: contain;  /* giữ nguyên tỉ lệ, có thể có khoảng trắng */
+		  display: block;
+		  margin: 10px auto;
+		}
+
+    .card-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #444;
+    }
+    
+    .footer {
+      margin-top: 40px;
+      color: #777;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header id="mainHeader" style="position: relative;">
+    <img src="payheader.jpg" alt="Click To Pay" />
+
+    <button id="menuLangBtn"
+		  style="
+		    position: absolute;
+		    left: 50%;
+		    top: calc(100% + 6px);
+		    transform: translateX(-50%);
+		    z-index: 600;
+		    background: #84c8e8;
+		    color: white;
+		    border: none;
+		    width: auto;
+		    height: 24px;
+		    font-size: 13px;
+		    font-weight: 500;
+		    padding: 3px 15px;
+		    border-radius: 10px;
+		    cursor: pointer;
+		  ">
+    <span id="langCountryDisplay">Đang tải...</span>
+</button>
+</header>
+
+<div class="bodyy">
+    <h3 data-i18n="service_choice" style="padding: 8px;">LỰA CHỌN DỊCH VỤ</h3>
+    <div class="grid-container">
+        <div class="card" onclick="goPage('qrpay')">
+            <div><img src="qrcode.png" class="qr-code" alt="qr-code"></div>
+            <div class="card-title" data-i18n="service_qr">Thanh toán QR</div>
+        </div>
+
+        <div class="card" onclick="goPage('buypi')">
+            <div><img src="buypi.png" class="buypi" alt="buypi"></div>
+            <div class="card-title" data-i18n="service_buypi">Mua Pi</div>
+        </div>
+
+				<div class="card" onclick="goPage('topup')">
+            <div><img src="topup.png" class="topup" alt="topup"></div>
+            <div class="card-title" data-i18n="service_topup">Nạp tiền Mobile</div>
+        </div>			      
+
+        <div class="card" onclick="goPage('deposit')">
+            <div><img src="atm.png" alt="topup"></div>
+            <div class="card-title" data-i18n="service_deposit">Nạp tiền ATM</div>
+        </div>
+
+				<div class="card" onclick="goPage('piswap')">
+				    <img src="/piswap.png" alt="piswap" class="buypi">
+				    <div class="card-title" data-i18n="service_piswap">
+				        Pi <span style="-webkit-text-stroke: 1px currentColor; display: inline-block; transform: scale(1);">⇌</span> OUSD
+				    </div>
+				</div>    
+			
+				<div class="card" onclick="goPage('shopping')">
+            <div><img src="shopping.png" class="buypi" alt="shopping"></div>
+            <div class="card-title" data-i18n="service_shopping">Mua sắm</div>
+        </div>
+		
+        <div class="card" onclick="goPage('electric')">
+            <img src="electric.png" alt="electric">
+            <div class="card-title" data-i18n="service_electric">Nạp tiền điện</div>
+        </div>
+
+        <div class="card" onclick="goPage('water')">
+            <img src="water.png" alt="water">
+            <div class="card-title" data-i18n="service_water">Nạp tiền nước</div>
+        </div>
+
+        <div class="card" onclick="goPage('internet')">
+            <img src="internet.png" alt="internet">
+            <div class="card-title" data-i18n="service_internet">Cước Internet</div>
+        </div>
+
+        <div class="card" onclick="goPage('television')">
+            <img src="television.png" alt="television">
+            <div class="card-title" data-i18n="service_tv">Cước Tivi</div>
+        </div>			  
+			
+        <div class="card" onclick="goPage('train')">
+            <img src="train.png" alt="train">
+            <div class="card-title" data-i18n="service_train">Vé Tàu</div>
+        </div>
+			
+        <div class="card" onclick="goPage('airline')">
+            <img src="airline.png" alt="airline">
+            <div class="card-title" data-i18n="service_airline">Vé Máy Bay</div>
+        </div>
+    </div>
+</div>
+<br><br><br><br>
+
+<!-- Nơi popup sẽ được nhúng -->
+<div id="popupLangContainer"></div>
+<script>
+console.log("🧠 localStorage.lang =", localStorage.getItem("lang"));
+console.log("🧠 localStorage.country =", localStorage.getItem("country"));
+
+    fetch("setting.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("popupLangContainer").innerHTML = html;
+
+      const menuBtn = document.getElementById("menuLangBtn");
+      const modal = document.getElementById("lang-modal");
+
+      if (menuBtn && modal) {
+        menuBtn.onclick = () => {
+          modal.style.display = modal.style.display === "block" ? "none" : "block";
+        };
+      }
+
+      // Khởi tạo popup sau khi HTML được tải xong
+      initLangPopup();
+    })
+    .catch(err => {
+      console.error("Không thể tải popup menu:", err);
+    });
+
+  function initLangPopup() {
+    const tabLang = document.getElementById("tab-lang");
+    const tabCountry = document.getElementById("tab-country");
+    const langContent = document.getElementById("lang-content");
+    const countryContent = document.getElementById("country-content");
+
+    const langList = document.getElementById("lang-list");
+    const countryList = document.getElementById("country-list");
+    const btnSaveLang = document.getElementById("btn-save-lang");
+    const btnSaveCountry = document.getElementById("btn-save-country");
+
+    if (!tabLang || !tabCountry || !langList || !countryList) return;
+
+    // 🟣 Chuyển tab
+    tabLang.onclick = () => {
+      tabLang.classList.add("active");
+      tabCountry.classList.remove("active");
+      langContent.classList.add("active");
+      countryContent.classList.remove("active");
+    };
+
+    tabCountry.onclick = () => {
+      tabCountry.classList.add("active");
+      tabLang.classList.remove("active");
+      countryContent.classList.add("active");
+      langContent.classList.remove("active");
+    };
+
+    // 🟩 Load lựa chọn đã lưu
+    const savedLang = localStorage.getItem("lang");
+    const savedCountry = localStorage.getItem("country");
+
+    if (savedLang) {
+      [...langList.children].forEach(li => {
+        if (li.dataset.lang === savedLang) li.classList.add("selected");
+      });
+    }
+
+    if (savedCountry) {
+      [...countryList.children].forEach(li => {
+        if (li.dataset.country === savedCountry) li.classList.add("selected");
+      });
+    }
+
+    // 🌐 Chọn ngôn ngữ
+    langList.onclick = (e) => {
+      if (e.target.tagName === "LI") {
+        [...langList.children].forEach(li => li.classList.remove("selected"));
+        e.target.classList.add("selected");
+      }
+    };
+
+    // 💾 Nhấn OK → lưu ngôn ngữ
+    btnSaveLang.onclick = () => {
+      const selectedLang = document.querySelector("#lang-list li.selected")?.dataset.lang;
+      if (selectedLang) {
+        localStorage.setItem("lang", selectedLang);
+        console.log("💾 [SaveLang] =", selectedLang);
+        updateLangCountryDisplay();
+        location.reload();
+      }
+    };
+
+    // 🟡 Chọn quốc gia
+    countryList.onclick = (e) => {
+      if (e.target.tagName === "LI") {
+        [...countryList.children].forEach(li => li.classList.remove("selected"));
+        e.target.classList.add("selected");
+      }
+    };
+
+    // 💾 Lưu quốc gia
+    btnSaveCountry.onclick = () => {
+      const selected = document.querySelector("#country-list li.selected")?.dataset.country;
+      if (selected) {
+        localStorage.setItem("country", selected);
+        console.log("💾 [SaveCountry] =", selected);
+        updateLangCountryDisplay();
+        location.reload();
+      }
+    };
+  }
+
+  // 🧩 Cập nhật hiển thị
+  function updateLangCountryDisplay() {
+    const langDisplay = document.getElementById("langDisplay");
+    const countryDisplay = document.getElementById("countryDisplay");
+
+    const lang = localStorage.getItem("lang") || "vi";
+    const country = localStorage.getItem("country") || "Việt Nam";
+
+    if (langDisplay) langDisplay.textContent = lang.toUpperCase();
+    if (countryDisplay) countryDisplay.textContent = " | " + country;
+  }
+
+  // Gọi khi load trang
+  document.addEventListener("DOMContentLoaded", updateLangCountryDisplay);
+</script>
+<script>
+  const quocgiaMap = {
+    "United States": "🇺🇸 US",
+    "Việt Nam": "🇻🇳 VN",
+    "China": "🇨🇳 CN",
+    "Japan": "🇯🇵 JP",
+    "Korea": "🇰🇷 KR",
+    "India": "🇮🇳 IN",
+    "Nigeria": "🇳🇬 NG",
+    "Philippines": "🇵🇭 PH",
+    "Indonesia": "🇮🇩 ID",
+    "Malaysia": "🇲🇾 MY"
+  };
+
+  function updateLangCountryText() {
+    const display = document.getElementById("langCountryDisplay");
+    if (!display) return;
+
+    const lang = localStorage.getItem("lang") || "vi";
+    const countryName = localStorage.getItem("country") || "Việt Nam";
+    const countryCode = quocgiaMap[countryName] || countryName;
+
+    display.textContent = `🌐 ${lang.toUpperCase()} - ${countryCode.toUpperCase()}`;
+  }
+
+  document.addEventListener("DOMContentLoaded", updateLangCountryText);
+</script>
+<script>
+    const countryMap = {
+  "United States": "us",
+  "Việt Nam": "vn",
+  "China": "cn",
+  "Japan": "jp",
+  "Korea": "kr",
+  "India": "in",
+  "Nigeria": "ng",
+  "Philippines": "ph",
+  "Indonesia": "id",
+  "Malaysia": "ms"
+};
+
+function goPage(baseName) {
+  try {
+    const countryName = localStorage.getItem("country") || "Việt Nam";
+    const countryCode = countryMap[countryName] || countryName;
+    const defaultPage = `${baseName}.html`;
+
+    console.log("🌍 [goPage] Country Name =", countryName);
+    console.log("🌍 [goPage] Country Code =", countryCode);
+
+    if (!countryCode) {
+      console.log("⚠️ [goPage] Không có countryCode → mở trang mặc định:", defaultPage);
+      window.location.href = defaultPage;
+      return;
+    }
+
+    // Tạo đường dẫn theo quốc gia
+    const customPage = `country/${countryCode}/${baseName}-${countryCode}.html`;
+    console.log("🔗 [goPage] Thử mở:", customPage);
+
+    fetch(customPage, { method: "HEAD" })
+      .then(res => {
+        const target = res.ok ? customPage : defaultPage;
+        console.log("✅ [goPage] Điều hướng tới:", target);
+        window.location.href = target;
+      })
+      .catch(err => {
+        console.warn("⚠️ [goPage] Lỗi khi fetch:", err);
+        window.location.href = defaultPage;
+      });
+
+  } catch (e) {
+    console.error("❌ [goPage] Lỗi không mong muốn:", e);
+    window.location.href = `${baseName}.html`;
+  }
+}
+</script>
+
+<!-- Footer (tải động) -->
+  <div id="footer"></div>
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+<script src="secure/lang.js"></script>
+</body>
+</html>
