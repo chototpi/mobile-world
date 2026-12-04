@@ -1,4 +1,4 @@
-window.addEventListener("DOMContentLoaded", async () => {
+const loadLegacyLanguage = async () => {
     const lang = localStorage.getItem("lang") || "vi";
     const langFile = `/lang/${lang}.json`;
 
@@ -23,4 +23,10 @@ window.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
         console.error("Không thể tải ngôn ngữ:", err);
     }
-});
+};
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", loadLegacyLanguage, { once: true });
+} else {
+    loadLegacyLanguage();
+}

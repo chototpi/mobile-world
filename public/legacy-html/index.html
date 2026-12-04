@@ -316,7 +316,7 @@ console.log("🧠 localStorage.country =", localStorage.getItem("country"));
   }
 
   // Gọi khi load trang
-  document.addEventListener("DOMContentLoaded", updateLangCountryDisplay);
+  updateLangCountryDisplay();
 </script>
 <script>
   const quocgiaMap = {
@@ -343,7 +343,7 @@ console.log("🧠 localStorage.country =", localStorage.getItem("country"));
     display.textContent = `🌐 ${lang.toUpperCase()} - ${countryCode.toUpperCase()}`;
   }
 
-  document.addEventListener("DOMContentLoaded", updateLangCountryText);
+  updateLangCountryText();
 </script>
 <script>
     const countryMap = {
