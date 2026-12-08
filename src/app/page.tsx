@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import FooterNav from '@/components/footer-nav';
 
 type Language = 'en' | 'vi' | 'id' | 'ms' | 'zh' | 'ko' | 'jp' | 'hi';
 type Dictionary = Record<string, string>;
@@ -99,13 +100,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="bottom-nav" aria-label="Main navigation">
-        <Link href="/" className="bottom-nav-item"><span className="nav-icon">⌂</span><span>{t.footer_home || 'Trang chủ'}</span></Link>
-        <Link href="/pifind/pifind" className="bottom-nav-item"><img src="/image/pifind.svg" alt="" /><span>Pi find</span></Link>
-        <Link href="/assets" className="bottom-nav-item"><span className="nav-icon">◈</span><span>{t.footer_asset || 'Tài sản'}</span></Link>
-        <Link href="/chat" className="bottom-nav-item"><span className="nav-icon">☏</span><span>{t.footer_speech || 'Trò chuyện'}</span></Link>
-        <Link href="/me" className="bottom-nav-item"><span className="nav-icon">♙</span><span>{t.footer_account || 'Của tôi'}</span></Link>
-      </footer>
+      <FooterNav labels={{
+        home: t.footer_home || 'Trang chủ',
+        pifind: 'Pi find',
+        assets: t.footer_asset || 'Tài sản',
+        chat: t.footer_speech || 'Trò chuyện',
+        account: t.footer_account || 'Của tôi',
+      }} />
 
       {modalOpen && (
         <div className="locale-backdrop" onClick={() => setModalOpen(false)}>

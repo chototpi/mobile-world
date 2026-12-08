@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import FooterNav from "@/components/footer-nav";
 
 type Props = { htmlPath: string };
 
@@ -45,6 +46,23 @@ function assetUrl(raw: string, htmlPath: string) {
 
   return `/${normalized}${suffix}`;
 }
+const pagesWithFooter = new Set([
+  "aaaccount.html", "account-info.html", "account.html", "account1.html", "accountt.html",
+  "ad4525.html", "admin-buypi.html", "admin-deposit.html", "admin-electric.html",
+  "admin-kyc.html", "admin-other.html", "admin-qrpay.html", "admin-topup.html",
+  "admin-water.html", "admin-withdraw.html", "affiliate/commission.html", "affiliate/inviter.html",
+  "airline.html", "app-tos.html", "appdangky.html", "applogin.html", "assets.html", "assetsb.html",
+  "buypi.html", "buypiq.html", "changepass.html", "claimpi.html", "connect.html", "d-w.html",
+  "deposit.html", "depositpi.html", "depositpi1.html", "depositq.html", "donate.html", "donatee.html",
+  "donateee.html", "donategoc.html", "earnpi.html", "electric.html", "internet.html", "inviter.html",
+  "me.html", "notify.html", "partner.html", "payofpi.html", "pifind/explorer.html", "pifind/largest.html",
+  "pifind/pifind.html", "pifind/unlock.html", "piswap.html", "popup-buypi.html", "qrpay.html",
+  "qrpay1.html", "qrpay2.html", "qrpay314.html", "qrpay_cu.html", "rutpi.html", "sendpi.html",
+  "sendpii.html", "sendpi_cu.html", "shopping.html", "support.html", "television.html", "topup.html",
+  "topupi.html", "train.html", "ungho.html", "updateinfo.html", "verify-user.html", "verify-user1.html",
+  "w-deposit.html", "w-security.html", "water.html", "withdrawpi.html",
+]);
+
 function installLegacyFetchBridge() {
   const w = window as typeof window & { __payOfPiFetchBridge?: boolean };
   if (w.__payOfPiFetchBridge) return;
@@ -59,8 +77,13 @@ function installLegacyFetchBridge() {
       const url = new URL(rawUrl, window.location.href);
       const pathname = url.pathname;
 
-      // Shared HTML fragments live inside public/legacy-html.
-      if (/^\/?(footer|setting|header)\.html$/i.test(pathname)) {
+      // The old footer fragment is replaced by the shared React FooterNav.
+      if (/^\/?footer\.html$/i.test(pathname)) {
+        return new Response("", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+      }
+
+      // Other shared HTML fragments remain temporarily supported.
+      if (/^\/?(setting|header)\.html$/i.test(pathname)) {
         url.pathname = `/legacy-html/${pathname.split("/").pop()}`;
         target = url.toString();
       } else if (!pathname.startsWith("/legacy-html/") &&
@@ -177,6 +200,7 @@ export default function LegacyPage({ htmlPath }: Props) {
   return (
     <>
       <div id="legacy-root" ref={root} />
+      {pagesWithFooter.has(htmlPath) && <FooterNav />}
       {error && <div style={{ padding: 20, color: "#b42318" }}>{error}</div>}
     </>
   );

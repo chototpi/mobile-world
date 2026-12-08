@@ -31,3 +31,12 @@
 - `pifind.svg`
 
 All are referenced from `/image/`.
+
+## Footer/navigation update
+- Replaced the placeholder footer glyphs with the five original footer image assets: `/image/home.png`, `/image/pifind.svg`, `/image/asset.png`, `/image/chat.png`, and `/image/account.png`.
+- Extracted the footer into reusable `src/components/footer-nav.tsx`.
+- Footer destinations now use canonical Next.js routes: `/`, `/pifind/pifind`, `/assets`, `/chat`, and `/me` (no `.html` URLs).
+- Added active-route styling using the current pathname.
+- Footer labels continue to use the existing translation dictionary where keys are available.
+- The four PNG icons are expected to be supplied later under `public/image/`, consistent with the agreed image-directory convention.
+- Updated the catch-all route resolver to resolve incoming canonical Next.js paths against each route's `route` field, then load its matching legacy source during this transition. Static params now use canonical route paths (for example `/assets` and `/pifind/pifind`) instead of `.html` source filenames.
