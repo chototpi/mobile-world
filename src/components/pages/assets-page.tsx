@@ -1,40 +1,209 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
-import FooterNav from '@/components/footer-nav';
-import SiteHeader from '@/components/site-header';
-import { signInWithPi } from '@/lib/services/pi-auth';
 
-type HistoryItem = { created_at?: string; amount_change?: string | number; balance_after?: string | number | null; note?: string };
-const money = (value: unknown) => Number(value ?? 0).toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import SiteHeader from '@/components/site-header';
+
+const STYLES = String.raw`html, body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f7f9fc;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    /* Header luôn phủ toàn bộ chiều ngang màn hình */
+    header {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    header img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Khung nội dung chính được căn giữa */
+    .bodyy {
+        width: 100%;
+        max-width: 532px;
+        margin: 0 auto;
+        padding: 12px;
+        box-sizing: border-box;
+        background: #f7f9fc;
+    }
+    
+    h2 {
+      margin: 20px 10px 10px;
+      font-weight: 600;
+      text-align: center;
+      color: #444;
+    }
+
+        .wallet-box {
+       width: 100%;
+        max-width: 500px;
+        background: #fff;
+        border: 1px solid #e0e6ed;
+        padding: 16px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-sizing: border-box;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .wallet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wallet-balance {
+      font-size: 26px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .wallet-actions {
+      display: flex;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .action-deposit {
+      background: #2962ff;
+      color: #fff;
+    }
+    .action-withdraw {
+      background: #eee;
+    }
+    .action-buypi {
+  background: #eee;
+  position: relative; /* 👈 Thêm dòng này */
+}
+.new-badge {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(255,0,0,0.4);
+  animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.2); opacity: 0.7; }
+}
+    .action-history {
+      background: #eee;
+    }
+    h3 {
+      margin: 20px 0 10px;
+      text-align: center;
+    }
+    .history-table {
+        width: 100%;
+        max-width: 500px;
+        background: #fff;
+        border-radius: 10px;
+        border-collapse: collapse;
+        margin: 12px auto 0;
+        font-size: 12px;
+        /* 👈 Giảm cỡ chữ toàn bảng */
+    }
+    .history-table th,
+    .history-table td {
+        padding: 4px 6px;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+
+    .history-table thead tr {
+        background: #fafafa;
+    }`;
+
+const SCRIPTS = [
+  "https://sdk.minepi.com/pi-sdk.js",
+  "/secure/signin.js?v=20112026",
+  "/secure/pages/assets-1.js",
+  "/secure/pages/assets-2.js",
+  "/secure/pages/assets-3.js",
+  "/secure/lang.js",
+];
 
 export default function AssetsPage() {
-  const [username, setUsername] = useState(''); const [uid, setUid] = useState('');
-  const [balance, setBalance] = useState('0.0000'); const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [loading, setLoading] = useState(false); const [showBalance, setShowBalance] = useState(true); const [error, setError] = useState('');
-  const load = useCallback(async (currentUid: string, currentUsername: string) => {
-    if (!currentUid || !currentUsername) { setHistory([]); return; }
-    setLoading(true); setError('');
-    try {
-      const [balanceRes, historyRes] = await Promise.all([
-        fetch('/wallet-backend-v2/api/get-balance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: currentUid }), cache: 'no-store' }),
-        fetch('/wallet-backend-v2/api/balance-history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: currentUsername, uid: currentUid }), cache: 'no-store' }),
-      ]);
-      const balanceData = await balanceRes.json(); const historyData = await historyRes.json();
-      if (balanceData.success) setBalance(String(balanceData.balance ?? 0));
-      if (historyData.success && Array.isArray(historyData.data)) setHistory(historyData.data);
-      else if (!historyData.success) setError(historyData.error || 'Không tải được lịch sử số dư.');
-    } catch { setError('Không thể kết nối máy chủ. Vui lòng thử lại.'); }
-    finally { setLoading(false); }
-  }, []);
-  useEffect(() => { const u = localStorage.getItem('username') || ''; const id = localStorage.getItem('uid') || ''; setUsername(u); setUid(id); if (u && id) void load(id, u); }, [load]);
-  const login = async () => { try { const user = await signInWithPi(); setUsername(user.username); setUid(user.uid); await load(user.uid, user.username); } catch (e) { alert(e instanceof Error ? e.message : 'Đăng nhập thất bại'); } };
-  const requireLogin = (href: string) => { if (!uid || !username) { alert('Vui lòng đăng nhập bằng Pi trước.'); return; } window.location.href = href; };
-  return <main className="app-page assets-page"><SiteHeader /><header className="app-page-header"><p className="eyebrow">PAY OF PI WALLET</p><h1>Tài sản của bạn</h1><p>Theo dõi số dư Pi và biến động tài khoản</p></header>
-    <section className="wallet-card"><div className="wallet-card-top"><span>Tổng số dư (π)</span><button className="icon-button" onClick={() => setShowBalance(v => !v)} aria-label="Ẩn hoặc hiện số dư">{showBalance ? '◉' : '◎'}</button></div>
-      {username ? <><div className="wallet-username">Xin chào, {username}</div><div className="wallet-amount">{showBalance ? money(balance) : '••••••••'} <small>π</small></div></> : <div className="wallet-login"><p>Đăng nhập để xem số dư và lịch sử giao dịch</p><button className="primary-button" onClick={login}>Login with Pi</button></div>}
-      <div className="wallet-actions"><button onClick={() => requireLogin('/depositpi')}>＋ Nạp Pi</button><button onClick={() => requireLogin('/sendpi')}>↗ Gửi Pi</button><button onClick={() => requireLogin('/buypi')}>◎ Mua π mới</button><button onClick={() => requireLogin('/d-w')}>▤ Lịch sử</button></div>
-    </section>
-    <section className="content-card"><div className="section-heading"><div><h2>Biến động số dư</h2><p>Lịch sử thay đổi số dư Pi</p></div><span className="soft-pill">{history.length} giao dịch</span></div>
-      {!username ? <div className="empty-state">Đăng nhập để xem lịch sử số dư.</div> : loading ? <div className="empty-state">Đang tải dữ liệu...</div> : error ? <div className="error-state">{error}</div> : history.length === 0 ? <div className="empty-state">Chưa có biến động số dư.</div> : <div className="table-scroll"><table className="data-table"><thead><tr><th>Thời gian</th><th>Thay đổi (π)</th><th>Số dư (π)</th><th>Nội dung</th></tr></thead><tbody>{history.map((item, index) => { const amount = Number(item.amount_change || 0); const date = item.created_at ? new Date(item.created_at) : null; return <tr key={`${item.created_at || 'row'}-${index}`}><td>{date && !Number.isNaN(date.getTime()) ? <>{date.toLocaleTimeString('vi-VN')}<small>{date.toLocaleDateString('vi-VN')}</small></> : '—'}</td><td className={amount >= 0 ? 'positive' : 'negative'}>{amount > 0 ? '+' : ''}{money(amount)}</td><td>{item.balance_after == null ? '—' : money(item.balance_after)}</td><td>{item.note || '—'}</td></tr>; })}</tbody></table></div>}
-    </section><div className="page-bottom-space"/><FooterNav /></main>;
+  return (
+    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <div className="bodyy">
+        <h2 data-i18n="personal_assets">TÀI SẢN CỦA BẠN</h2>
+        <div className="wallet-box">
+          <div className="wallet-header">
+            <span data-i18n="total_balance">Tổng số dư (π):</span>
+            {' '}
+            <span>👁️</span>
+          </div>
+          <div id="loginBox" style={{ textAlign: "center", display: "none" }}>
+            <button onClick={(event) => legacyCall("signIn")} data-i18n="login" style={{ margin: "10px 0px 0px", padding: "8px 30px", fontSize: "14px", fontWeight: "600", color: "#fff", background: "#84c8e8", border: "none", borderRadius: "12px", cursor: "pointer", boxShadow: "0 4px 12px #84c8e8", transition: "all 0.25s ease" }}>Login with Pi</button>
+          </div>
+          <div id="balanceBox" className="wallet-balance" style={{ display: "none" }}>0.0</div>
+          <div className="wallet-actions">
+            <button className="action-btn action-deposit" onClick={(event) => legacyCall("goDeposit")} data-i18n="wallet_deposit">Nạp Pi</button>
+            {' '}
+            <button className="action-btn action-withdraw" onClick={(event) => legacyCall("goWithdraw")} data-i18n="wallet_sendpi">Gửi Pi</button>
+            {' '}
+            <button className="action-btn action-buypi" onClick={(event) => legacyCall("goBuypi")}>
+              <span data-i18n="wallet_buypi">Mua π</span>
+              {' '}
+              <span className="new-badge" data-i18n="wallet_new_badge">Mới</span>
+            </button>
+            {' '}
+            <button className="action-btn action-history" onClick={(event) => legacyCall("goHistory")} data-i18n="wallet_history">Lịch sử</button>
+          </div>
+        </div>
+        <div className="history-table">
+          <h3 style={{ padding: "20px" }} data-i18n="balance_fluctuations">BIẾN ĐỘNG SỐ DƯ</h3>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Amount (π)</th>
+                <th>Balance</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td colSpan={4} style={{ textAlign: "center" }}>Đang tải...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+      </div>
+    </LegacyShell>
+  );
 }

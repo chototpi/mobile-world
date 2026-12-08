@@ -1,28 +1,305 @@
 'use client';
-import { ChangeEvent, useEffect, useState } from 'react';
-import Link from 'next/link';
-import FooterNav from '@/components/footer-nav';
+
+import LegacyShell, { legacyCall, legacyEval, reloadOnLocaleChange } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
-import { signInWithPi } from '@/lib/services/pi-auth';
-const API='https://payofpi.click/wallet-backend-v2/api';
-const menu=[
- {icon:'♙',label:'Thông tin người dùng',href:'/account-info'},
- {icon:'▣',label:'Chính sách bảo mật & Điều khoản dịch vụ',href:'/app-tos'},
- {icon:'🎁',label:'Kiếm Pi hàng ngày',href:'/earnpi'},
- {icon:'✦',label:'Đối tác liên kết',href:'/affiliate/commission',badge:'Mới'},
- {icon:'♧',label:'Giới thiệu',href:'/affiliate/inviter',badge:'Mới'},
- {icon:'♡',label:'Donate',href:'/donate'},
- {icon:'ⓘ',label:'Hỗ trợ',href:'/support'},
+
+const STYLES = String.raw`body {
+      margin: 0;
+      padding-bottom: 80px; /* Để chừa khoảng cho footer cố định */
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+    }
+    header img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px auto;
+    width: fit-content;
+    }
+    .social-icons img {
+    width: 25px;
+    height: 25px;
+    transition: transform 0.2s;
+    }
+    .social-icons img:hover {
+    transform: scale(1.2);
+    }
+    .menu {
+      margin: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    .menu-item span {
+      margin-left: 12px;
+      flex: 1;
+    }
+    .menu-item i {
+      color: #999;
+    }
+    .account-box {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: #fff;
+      border-radius: 12px;
+      margin: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .account-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px; /* khoảng cách giữa icon QR và button */
+    }
+    .account-box img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+    .account-info {
+      flex: 1;
+    }
+    .account-info h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .account-info p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .sendkyc {
+      display: inline-block;
+      background: #fcf0f8;
+      color: #f75771;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    .verified {
+      display: inline-block;
+      background: #e6f8ec;
+      color: #2ecc71;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .pending {
+      display: inline-block;
+      background: #f9fad7;
+      color: orange;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .rejected {
+      display: inline-block;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .unverified {
+      display: inline-block;
+      background: #fcf0f8;
+      color: #f75771;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .row {
+      margin: 6px 0;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+.avatar-container {
+  display: inline-block;
+  cursor: pointer;
+}
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #6c2bd9;
+  object-fit: cover;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(108, 43, 217, 0.5);
+}
+
+.menu-item > span:first-of-type {
+    margin-left: 12px;
+    flex: 0 0 auto;
+}
+
+.menu-item .new-badge {
+    flex: 0 0 auto;
+    margin-left: 8px;
+    background: #ff3b3b;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+    animation: pulse 1.2s infinite alternate;
+    white-space: nowrap;
+}
+
+.menu-item > i:last-child {
+    margin-left: auto;
+}`;
+
+const SCRIPTS = [
+  "https://sdk.minepi.com/pi-sdk.js",
+  "/secure/signin.js?v=20112026",
+  "/secure/me.js?v=20112026",
+  "/secure/lang.js",
+  "/secure/pages/me-1.js",
+  "/secure/pages/me-2.js",
 ];
-async function resizeImage(file:File,maxSize:number){return new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Không đọc được ảnh'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Ảnh không hợp lệ'));img.onload=()=>{const scale=Math.min(1,maxSize/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');if(!ctx)return reject(new Error('Không xử lý được ảnh'));ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.82));};img.src=String(reader.result);};reader.readAsDataURL(file);});}
-export default function MePage(){
- const [username,setUsername]=useState('');const [uid,setUid]=useState('');const [avatar,setAvatar]=useState('/image/avatapayofpi.jpg');const [kyc,setKyc]=useState('');const [busy,setBusy]=useState(false);const [isAdmin,setIsAdmin]=useState(false);
- useEffect(()=>{const name=localStorage.getItem('username')||'';const id=localStorage.getItem('uid')||'';setUsername(name);setUid(id);setIsAdmin(localStorage.getItem('role')==='admin');if(name){void fetch(`${API}/get-avata/${encodeURIComponent(name)}?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.success&&d.avatar)setAvatar(d.avatar);}).catch(()=>{});void fetch(`https://payofpi.click/payment-backend/api-proxy/status-kyc?uid=${encodeURIComponent(id)}&username=${encodeURIComponent(name)}`,{headers:{Accept:'application/json'}}).then(r=>r.json()).then(d=>{if(d.success&&d.kyc?.status)setKyc(d.kyc.status);}).catch(()=>{});}},[]);
- const login=async()=>{try{setBusy(true);const user=await signInWithPi();setUsername(user.username);setUid(user.uid);window.location.reload();}catch(e){alert(e instanceof Error?e.message:'Đăng nhập thất bại');}finally{setBusy(false);}};
- const upload=async(e:ChangeEvent<HTMLInputElement>)=>{const file=e.target.files?.[0];if(!file)return;if(!uid||!username){alert('Vui lòng đăng nhập lại trước khi tải ảnh.');return;}if(!file.type.startsWith('image/')){alert('Vui lòng chọn tệp hình ảnh.');return;}if(file.size>8*1024*1024){alert('Ảnh không được vượt quá 8MB.');return;}try{const base64=await resizeImage(file,400);if(!window.confirm('Bạn có muốn lưu ảnh này làm ảnh đại diện?'))return;setAvatar(base64);const res=await fetch(`${API}/upload-avata`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,username,avatar:base64})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.message||'Không thể lưu ảnh');alert('Đã cập nhật ảnh đại diện.');}catch(err){alert(err instanceof Error?err.message:'Không thể tải ảnh lên.');setAvatar('/image/avatapayofpi.jpg');}finally{e.target.value='';}};
- const logout=()=>{localStorage.removeItem('username');localStorage.removeItem('uid');localStorage.removeItem('linked-username');window.location.href='/';};
- const kycLabel=kyc==='approved'?'Đã xác minh':kyc==='pending'?'Chờ duyệt':kyc==='rejected'?'Bị từ chối':kyc?'Chưa xác minh':'';
- return <main className="app-page me-page"><SiteHeader /><header className="app-page-header"><p className="eyebrow">PAY OF PI ACCOUNT</p><h1>Của tôi</h1><p>Quản lý tài khoản và các tiện ích</p></header><section className="profile-card"><label className="avatar-picker" title={username?'Thay đổi ảnh đại diện':'Ảnh đại diện'}><img src={avatar} alt="Ảnh đại diện"/><input type="file" accept="image/*" onChange={upload} disabled={!username}/><span>＋</span></label>{username?<div className="profile-details"><h2>{username}</h2><span className="verified-pill">● Đã đăng nhập</span>{kycLabel&&<span className={`kyc-pill ${kyc}`}>{kycLabel}</span>}</div>:<div className="profile-details"><h2>Chào mừng bạn</h2><p>Đăng nhập để sử dụng đầy đủ dịch vụ Pay Of Pi.</p><button className="primary-button" onClick={login} disabled={busy}>{busy?'Đang đăng nhập...':'Login with Pi'}</button></div>}</section>
- <section className="menu-card">{menu.map(item=><Link href={item.href} key={item.href} className="account-menu-item"><span className="menu-symbol">{item.icon}</span><span className="menu-label">{item.label}</span>{item.badge&&<span className="new-pill">{item.badge}</span>}<span className="menu-chevron">›</span></Link>)}{username&&<button className="account-menu-item logout-item" onClick={logout}><span className="menu-symbol">⇥</span><span className="menu-label">Đăng xuất</span><span className="menu-chevron">›</span></button>}</section>
- <div className="social-links">{[['facebook.png','Facebook','https://www.facebook.com/share/g/19cQbEEAp1/?mibextid=wwXIfr'],['telegram.png','Telegram','https://t.me/payofpi'],['x.png','X','https://x.com/payofpi'],['youtube.png','YouTube','https://youtube.com/@payofpi']].map(([image,label,url])=><a key={label} href={url} target="_blank" rel="noreferrer"><img src={`/image/${image}`} alt={label}/></a>)}{isAdmin&&<Link href="/ad4525"><img src="/image/admin.png" alt="Admin"/></Link>}</div><div className="page-bottom-space"/><FooterNav/></main>;
+
+export default function MePage() {
+  return (
+    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <div className="account-box">
+        <div className="avatar-container">
+          <img id="userAvatar" src="/image/avatapayofpi.jpg" alt="Avatar" className="avatar" />
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" style={{ display: "none" }} />
+        {' '}
+        <button id="loginBtn" onClick={(event) => legacyCall("signIn")} data-i18n="unverified" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "8px 30px", fontSize: "14px", fontWeight: "600", color: "#fff", background: "#84c8e8", border: "none", borderRadius: "12px", cursor: "pointer", boxShadow: "0 4px 12px #84c8e8", transition: "all 0.25s ease" }} onMouseOver={legacyEval("this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 18px rgba(106,92,255,0.5)'")} onMouseOut={legacyEval("this.style.transform='none';this.style.boxShadow='0 4px 12px rgba(106,92,255,0.4)'")} onMouseDown={legacyEval("this.style.transform='scale(0.97)'")} onMouseUp={legacyEval("this.style.transform='translateY(-2px)'")}>Login with Pi</button>
+        <div id="accountBox" className="account-info" style={{ display: "none" }}>
+          <h3>
+            <span data-i18n="greeting">Xin chào</span>
+            ,
+            {' '}
+            <span id="username"></span>
+          </h3>
+          <span id="verified" data-i18n="verified">Login with Pi</span>
+          {' '}
+          <span id="kyc"></span>
+        </div>
+        <div className="account-actions">
+          <i className="fas fa-qrcode" style={{ fontSize: "22px", color: "#666" }}></i>
+        </div>
+      </div>
+      <div className="menu">
+        <div className="menu-item" onClick={() => { window.location.href = "/account-info"; }}>
+          <i className="fas fa-user"></i>
+          {' '}
+          <span data-i18n="menu_user_info">Thông tin người dùng</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/app-tos"; }}>
+          <i className="fas fa-lock"></i>
+          {' '}
+          <span data-i18n="menu_policy_terms">{"Chính sách bảo mật & Điều khoản dịch vụ"}</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/earnpi"; }}>
+          <i className="fas fa-gift"></i>
+          {' '}
+          <span data-i18n="earnpi">Kiếm Pi hàng ngày</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/affiliate/commission"; }}>
+          <i className="fas fa-gift"></i>
+          {' '}
+          <span data-i18n="affiliate-program">Đối tác liên kết</span>
+          {' '}
+          <span className="new-badge" data-i18n="wallet_new_badge">Mới</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/affiliate/inviter"; }}>
+          <i className="fas fa-gift"></i>
+          {' '}
+          <span data-i18n="menu_about">Giới thiệu</span>
+          {' '}
+          <span className="new-badge" data-i18n="wallet_new_badge">Mới</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/donate"; }}>
+          <i className="fas fa-gift"></i>
+          {' '}
+          <span data-i18n="donate">Donate</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div className="menu-item" onClick={() => { window.location.href = "/support"; }}>
+          <i className="fas fa-headset"></i>
+          {' '}
+          <span data-i18n="menu_support">Hỗ trợ</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+        <div id="logoutMenu" className="menu-item" style={{ display: "none" }}>
+          <i className="fas fa-headset"></i>
+          {' '}
+          <span onClick={(event) => legacyCall("signOut")} data-i18n="logout">Logout</span>
+          {' '}
+          <i className="fas fa-chevron-right"></i>
+        </div>
+      </div>
+      <div className="social-icons">
+        <a href="https://www.facebook.com/share/g/19cQbEEAp1/?mibextid=wwXIfr" target="_blank">
+          <img src="/image/facebook.png" alt="Facebook" />
+        </a>
+        {' '}
+        <a href="https://t.me/payofpi" target="_blank">
+          <img src="/image/telegram.png" alt="Telegram" />
+        </a>
+        {' '}
+        <a href="https://x.com/payofpi" target="_blank">
+          <img src="/image/x.png" alt="X" />
+        </a>
+        {' '}
+        <a href="https://youtube.com/@payofpi" target="_blank">
+          <img src="/image/youtube.png" alt="YouTube" />
+        </a>
+        {' '}
+        <img id="adminIcon" src="/image/admin.png" alt="Admin" style={{ cursor: "pointer", display: "none" }} onClick={() => { window.location.href = "/ad4525"; }} />
+      </div>
+      <br />
+    </LegacyShell>
+  );
 }
