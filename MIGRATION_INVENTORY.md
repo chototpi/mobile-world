@@ -1,0 +1,97 @@
+# Source inventory
+
+- HTML: 88
+- JavaScript: 52
+- CSS: 4
+- JSON language files: 8
+- Total archive entries: 163
+
+## HTML pages
+- `aaaccount.html` → `/aaaccount`
+- `account-info.html` → `/account-info`
+- `account.html` → `/account`
+- `account1.html` → `/account1`
+- `accountt.html` → `/accountt`
+- `ad4525.html` → `/ad4525`
+- `admin-buypi.html` → `/admin-buypi`
+- `admin-deposit.html` → `/admin-deposit`
+- `admin-electric.html` → `/admin-electric`
+- `admin-kyc.html` → `/admin-kyc`
+- `admin-other.html` → `/admin-other`
+- `admin-qrpay.html` → `/admin-qrpay`
+- `admin-topup.html` → `/admin-topup`
+- `admin-water.html` → `/admin-water`
+- `admin-withdraw.html` → `/admin-withdraw`
+- `affiliate/commission.html` → `/affiliate/commission`
+- `affiliate/inviter.html` → `/affiliate/inviter`
+- `airline.html` → `/airline`
+- `app-tos.html` → `/app-tos`
+- `appdangky.html` → `/appdangky`
+- `applogin.html` → `/applogin`
+- `assets.html` → `/assets`
+- `assetsb.html` → `/assetsb`
+- `buypi.html` → `/buypi`
+- `buypiq.html` → `/buypiq`
+- `changepass.html` → `/changepass`
+- `chat.html` → `/chat`
+- `checkwl.html` → `/checkwl`
+- `claimpi.html` → `/claimpi`
+- `connect.html` → `/connect`
+- `d-w.html` → `/d-w`
+- `deposit.html` → `/deposit`
+- `depositpi.html` → `/depositpi`
+- `depositpi1.html` → `/depositpi1`
+- `depositq.html` → `/depositq`
+- `desktop.html` → `/desktop`
+- `donate.html` → `/donate`
+- `donatee.html` → `/donatee`
+- `donateee.html` → `/donateee`
+- `donategoc.html` → `/donategoc`
+- `earnpi.html` → `/earnpi`
+- `electric.html` → `/electric`
+- `footer.html` → `/footer`
+- `header.html` → `/header`
+- `index.html` → `/`
+- `internet.html` → `/internet`
+- `inviter.html` → `/inviter`
+- `me.html` → `/me`
+- `ms.html` → `/ms`
+- `mw.html` → `/mw`
+- `notify.html` → `/notify`
+- `openpi.html` → `/openpi`
+- `partner.html` → `/partner`
+- `payofpi.html` → `/payofpi`
+- `pifind/explorer.html` → `/pifind/explorer`
+- `pifind/largest.html` → `/pifind/largest`
+- `pifind/pifind.html` → `/pifind/pifind`
+- `pifind/unlock.html` → `/pifind/unlock`
+- `piswap.html` → `/piswap`
+- `pop.html` → `/pop`
+- `popup-buypi.html` → `/popup-buypi`
+- `popup-kyc.html` → `/popup-kyc`
+- `qrpay.html` → `/qrpay`
+- `qrpay1.html` → `/qrpay1`
+- `qrpay2.html` → `/qrpay2`
+- `qrpay314.html` → `/qrpay314`
+- `qrpay_cu.html` → `/qrpay_cu`
+- `rutpi.html` → `/rutpi`
+- `sendpi.html` → `/sendpi`
+- `sendpi_cu.html` → `/sendpi_cu`
+- `sendpii.html` → `/sendpii`
+- `setting.html` → `/setting`
+- `shopping.html` → `/shopping`
+- `signin/callback.html` → `/signin/callback`
+- `sudoku.html` → `/sudoku`
+- `support.html` → `/support`
+- `television.html` → `/television`
+- `topup.html` → `/topup`
+- `topupi.html` → `/topupi`
+- `train.html` → `/train`
+- `ungho.html` → `/ungho`
+- `updateinfo.html` → `/updateinfo`
+- `verify-user.html` → `/verify-user`
+- `verify-user1.html` → `/verify-user1`
+- `w-deposit.html` → `/w-deposit`
+- `w-security.html` → `/w-security`
+- `water.html` → `/water`
+- `withdrawpi.html` → `/withdrawpi`
