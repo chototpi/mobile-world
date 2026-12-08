@@ -42,13 +42,13 @@ function handleIncompletePayment(payment) {
   const txid = payment.transaction?.txid;
   if (!txid) return;
 
-  fetch("/wallet-backend-v2/api/approve-payment", {
+  fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ paymentId })
   })
     .then(() => {
-      return fetch("/wallet-backend-v2/api/complete-topup-payment", {
+      return fetch("https://api.onlypi.me/server/payofpi/api/complete-topup-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId, txid })
@@ -99,7 +99,7 @@ async function submitPayment() {
     const amountPi = piPrice > 0 ? (totalVND / (piPrice * 27000)).toFixed(6) : 0;
 
     // ✅ Kiểm tra số dư
-    const resBalance = await fetch("/wallet-backend-v2/api/get-balance", {
+    const resBalance = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid })
@@ -109,7 +109,7 @@ async function submitPayment() {
 
     if (balance >= amountPi) {
       // 🔹 Thanh toán từ số dư ví nội bộ
-      const resPay = await fetch("/wallet-backend-v2/api/pay-topup-balance", {
+      const resPay = await fetch("https://api.onlypi.me/server/payofpi/api/pay-topup-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -137,14 +137,14 @@ async function submitPayment() {
         },
         {
           onReadyForServerApproval(paymentId) {
-            fetch("/wallet-backend-v2/api/approve-payment", {
+            fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId })
             }).catch(err => console.error("❌ Approve error:", err));
           },
           onReadyForServerCompletion(paymentId, txid) {
-            fetch("/wallet-backend-v2/api/complete-topup-payment", {
+            fetch("https://api.onlypi.me/server/payofpi/api/complete-topup-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId, txid })
@@ -154,7 +154,7 @@ async function submitPayment() {
           },
           onCancel(paymentId) {
             console.warn("❌ Người dùng hủy giao dịch:", paymentId);
-            fetch("/wallet-backend-v2/api/cancel-payment", {
+            fetch("https://api.onlypi.me/server/payofpi/api/cancel-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId })

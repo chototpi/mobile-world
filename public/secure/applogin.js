@@ -23,7 +23,7 @@ async function login() {
   }
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/login-otp", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/login-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password })
@@ -66,7 +66,7 @@ async function confirmOtp() {
   }
 
   try {
-    const res = await fetch("/wallet-backend-v2/confirm-login-otp", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/confirm-login-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid, otp })
@@ -99,7 +99,7 @@ function closeOtpModal() {
     const username = localStorage.getItem("tmp-username");
 
     if (uid) {
-        fetch("/wallet-backend-v2/cancel-login-otp", {
+        fetch("https://api.onlypi.me/server/payofpi/cancel-login-otp", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ uid })

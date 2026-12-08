@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =======================================================
   async function updateKycStatus() {
     try {
-      const URL_VERIFY = `https://payofpi.click/wallet-backend-v2/api/status-kyc?uid=${uid}&username=${username}`;
+      const URL_VERIFY = `https://api.onlypi.me/server/payofpi/api/status-kyc?uid=${uid}&username=${username}`;
       const URL_PAYMENT = `https://payofpi.click/payment-backend/api-proxy/status-kyc?uid=${uid}&username=${username}`;
 
       console.log("🔍 Kiểm tra KYC từ 2 nguồn...");
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   async function loadBalance() {
     if (!uid) return;
     try {
-      const res = await fetch("/wallet-backend-v2/api/get-balance-by-username", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance-by-username", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username }),
@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             console.log("💡 Ví M-address — thử chuyển nội bộ...");
 
             try {
-                const res = await fetch("/wallet-backend-v2/sendpi-internal", {
+                const res = await fetch("https://api.onlypi.me/server/payofpi/sendpi-internal", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ uid, username, amount, address }),
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     // =======================================================
     async function sendExternalPi(uid, username, amount, address) {
         try {
-            const res = await fetch("/wallet-backend-v2/sendpi-internal", {
+            const res = await fetch("https://api.onlypi.me/server/payofpi/sendpi-internal", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid, username, amount, address }),
@@ -210,7 +210,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // ⚙️ Nếu yêu cầu OTP
     if (data.requireOtp) {
-      const resOtp = await fetch("/wallet-backend-v2/withdraw-otp", {
+      const resOtp = await fetch("https://api.onlypi.me/server/payofpi/withdraw-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, username, amount, address }),
@@ -265,7 +265,7 @@ const messages = {
       return;
     }
     try {
-      const res = await fetch("/wallet-backend-v2/confirm-withdraw-otp", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/confirm-withdraw-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, otp }),
@@ -293,7 +293,7 @@ const messages = {
     if (!window.currentWithdrawId) return;
 
     try {
-      const res = await fetch("/wallet-backend-v2/cancel-withdraw", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/cancel-withdraw", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, withdraw_id: window.currentWithdrawId }),

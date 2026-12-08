@@ -86,7 +86,7 @@ async function submitPayment() {
 
   try {
     // Kiểm tra số dư balance
-    const resBalance = await fetch("/wallet-backend-v2/api/get-balance", {
+    const resBalance = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid })
@@ -96,7 +96,7 @@ async function submitPayment() {
 
     if (balance >= amountPi) {
       // Thanh toán bằng balance
-      const resPay = await fetch("/wallet-backend-v2/api/pay-deposit-balance", {
+      const resPay = await fetch("https://api.onlypi.me/server/payofpi/api/pay-deposit-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -128,7 +128,7 @@ async function submitPayment() {
   // ✅ Lịch sử nạp tiền
   function loadHistory() {
     if (!uid) return;
-    fetch(`/wallet-backend-v2/api/deposit-history?username=${username}`)
+    fetch(`https://api.onlypi.me/server/payofpi/api/deposit-history?username=${username}`)
       .then(res => res.json())
       .then(data => {
         const tbody = document.getElementById("historyBody");

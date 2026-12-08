@@ -16,7 +16,7 @@ const piUsername = localStorage.getItem("username");
   }
 
   try {
-    const res = await fetch("https://payofpi.click/wallet-backend-v2/api/login", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password })

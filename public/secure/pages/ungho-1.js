@@ -16,14 +16,14 @@
         },
         {
           onReadyForServerApproval: function(paymentId) {
-            fetch("/wallet-backend-v2/api/approve-payment", {
+            fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId })
             });
           },
           onReadyForServerCompletion: function(paymentId, txid) {
-            fetch("/wallet-backend-v2/api/complete-donate-payment", {
+            fetch("https://api.onlypi.me/server/payofpi/api/complete-donate-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId, txid })

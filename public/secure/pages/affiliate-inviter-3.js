@@ -1,5 +1,5 @@
 const AFFILIATE_API =
-    "/wallet-backend-v2/api/affiliate/";
+    "https://api.onlypi.me/server/payofpi/api/affiliate/";
 
 async function bindInviter() {
 
@@ -114,7 +114,7 @@ async function loadInviterStatus() {
     }
 
     const response = await fetch(
-      "/wallet-backend-v2/api/affiliate/inviter-status",
+      "https://api.onlypi.me/server/payofpi/api/affiliate/inviter-status",
       {
         method: "POST",
         headers: {

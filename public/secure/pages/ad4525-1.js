@@ -3,7 +3,7 @@
 // ===============================
 async function loadPendingCounts() {
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin-pending-counts", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin-pending-counts", {
       cache: "no-store" // ⚠️ tránh cache khi back
     });
     const counts = await res.json();

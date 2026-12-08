@@ -36,7 +36,7 @@
       return;
     }
 
-    fetch("/wallet-backend-v2/api/security", {
+    fetch("https://api.onlypi.me/server/payofpi/api/security", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, uid, name, phone_number, email })

@@ -33,7 +33,7 @@ export async function signInWithPi(): Promise<PiAuthResult> {
   if (!window.Pi) throw new Error('Pi SDK chưa sẵn sàng. Vui lòng mở bằng Pi Browser.');
   window.Pi.init({ version: '2.0', sandbox: false });
   const auth = await window.Pi.authenticate(['username', 'payments'], () => undefined);
-  const response = await fetch('/wallet-backend-v2/api/signin', {
+  const response = await fetch('https://api.onlypi.me/server/payofpi/api/signin', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ accessToken: auth.accessToken }),
   });

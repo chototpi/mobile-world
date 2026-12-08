@@ -10,7 +10,7 @@ async function verifyAccessToken() {
   try {
 
     const res = await fetch(
-      "/wallet-backend-v2/api/verify-token",
+      "https://api.onlypi.me/server/payofpi/api/verify-token",
       {
         headers: {
           Authorization: `Bearer ${accessToken}`

@@ -1,4 +1,4 @@
-const API_BASE = "/wallet-backend-v2/api/affiliate/commission";
+const API_BASE = "https://api.onlypi.me/server/payofpi/api/affiliate/commission";
 let selectedPeriod = "all";
 let currentPage = 1;
 let hasMore = false;

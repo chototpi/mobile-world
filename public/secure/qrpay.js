@@ -243,7 +243,7 @@ async function submitPayment() {
 
         // 1. Kiểm tra trạng thái PayOS tại frontend
         const resStatus = await fetch(
-            "/wallet-backend-v2/api/service-status/payos"
+            "https://api.onlypi.me/server/payofpi/api/service-status/payos"
         );
 				const statusResult = await resStatus.json();
 
@@ -270,7 +270,7 @@ async function submitPayment() {
 
         // 3. Kiểm tra số dư
         const resBalance = await fetch(
-            "/wallet-backend-v2/api/get-balance",
+            "https://api.onlypi.me/server/payofpi/api/get-balance",
             {
                 method: "POST",
                 headers: {
@@ -302,7 +302,7 @@ async function submitPayment() {
             (bank || "").toLowerCase().includes("momo");
 
         const resPay = await fetch(
-            "/wallet-backend-v2/api/payos-qr-balance",
+            "https://api.onlypi.me/server/payofpi/api/payos-qr-balance",
             {
                 method: "POST",
                 headers: {
@@ -397,7 +397,7 @@ async function submitPayment() {
     // 📋 Kiểm tra thông tin cá nhân người dùng từ bảng user_security
 async function checkUserInfo(username) {
   try {
-    const res = await fetch(`/wallet-backend-v2/user-security?username=${encodeURIComponent(username)}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/user-security?username=${encodeURIComponent(username)}`);
     const data = await res.json();
 
     if (!data.success || !data.data) return false;

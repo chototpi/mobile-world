@@ -1,6 +1,6 @@
 async function loadPayments() {
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin/pending-withdraw");
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/pending-withdraw");
     const data = await res.json();
 
     const tbody = document.getElementById("paymentTable");
@@ -71,7 +71,7 @@ async function loadPayments() {
 async function getKycStatus(username) {
   try {
     const res = await fetch(
-      `/wallet-backend-v2/api/status-kyc?username=${encodeURIComponent(username)}`
+      `https://api.onlypi.me/server/payofpi/api/status-kyc?username=${encodeURIComponent(username)}`
     );
     const data = await res.json();
 
@@ -98,7 +98,7 @@ async function approve(id) {
   }
   try {
     const res = await fetch(
-      "/wallet-backend-v2/api/admin/approve-withdraw-auto",
+      "https://api.onlypi.me/server/payofpi/api/admin/approve-withdraw-auto",
       {
         method: "POST",
         headers: {
@@ -135,7 +135,7 @@ async function approve(id) {
 
 async function sync(id) {
 if (!confirm("✅ Bạn muốn đồng bộ giao dịch này?")) return;
-  await fetch("/wallet-backend-v2/api/admin/approve-withdraw", {
+  await fetch("https://api.onlypi.me/server/payofpi/api/admin/approve-withdraw", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id })
@@ -145,7 +145,7 @@ if (!confirm("✅ Bạn muốn đồng bộ giao dịch này?")) return;
 	
 async function reject(id) {
   if (!confirm("⚠️ Bạn chắc chắn muốn từ chối giao dịch này?")) return;
-  await fetch("/wallet-backend-v2/api/admin/reject-withdraw", {
+  await fetch("https://api.onlypi.me/server/payofpi/api/admin/reject-withdraw", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id })
@@ -167,7 +167,7 @@ async function loadhistoryWithdrawPi24h() {
 
     try {
 
-        const res = await fetch("/wallet-backend-v2/api/withdraw-history-24h");
+        const res = await fetch("https://api.onlypi.me/server/payofpi/api/withdraw-history-24h");
 
         if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);

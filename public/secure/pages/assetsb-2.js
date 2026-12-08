@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async function() {
   }
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/balance-history", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/balance-history", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username })

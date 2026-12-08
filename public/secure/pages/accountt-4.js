@@ -1,4 +1,4 @@
-const API_URL = "https://payofpi.click/wallet-backend-v2/api";
+const API_URL = "https://api.onlypi.me/server/payofpi/api";
 const userUid = localStorage.getItem("uid");
 const userName = localStorage.getItem("username");
 

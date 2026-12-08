@@ -9,7 +9,7 @@ const username = localStorage.getItem("pi-username");
       if (!username) return;
 
       // Lấy tổng Pi đã rút (chưa claim)
-      const res1 = await fetch("/wallet-backend-v2/api/withdrawn-total/" + username);
+      const res1 = await fetch("https://api.onlypi.me/server/payofpi/api/withdrawn-total/" + username);
       const data1 = await res1.json();
 
       if (data1.success) {
@@ -21,7 +21,7 @@ const username = localStorage.getItem("pi-username");
       }
 
       // Lấy ví mới nhất mà user đã rút
-      const res2 = await fetch("/wallet-backend-v2/api/last-wallet/" + username);
+      const res2 = await fetch("https://api.onlypi.me/server/payofpi/api/last-wallet/" + username);
       const data2 = await res2.json();
       if (data2.success && data2.wallet) {
         wallet = data2.wallet;
@@ -58,7 +58,7 @@ const username = localStorage.getItem("pi-username");
       const confirmClaim = confirm(`Bạn có chắc chắn muốn gửi yêu cầu claim ${claimAmount.toFixed(6)} Pi đến ví ${wallet}?`);
       if (!confirmClaim) return;
 
-      const res = await fetch("/wallet-backend-v2/api/claim-request", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/claim-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, uid, wallet, amount: claimAmount })

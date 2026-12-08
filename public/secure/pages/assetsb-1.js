@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   const uid = localStorage.getItem("uid");
 if (uid) {
   try {
-    const res = await fetch("/wallet-backend-v2/api/get-balance", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid })

@@ -35,7 +35,7 @@ async function signIn() {
     console.log("✅ AUTH:", auth);
 
     // 🔥 gửi backend
-    const res = await fetch("/wallet-backend-v2/api/signin", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/signin", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

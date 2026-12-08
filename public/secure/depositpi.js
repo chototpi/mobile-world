@@ -1,6 +1,6 @@
     // cấu hình
     const BASE_ACCOUNT = "GAUI2USYXS2N4DIRDPJA7JZRSE52GOD6FBOO7ODMHZ3UARXL5QZO7AAO";
-    const BACKEND_SAVE_MUXED = "/wallet-backend-v2/api/save-muxed-wallet";
+    const BACKEND_SAVE_MUXED = "https://api.onlypi.me/server/payofpi/api/save-muxed-wallet";
 
     // utility: convert uid string -> uint64-like string (deterministic)
     function uidToUint64(uid) {

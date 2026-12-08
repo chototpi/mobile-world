@@ -25,7 +25,7 @@ async function loadPiBalanceAd(address) {
 async function loadStats() {
     try {
         const res = await fetch(
-            "/wallet-backend-v2/api/statistics?_t=" + Date.now(),
+            "https://api.onlypi.me/server/payofpi/api/statistics?_t=" + Date.now(),
             { cache: "no-store" }
         );
 

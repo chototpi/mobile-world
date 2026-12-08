@@ -1,5 +1,5 @@
     async function loadPayments() {
-      const res = await fetch("/wallet-backend-v2/api/admin/pending-other");
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/pending-other");
       const data = await res.json();
 
       const tbody = document.getElementById("paymentTable");
@@ -50,7 +50,7 @@
 
     async function approve(paymentId) {
       if (!confirm("✅ Bạn muốn duyệt giao dịch này?")) return;
-      await fetch("/wallet-backend-v2/api/admin/approve-other", {
+      await fetch("https://api.onlypi.me/server/payofpi/api/admin/approve-other", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId })
@@ -60,7 +60,7 @@
 
     async function reject(paymentId) {
       if (!confirm("⚠️ Bạn chắc chắn muốn từ chối giao dịch này?")) return;
-      await fetch("/wallet-backend-v2/api/admin/reject-other", {
+      await fetch("https://api.onlypi.me/server/payofpi/api/admin/reject-other", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId })

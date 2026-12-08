@@ -120,14 +120,14 @@ function createPiPayment(amountPi, customerCode, address, amountVND, base64Image
     }
   }, {
     onReadyForServerApproval(paymentId) {
-      fetch("/wallet-backend-v2/api/approve-payment", {
+      fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId })
       }).catch(err => console.error("❌ Lỗi approve:", err));
     },
     onReadyForServerCompletion(paymentId, txid) {
-      fetch("/wallet-backend-v2/api/complete-water-payment", {
+      fetch("https://api.onlypi.me/server/payofpi/api/complete-water-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId, txid })
@@ -140,7 +140,7 @@ function createPiPayment(amountPi, customerCode, address, amountVND, base64Image
     },
     onCancel(paymentId) {
       console.warn("❌ Người dùng hủy giao dịch:", paymentId);
-      fetch("/wallet-backend-v2/api/cancel-payment", {
+      fetch("https://api.onlypi.me/server/payofpi/api/cancel-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId })

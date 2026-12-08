@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.warn("⏳ Có giao dịch pending:", paymentId);
 
       if (!txid) {
-        await fetch("/wallet-backend-v2/api/approve-payment", {
+        await fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paymentId })
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       if (txid) {
-        await fetch("/wallet-backend-v2/api/complete-payment", {
+        await fetch("https://api.onlypi.me/server/payofpi/api/complete-payment", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paymentId, txid })
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         {
           async onReadyForServerApproval(paymentId) {
             console.log("📝 Approve:", paymentId);
-            await fetch("/wallet-backend-v2/api/approve-payment", {
+            await fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId })
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           async onReadyForServerCompletion(paymentId, txid) {
             console.log("✅ Complete:", paymentId, txid);
-            await fetch("/wallet-backend-v2/api/complete-payment", {
+            await fetch("https://api.onlypi.me/server/payofpi/api/complete-payment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ paymentId, txid })

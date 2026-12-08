@@ -9,7 +9,7 @@ async function loadHistory() {
   }
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/balance-history2", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/balance-history2", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username })

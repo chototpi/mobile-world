@@ -55,7 +55,7 @@ function compressImage(base64, maxWidth = 1280, quality = 0.7) {
   if (!transaction.receiver_name && !transaction.receiver) {
     try {
       const res = await fetch(
-        `/wallet-backend-v2/api/history-buypi?username=${encodeURIComponent(username)}&uid=${encodeURIComponent(uid)}`
+        `https://api.onlypi.me/server/payofpi/api/history-buypi?username=${encodeURIComponent(username)}&uid=${encodeURIComponent(uid)}`
       );
       const data = await res.json();
       const found = (data.history || []).find(t => t.transaction_id === transaction_id);
@@ -159,7 +159,7 @@ function compressImage(base64, maxWidth = 1280, quality = 0.7) {
       reader.onload = async (e) => {
         try {
           const compressed = await compressImage(e.target.result);
-          const res = await fetch("/wallet-backend-v2/api/upload-buypi-bill", {
+          const res = await fetch("https://api.onlypi.me/server/payofpi/api/upload-buypi-bill", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -203,7 +203,7 @@ function compressImage(base64, maxWidth = 1280, quality = 0.7) {
     }
 
     try {
-        await fetch("/wallet-backend-v2/api/cancel-buypi", {
+        await fetch("https://api.onlypi.me/server/payofpi/api/cancel-buypi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transaction_id, username, uid }),

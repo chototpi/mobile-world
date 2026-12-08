@@ -24,7 +24,7 @@ async function loadReferrals(page = 1) {
         }
 
         const response = await fetch(
-            "/wallet-backend-v2/api/affiliate/referrals",
+            "https://api.onlypi.me/server/payofpi/api/affiliate/referrals",
             {
                 method: "POST",
                 headers: {

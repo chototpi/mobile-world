@@ -34,7 +34,7 @@
       }
 
       console.log("Sending:", { username, newPassword });
-      fetch("https://payofpi.click/wallet-backend-v2/api/change-password", {
+      fetch("https://api.onlypi.me/server/payofpi/api/change-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, newPassword })

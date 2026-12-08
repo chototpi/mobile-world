@@ -12,7 +12,7 @@
 
     try {
 
-        const res = await fetch("/wallet-backend-v2/api/deposit-history-24h");
+        const res = await fetch("https://api.onlypi.me/server/payofpi/api/deposit-history-24h");
 
         if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
@@ -55,7 +55,7 @@
 // ✅ Tải danh sách các giao dịch deposit chờ duyệt
 async function loadPayments() {
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin/pending-deposit");
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/pending-deposit");
     const data = await res.json();
 
     const tbody = document.getElementById("paymentTable");
@@ -184,7 +184,7 @@ async function approveDeposit(id) {
   if (!confirm("✅ Bạn muốn duyệt giao dịch này?")) return;
 
   try {
-    await fetch("/wallet-backend-v2/api/admin/deposit-action", {
+    await fetch("https://api.onlypi.me/server/payofpi/api/admin/deposit-action", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ deposit_id: id, action: "approve" })
@@ -202,7 +202,7 @@ async function rejectDeposit(id) {
   if (!confirm("⚠️ Bạn chắc chắn muốn từ chối giao dịch này?")) return;
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin/reject-deposit", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/reject-deposit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }) // gửi id

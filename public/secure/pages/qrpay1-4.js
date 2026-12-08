@@ -44,7 +44,7 @@ const readTLV = (data) => {
 async function openScanner() {
   try {
     // 1️⃣ Kiểm tra trạng thái dịch vụ QRPay
-    const res = await fetch("/wallet-backend-v2/api/service-status/qrpay");
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/service-status/qrpay");
     const data = await res.json();
 
     if (!data.success || !data.enabled) {

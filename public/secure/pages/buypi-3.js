@@ -8,7 +8,7 @@
   }
 
   try {
-    const res = await fetch(`/wallet-backend-v2/api/history-buypi?username=${username}&uid=${uid}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/api/history-buypi?username=${username}&uid=${uid}`);
     const data = await res.json();
 
     if (data.success && data.history) {

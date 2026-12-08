@@ -62,7 +62,7 @@
 	    currentApproveId = id;
 	
 	    try {
-	        const res = await fetch(`/wallet-backend-v2/api/qrpay-bill/${id}`);
+	        const res = await fetch(`https://api.onlypi.me/server/payofpi/api/qrpay-bill/${id}`);
 	        const data = await res.json();
 	
 	        if (!data.success) {
@@ -100,7 +100,7 @@
       if (!billBase64) return alert("⚠️ Vui lòng upload bill trước khi duyệt");
 
       try {
-        await fetch("/wallet-backend-v2/api/admin/qrpay-action", {
+        await fetch("https://api.onlypi.me/server/payofpi/api/admin/qrpay-action", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -142,7 +142,7 @@ async function loadPayOSHistory() {
 
     try {
 
-        const res = await fetch("/wallet-backend-v2/api/qrpay-history-24h");
+        const res = await fetch("https://api.onlypi.me/server/payofpi/api/qrpay-history-24h");
 
         if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
@@ -191,7 +191,7 @@ async function loadPayOSHistory() {
     // 📌 Load danh sách giao dịch
 async function loadPayments() {
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin/pending-qrpay");
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/pending-qrpay");
     const data = await res.json();
 
     const tbody = document.getElementById("paymentTable");
@@ -263,7 +263,7 @@ async function refundCancelled(id) {
   if (!confirm("Bạn có chắc muốn hoàn Pi cho giao dịch này?")) return;
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/admin/refund-cancelled-qrpay", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/refund-cancelled-qrpay", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id })
@@ -293,7 +293,7 @@ async function refundCancelled(id) {
       if (!confirm("⚠️ Bạn chắc chắn muốn từ chối giao dịch này?")) return;
 
       try {
-        const res = await fetch("/wallet-backend-v2/api/admin/reject-qrpay", {
+        const res = await fetch("https://api.onlypi.me/server/payofpi/api/admin/reject-qrpay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id })

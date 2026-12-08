@@ -72,7 +72,7 @@ async function submitPayment() {
     const amountPi = piPrice > 0 ? (totalVND / (piPrice * 26000)).toFixed(6) : 0;
 
     // ✅ Kiểm tra số dư
-    const resBalance = await fetch("/wallet-backend-v2/api/get-balance", {
+    const resBalance = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid })
@@ -84,7 +84,7 @@ async function submitPayment() {
     // 1️⃣ Nếu đủ số dư ví nội bộ → trừ trực tiếp
     // ========================================================
     if (balance >= amountPi) {
-      const resPay = await fetch("/wallet-backend-v2/api/pay-topup-balance", {
+      const resPay = await fetch("https://api.onlypi.me/server/payofpi/api/pay-topup-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -123,7 +123,7 @@ async function submitPayment() {
         onReadyForServerCompletion(paymentId, txid) {
           console.log("🔁 Complete payment:", paymentId, txid);
 
-          fetch("/wallet-backend-v2/api/topup-payment", {
+          fetch("https://api.onlypi.me/server/payofpi/api/topup-payment", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ paymentId, txid })

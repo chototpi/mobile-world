@@ -45,7 +45,7 @@ async function signIn() {
     console.log("🔥 Calling backend signin...");
 
     const res = await fetch(
-      "/wallet-backend-v2/api/signin",
+      "https://api.onlypi.me/server/payofpi/api/signin",
       {
         method: "POST",
         headers: {
@@ -140,7 +140,7 @@ async function loadHistory() {
     "<tr><td colspan='4' style='text-align:center;'>Đang tải lịch sử...</td></tr>";
   try {
     const res = await fetch(
-      `/wallet-backend-v2/api/electric-history?username=${encodeURIComponent(username)}`,
+      `https://api.onlypi.me/server/payofpi/api/electric-history?username=${encodeURIComponent(username)}`,
       {
         method: "GET",
         cache: "no-store"

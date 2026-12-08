@@ -1,6 +1,6 @@
 async function loadDonations() {
   try {
-    const res = await fetch("/wallet-backend-v2/api/get-donations");
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/get-donations");
     const data = await res.json();
 
     if (data.success) {

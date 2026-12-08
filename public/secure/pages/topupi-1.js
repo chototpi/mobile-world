@@ -21,7 +21,7 @@ async function loadHistory() {
   }
 
   try {
-    const res = await fetch(`/wallet-backend-v2/api/topup-history?uid=${uid || ""}&username=${username || ""}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/api/topup-history?uid=${uid || ""}&username=${username || ""}`);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
 

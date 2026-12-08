@@ -9,7 +9,7 @@
     }
 
     try {
-      const res = await fetch("/wallet-backend-v2/api/history-withdraw-deposit", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/history-withdraw-deposit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid })

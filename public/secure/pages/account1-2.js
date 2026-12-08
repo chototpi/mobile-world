@@ -37,7 +37,7 @@ async function loginWithPi() {
     const accessToken = auth.accessToken;
 
     // 🔥 VERIFY BACKEND
-    const res = await fetch("/wallet-backend-v2/api/signin", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/signin", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

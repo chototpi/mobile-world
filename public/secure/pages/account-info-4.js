@@ -10,7 +10,7 @@ async function loadUserInfo() {
 
   try {
     const res = await fetch(
-      `/wallet-backend-v2/user-security2?username=${encodeURIComponent(username)}&uid=${encodeURIComponent(uid)}`
+      `https://api.onlypi.me/server/payofpi/user-security2?username=${encodeURIComponent(username)}&uid=${encodeURIComponent(uid)}`
     );
 
     const data = await res.json();

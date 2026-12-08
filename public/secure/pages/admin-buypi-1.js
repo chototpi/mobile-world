@@ -12,7 +12,7 @@
 
     try {
 
-        const res = await fetch("/wallet-backend-v2/api/buypi-history-24h");
+        const res = await fetch("https://api.onlypi.me/server/payofpi/api/buypi-history-24h");
 
         if (!res.ok) {
             throw new Error(`HTTP ${res.status}`);
@@ -67,7 +67,7 @@
 	// ✅ Tải danh sách giao dịch chờ duyệt
   async function loadPayments() {
     try {
-      const res = await fetch("/wallet-backend-v2/api/pending-buypi");
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/pending-buypi");
       const data = await res.json();
 
       const tbody = document.getElementById("paymentTable");
@@ -138,7 +138,7 @@
     if (!confirm("✅ Xác nhận DUYỆT giao dịch này và cộng Pi vào ví người dùng?")) return;
 
     try {
-      const res = await fetch("/wallet-backend-v2/api/approve-buypi", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/approve-buypi", {
 			    method: "POST",
 			    headers: {
 			        "Content-Type": "application/json",
@@ -167,7 +167,7 @@
     if (!confirm("⚠️ Bạn chắc chắn muốn TỪ CHỐI giao dịch này?")) return;
 
     try {
-      const res = await fetch("/wallet-backend-v2/api/reject-buypi", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/reject-buypi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transaction_id, admin_user: "admin" })
@@ -191,7 +191,7 @@
     if (!confirm("⚠️ Bạn chắc chắn muốn XÓA giao dịch này?")) return;
 
     try {
-      const res = await fetch("/wallet-backend-v2/api/delete-buypi", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/delete-buypi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transaction_id, admin_user: "admin" })

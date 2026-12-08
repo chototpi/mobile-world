@@ -10,7 +10,7 @@ async function verifyAccessToken() {
   try {
 
     const res = await fetch(
-      "/wallet-backend-v2/api/verify-admin",
+      "https://api.onlypi.me/server/payofpi/api/verify-admin",
       {
         method: "POST",
         headers: {

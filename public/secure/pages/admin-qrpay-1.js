@@ -28,7 +28,7 @@ async function loadServiceStatus(serviceKey) {
 
     try {
         const res = await fetch(
-            `/wallet-backend-v2/api/service-status/${service.key}`
+            `https://api.onlypi.me/server/payofpi/api/service-status/${service.key}`
         );
 
         if (!res.ok) {
@@ -80,7 +80,7 @@ async function toggleService(serviceKey) {
 
     try {
         const res = await fetch(
-            "/wallet-backend-v2/api/admin/service-toggle",
+            "https://api.onlypi.me/server/payofpi/api/admin/service-toggle",
             {
                 method: "POST",
                 headers: {

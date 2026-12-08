@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // Gửi token đến backend xác thực
         const response = await fetch(
-            "https://payofpi.click/wallet-backend-v2/api/signin",
+            "https://api.onlypi.me/server/payofpi/api/signin",
             {
                 method: "POST",
                 headers: {

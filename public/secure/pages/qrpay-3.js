@@ -18,7 +18,7 @@ async function loadHistory() {
 
   try {
     const res = await fetch(
-      `/wallet-backend-v2/api/qrpay-history?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`
+      `https://api.onlypi.me/server/payofpi/api/qrpay-history?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`
     );
     if (!res.ok) throw new Error("HTTP " + res.status);
 
@@ -70,7 +70,7 @@ async function openBill(id) {
     try {
         // 1. Lấy thông tin bill
         const res = await fetch(
-            `/wallet-backend-v2/api/qrpay-bill/${id}`
+            `https://api.onlypi.me/server/payofpi/api/qrpay-bill/${id}`
         );
 
         const result = await res.json();
@@ -86,7 +86,7 @@ async function openBill(id) {
 
         if (payType === "qr balance") {
             const resStatus = await fetch(
-					    "/wallet-backend-v2/api/payos-status",
+					    "https://api.onlypi.me/server/payofpi/api/payos-status",
 					    {
 					        method: "POST",
 					        headers: {
@@ -121,7 +121,7 @@ async function openBill(id) {
             (result.status || "").toLowerCase() === "pending"
         ) {
             const resTx = await fetch(
-                `/wallet-backend-v2/api/qrpay-transaction/${id}`
+                `https://api.onlypi.me/server/payofpi/api/qrpay-transaction/${id}`
             );
 
             const json = await resTx.json();
@@ -428,7 +428,7 @@ async function startQrPayPolling(id) {
 
         try {
 
-            const res = await fetch(`/wallet-backend-v2/api/qrpay-bill/${id}`);
+            const res = await fetch(`https://api.onlypi.me/server/payofpi/api/qrpay-bill/${id}`);
             const bill = await res.json();
 
             if (!bill.success) return;

@@ -58,7 +58,7 @@
       return;
     }
 
-    fetch("https://payofpi.click/wallet-backend-v2/api/register", {
+    fetch("https://api.onlypi.me/server/payofpi/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, uid, password })

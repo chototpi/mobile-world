@@ -189,7 +189,7 @@ function startCountdown() {
 // =======================================================
 async function checkKycStatus() {
     try {
-        const URL_VERIFY = `https://payofpi.click/wallet-backend-v2/api/status-kyc?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`;
+        const URL_VERIFY = `https://api.onlypi.me/server/payofpi/api/status-kyc?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`;
 
         console.log("🔍 Kiểm tra KYC từ URL_VERIFY...");
 
@@ -297,7 +297,7 @@ async function acceptPayment() {
 // 📋 Kiểm tra thông tin cá nhân người dùng từ bảng user_security
 async function checkUserInfo(username) {
   try {
-    const res = await fetch(`/wallet-backend-v2/user-security?username=${encodeURIComponent(username)}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/user-security?username=${encodeURIComponent(username)}`);
     const data = await res.json();
 
     if (!data.success || !data.data) return false;
@@ -324,7 +324,7 @@ async function createBuyPiTransaction(amount_vnd, amount_pi) {
   };
 
   try {
-    const res = await fetch("/wallet-backend-v2/api/create-buypi", {
+    const res = await fetch("https://api.onlypi.me/server/payofpi/api/create-buypi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)

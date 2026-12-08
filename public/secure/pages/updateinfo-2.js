@@ -21,7 +21,7 @@ function saveSecurity() {
     return;
   }
 
-  fetch("/wallet-backend-v2/api/security", {
+  fetch("https://api.onlypi.me/server/payofpi/api/security", {
     method: "POST",
     headers: {
 		"Content-Type": "application/json"

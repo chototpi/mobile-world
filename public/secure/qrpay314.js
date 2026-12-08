@@ -117,7 +117,7 @@ async function submitPayment() {
 		    </div>
 		`;
 		
-        const resBalance = await fetch("/wallet-backend-v2/api/get-balance", {
+        const resBalance = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
         method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({uid})
@@ -127,7 +127,7 @@ async function submitPayment() {
 
         if (balance >= amountPi) {
             // 2️⃣ Thanh toán từ balance
-            const resPay = await fetch("/wallet-backend-v2/api/payos2-qr-balance", {
+            const resPay = await fetch("https://api.onlypi.me/server/payofpi/api/payos2-qr-balance", {
         method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
@@ -196,7 +196,7 @@ async function submitPayment() {
     // 📋 Kiểm tra thông tin cá nhân người dùng từ bảng user_security
 async function checkUserInfo(username) {
   try {
-    const res = await fetch(`/wallet-backend-v2/user-security?username=${encodeURIComponent(username)}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/user-security?username=${encodeURIComponent(username)}`);
     const data = await res.json();
 
     if (!data.success || !data.data) return false;

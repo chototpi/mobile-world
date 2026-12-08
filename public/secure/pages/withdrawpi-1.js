@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   async function loadBalance() {
     if (!uid) return;
     try {
-      const res = await fetch("/wallet-backend-v2/api/get-balance-by-username", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance-by-username", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username })
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     try {
-      const res = await fetch("/wallet-backend-v2/api/withdraw", {
+      const res = await fetch("https://api.onlypi.me/server/payofpi/api/withdraw", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, username, amount, address, email: finalEmail })

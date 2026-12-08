@@ -137,13 +137,13 @@ function handleIncompletePayment(payment) {
   const txid = payment.transaction?.txid;
   if (!txid) return;
 
-  fetch("/wallet-backend-v2/api/approve-payment", {
+  fetch("https://api.onlypi.me/server/payofpi/api/approve-payment", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ paymentId })
   })
     .then(() => {
-      return fetch("/wallet-backend-v2/api/complete-topup-payment", {
+      return fetch("https://api.onlypi.me/server/payofpi/api/complete-topup-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ paymentId, txid })
@@ -197,7 +197,7 @@ async function submitPayment() {
     const amountPi = piPrice > 0 ? (totalVND / (piPrice * 25600)).toFixed(6) : 0;
 
     // ✅ Kiểm tra số dư
-    const resBalance = await fetch("/wallet-backend-v2/api/get-balance", {
+    const resBalance = await fetch("https://api.onlypi.me/server/payofpi/api/get-balance", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid })
@@ -207,7 +207,7 @@ async function submitPayment() {
 
     if (balance >= amountPi) {
       // 🔹 Thanh toán từ số dư ví nội bộ
-      const resPay = await fetch("/wallet-backend-v2/api/pay-topup-balance", {
+      const resPay = await fetch("https://api.onlypi.me/server/payofpi/api/pay-topup-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -245,7 +245,7 @@ async function submitPayment() {
     // 📋 Kiểm tra thông tin cá nhân người dùng từ bảng user_security
 async function checkUserInfo(username) {
   try {
-    const res = await fetch(`/wallet-backend-v2/user-security?username=${encodeURIComponent(username)}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/user-security?username=${encodeURIComponent(username)}`);
     const data = await res.json();
 
     if (!data.success || !data.data) return false;

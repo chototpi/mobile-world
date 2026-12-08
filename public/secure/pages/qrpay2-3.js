@@ -18,7 +18,7 @@ async function loadHistory() {
 
   try {
     const res = await fetch(
-      `/wallet-backend-v2/api/qrpay-history?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`
+      `https://api.onlypi.me/server/payofpi/api/qrpay-history?uid=${encodeURIComponent(uid)}&username=${encodeURIComponent(username)}`
     );
     if (!res.ok) throw new Error("HTTP " + res.status);
 
@@ -61,7 +61,7 @@ async function loadHistory() {
 // ===============================
 async function openBill(id) {
   try {
-    const res = await fetch(`/wallet-backend-v2/api/qrpay-transaction/${id}`);
+    const res = await fetch(`https://api.onlypi.me/server/payofpi/api/qrpay-transaction/${id}`);
     const json = await res.json();
 
     if (!json.success) {
