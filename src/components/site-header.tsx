@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-type SiteHeaderProps = { onLanguageChange?: (language: Language) => void };
+type SiteHeaderProps = { onLanguageChange?: (language: Language) => void; onCountryChange?: (country: string) => void };
 
 type Language = 'en' | 'vi' | 'id' | 'ms' | 'zh' | 'ko' | 'jp' | 'hi';
 const languages: { code: Language; label: string }[] = [
@@ -26,7 +26,7 @@ function getCountryCode(country: string) {
 }
 
 /** Shared Pay Of Pi banner/header for every page except Pi Find. */
-export default function SiteHeader({ onLanguageChange }: SiteHeaderProps) {
+export default function SiteHeader({ onLanguageChange, onCountryChange }: SiteHeaderProps) {
   const [language, setLanguage] = useState<Language>('vi');
   const [country, setCountry] = useState('Việt Nam');
   const [draftLanguage, setDraftLanguage] = useState<Language>('vi');
@@ -57,6 +57,7 @@ export default function SiteHeader({ onLanguageChange }: SiteHeaderProps) {
     setCountry(draftCountry);
     localStorage.setItem('country', draftCountry);
     setModalOpen(false);
+    onCountryChange?.(draftCountry);
   };
 
   return <>

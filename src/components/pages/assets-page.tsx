@@ -29,8 +29,7 @@ export default function AssetsPage() {
   useEffect(() => { const u = localStorage.getItem('username') || ''; const id = localStorage.getItem('uid') || ''; setUsername(u); setUid(id); if (u && id) void load(id, u); }, [load]);
   const login = async () => { try { const user = await signInWithPi(); setUsername(user.username); setUid(user.uid); await load(user.uid, user.username); } catch (e) { alert(e instanceof Error ? e.message : 'Đăng nhập thất bại'); } };
   const requireLogin = (href: string) => { if (!uid || !username) { alert('Vui lòng đăng nhập bằng Pi trước.'); return; } window.location.href = href; };
-  return <main className="app-page assets-page"><SiteHeader />
-    <h1>Tài sản của bạn</h1>
+  return <main className="app-page assets-page"><SiteHeader /><header className="app-page-header"><p className="eyebrow">PAY OF PI WALLET</p><h1>Tài sản của bạn</h1><p>Theo dõi số dư Pi và biến động tài khoản</p></header>
     <section className="wallet-card"><div className="wallet-card-top"><span>Tổng số dư (π)</span><button className="icon-button" onClick={() => setShowBalance(v => !v)} aria-label="Ẩn hoặc hiện số dư">{showBalance ? '◉' : '◎'}</button></div>
       {username ? <><div className="wallet-username">Xin chào, {username}</div><div className="wallet-amount">{showBalance ? money(balance) : '••••••••'} <small>π</small></div></> : <div className="wallet-login"><p>Đăng nhập để xem số dư và lịch sử giao dịch</p><button className="primary-button" onClick={login}>Login with Pi</button></div>}
       <div className="wallet-actions"><button onClick={() => requireLogin('/depositpi')}>＋ Nạp Pi</button><button onClick={() => requireLogin('/sendpi')}>↗ Gửi Pi</button><button onClick={() => requireLogin('/buypi')}>◎ Mua π mới</button><button onClick={() => requireLogin('/d-w')}>▤ Lịch sử</button></div>
