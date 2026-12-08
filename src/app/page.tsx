@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import FooterNav from '@/components/footer-nav';
+import SiteHeader from '@/components/site-header';
 
 type Language = 'en' | 'vi' | 'id' | 'ms' | 'zh' | 'ko' | 'jp' | 'hi';
 type Dictionary = Record<string, string>;
@@ -13,19 +14,6 @@ const dictionaries: Record<Language, Dictionary> = {
   zh: require('../../public/lang/zh.json'), ko: require('../../public/lang/ko.json'),
   jp: require('../../public/lang/jp.json'), hi: require('../../public/lang/hi.json'),
 };
-
-const languages: { code: Language; label: string }[] = [
-  { code: 'en', label: '🇺🇸 English' }, { code: 'vi', label: '🇻🇳 Tiếng Việt' },
-  { code: 'id', label: '🇮🇩 Bahasa Indonesia' }, { code: 'ms', label: '🇲🇾 Bahasa Melayu' },
-  { code: 'zh', label: '🇨🇳 中文' }, { code: 'ko', label: '🇰🇷 한국어' },
-  { code: 'jp', label: '🇯🇵 日本語' }, { code: 'hi', label: '🇮🇳 हिंदी' },
-];
-const countries = [
-  ['United States', '🇺🇸 United States'], ['Việt Nam', '🇻🇳 Việt Nam'], ['China', '🇨🇳 China'],
-  ['Japan', '🇯🇵 Japan'], ['Korea', '🇰🇷 Korea'], ['India', '🇮🇳 India'],
-  ['Nigeria', '🇳🇬 Nigeria'], ['Philippines', '🇵🇭 Philippines'],
-  ['Indonesia', '🇮🇩 Indonesia'], ['Malaysia', '🇲🇾 Malaysia'],
-] as const;
 
 const services = [
   { slug: 'qrpay', image: 'qrcode.png', key: 'service_qr', fallback: 'Thanh toán QR' },
@@ -42,51 +30,18 @@ const services = [
   { slug: 'airline', image: 'airline.png', key: 'service_airline', fallback: 'Vé Máy Bay' },
 ];
 
-function countryCode(country: string) {
-  const map: Record<string, string> = {
-    'United States': 'US', 'Việt Nam': 'VN', China: 'CN', Japan: 'JP', Korea: 'KR',
-    India: 'IN', Nigeria: 'NG', Philippines: 'PH', Indonesia: 'ID', Malaysia: 'MY',
-  };
-  return map[country] || country.toUpperCase();
-}
-
 export default function HomePage() {
   const [language, setLanguage] = useState<Language>('vi');
-  const [country, setCountry] = useState('Việt Nam');
-  const [draftLanguage, setDraftLanguage] = useState<Language>('vi');
-  const [draftCountry, setDraftCountry] = useState('Việt Nam');
-  const [modalOpen, setModalOpen] = useState(false);
-  const [tab, setTab] = useState<'language' | 'country'>('language');
   const t = useMemo(() => dictionaries[language] || dictionaries.vi, [language]);
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('lang') as Language | null;
-    const savedCountry = localStorage.getItem('country');
     if (savedLanguage && dictionaries[savedLanguage]) setLanguage(savedLanguage);
-    if (savedCountry) setCountry(savedCountry);
-    if (savedLanguage && dictionaries[savedLanguage]) setDraftLanguage(savedLanguage);
-    if (savedCountry) setDraftCountry(savedCountry);
   }, []);
-
-  function saveLanguage() {
-    setLanguage(draftLanguage);
-    localStorage.setItem('lang', draftLanguage);
-    setModalOpen(false);
-  }
-  function saveCountry() {
-    setCountry(draftCountry);
-    localStorage.setItem('country', draftCountry);
-    setModalOpen(false);
-  }
 
   return (
     <main className="home-page">
-      <header className="home-header">
-        <img className="home-banner" src="/image/payheader.jpg" alt="Pay Of Pi" />
-        <button className="locale-button" onClick={() => { setDraftLanguage(language); setDraftCountry(country); setModalOpen(v => !v); }}>
-          🌐 {language.toUpperCase()} - {countryCode(country)}
-        </button>
-      </header>
+      <SiteHeader onLanguageChange={setLanguage} />
 
       <section className="services-section">
         <h1>{t.service_choice || 'LỰA CHỌN DỊCH VỤ'}</h1>
@@ -108,27 +63,6 @@ export default function HomePage() {
         account: t.footer_account || 'Của tôi',
       }} />
 
-      {modalOpen && (
-        <div className="locale-backdrop" onClick={() => setModalOpen(false)}>
-          <section className="locale-modal" role="dialog" aria-modal="true" aria-label="Language and country" onClick={e => e.stopPropagation()}>
-            <div className="locale-tabs">
-              <button className={tab === 'language' ? 'active' : ''} onClick={() => setTab('language')}>🔤 Language</button>
-              <button className={tab === 'country' ? 'active' : ''} onClick={() => setTab('country')}>🌎 Country</button>
-            </div>
-            {tab === 'language' ? (
-              <div className="locale-options">
-                {languages.map(item => <button key={item.code} className={draftLanguage === item.code ? 'selected' : ''} onClick={() => setDraftLanguage(item.code)}>{item.label}</button>)}
-                <button className="locale-save" onClick={saveLanguage}>OK</button>
-              </div>
-            ) : (
-              <div className="locale-options">
-                {countries.map(([value, label]) => <button key={value} className={draftCountry === value ? 'selected' : ''} onClick={() => setDraftCountry(value)}>{label}</button>)}
-                <button className="locale-save" onClick={saveCountry}>OK</button>
-              </div>
-            )}
-          </section>
-        </div>
-      )}
     </main>
   );
 }
