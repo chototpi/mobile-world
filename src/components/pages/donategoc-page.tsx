@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -65,7 +65,7 @@ const SCRIPTS = [
 export default function DonategocPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <h2>Donate for Pay Of Pi</h2>
       <br />
       <div className="dev-support">

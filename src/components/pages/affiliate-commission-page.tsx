@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`*{box-sizing:border-box;margin:0;padding:0}
@@ -100,7 +100,7 @@ const SCRIPTS = [
 export default function AffiliateCommissionPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="container">
         <div className="section">
           <div className="section-title">Hoa hồng khả dụng</div>

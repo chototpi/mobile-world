@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -53,7 +53,7 @@ const SCRIPTS = [
 export default function DWPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="bodyy">
         <div className="history-table">
           <h3 style={{ padding: "20px" }}>LỊCH SỬ NẠP RÚT PI</h3>

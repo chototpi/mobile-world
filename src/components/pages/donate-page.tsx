@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -108,7 +108,7 @@ const SCRIPTS = [
 export default function DonatePage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 data-i18n="donate" style={{ textTransform: "uppercase" }}>DONATE</h2>
         <div className="donate-box">

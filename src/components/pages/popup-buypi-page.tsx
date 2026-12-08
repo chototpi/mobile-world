@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body { font-family: Arial, sans-serif; margin: 0px; background: #fafafa; }
@@ -104,7 +104,7 @@ const STYLESHEETS = ["/secure/style.css"];
 export default function PopupBuypiPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="container">
         <h2 data-i18n="buypi_title">Yêu cầu thanh toán</h2>
         <p style={{ color: "red", fontWeight: "bold", marginLeft: "10px" }} data-i18n="buypi_notice_2">

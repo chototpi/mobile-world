@@ -64,11 +64,6 @@ export function legacyEval(code: string) {
   };
 }
 
-/** The old scripts read language/country once at load, so changing them reloads the page. */
-export function reloadOnLocaleChange() {
-  window.setTimeout(() => window.location.reload(), 0);
-}
-
 /**
  * The legacy scripts were written for a document that is still parsing. They are injected after the
  * page is already loaded, so listeners for DOMContentLoaded / load (and window.onload) are run on

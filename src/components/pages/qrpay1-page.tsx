@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -246,7 +246,7 @@ export default function Qrpay1Page() {
         {' '}
         <img id="modalImg" style={{ maxWidth: "90%", maxHeight: "90%", marginTop: "40px" }} />
       </div>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="bodyy">
         <div className="section">
           <h2 data-i18n="service_qr">QR Payment</h2>

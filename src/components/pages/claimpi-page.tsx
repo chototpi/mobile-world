@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -72,7 +72,7 @@ const SCRIPTS = [
 export default function ClaimpiPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <h2>📤 Yêu cầu Pi Mainnet</h2>
       <div className="box">
         <div className="info">

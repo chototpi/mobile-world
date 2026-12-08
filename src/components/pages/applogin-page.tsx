@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -59,7 +59,7 @@ const SCRIPTS = [
 export default function ApploginPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <h2 data-i18n="login_linked_account">Đăng nhập tài khoản liên kết</h2>
       <div id="notice" style={{ display: "none", color: "red" }}></div>
       <form id="loginForm">

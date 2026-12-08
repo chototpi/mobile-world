@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -41,7 +41,7 @@ const SCRIPTS = [
 export default function ConnectPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <h4 data-i18n="note_register">
         Note: Đăng ký tài khoản liên kết để có thể đăng nhập khi sử dụng các trình duyệt Web2, ứng dụng Pay of Pi cho iPhone và Android
       </h4>

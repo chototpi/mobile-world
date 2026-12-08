@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body { font-family: Arial, sans-serif; background: #fafafa; margin: 0; }
@@ -30,7 +30,7 @@ const SCRIPTS = [
 export default function AdminKycPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div id="username" style={{ display: "none" }}></div>
       <div className="container">
         <h2>📋 Danh sách KYC chờ duyệt</h2>

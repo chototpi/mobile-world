@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`html, body {
@@ -143,7 +143,7 @@ const SCRIPTS = [
 export default function EarnpiPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 style={{ textAlign: "center" }} data-i18n="vitot">Pay Of Pi</h2>
         <h2 style={{ textAlign: "center" }} data-i18n="earnpi_title">💸 Kiếm Pi mỗi ngày 💸</h2>

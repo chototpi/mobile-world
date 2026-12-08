@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
-type SiteHeaderProps = { onLanguageChange?: (language: Language) => void; onCountryChange?: (country: string) => void };
+type SiteHeaderProps = { onLanguageChange?: (language: Language) => void; onCountryChange?: (country: string) => void;
+  /** The language/country button is only shown on the home page. */
+  showLocale?: boolean;
+};
 
 type Language = 'en' | 'vi' | 'id' | 'ms' | 'zh' | 'ko' | 'jp' | 'hi';
 const languages: { code: Language; label: string }[] = [
@@ -26,7 +29,7 @@ function getCountryCode(country: string) {
 }
 
 /** Shared Pay Of Pi banner/header for every page except Pi Find. */
-export default function SiteHeader({ onLanguageChange, onCountryChange }: SiteHeaderProps) {
+export default function SiteHeader({ onLanguageChange, onCountryChange, showLocale = true }: SiteHeaderProps) {
   const [language, setLanguage] = useState<Language>('vi');
   const [country, setCountry] = useState('Việt Nam');
   const [draftLanguage, setDraftLanguage] = useState<Language>('vi');
@@ -63,13 +66,13 @@ export default function SiteHeader({ onLanguageChange, onCountryChange }: SiteHe
   return <>
     <header className="home-header site-header">
       <img className="home-banner" src="/image/payheader.jpg" alt="Pay Of Pi" />
-      <button className="locale-button" type="button" onClick={() => {
+      {showLocale && <button className="locale-button" type="button" onClick={() => {
         setDraftLanguage(language); setDraftCountry(country); setModalOpen(value => !value);
       }}>
         🌐 {language.toUpperCase()} - {getCountryCode(country)}
-      </button>
+      </button>}
     </header>
-    {modalOpen && <div className="locale-backdrop" onClick={() => setModalOpen(false)}>
+    {showLocale && modalOpen && <div className="locale-backdrop" onClick={() => setModalOpen(false)}>
       <section className="locale-modal" role="dialog" aria-modal="true" aria-label="Language and country" onClick={event => event.stopPropagation()}>
         <div className="locale-tabs">
           <button type="button" className={tab === 'language' ? 'active' : ''} onClick={() => setTab('language')}>🔤 Language</button>

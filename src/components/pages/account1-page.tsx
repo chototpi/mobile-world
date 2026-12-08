@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw``;
@@ -20,7 +20,7 @@ const STYLESHEETS = ["/styles/account.css"];
 export default function Account1Page() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="account-box">
         <div className="avatar-container">
           <img id="userAvatar" src="/image/avatapayofpi.jpg" alt="Avatar" className="avatar" />

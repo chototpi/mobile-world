@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`* {
@@ -356,7 +356,7 @@ const SCRIPTS = [
 export default function AffiliateInviterPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="container">
         <div className="section">
           <div id="loadingReferral" className="notice" style={{ marginTop: "0", marginBottom: "13px" }}>Đang tải mã giới thiệu...</div>

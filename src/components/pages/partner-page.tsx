@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -98,7 +98,7 @@ const SCRIPTS = [
 export default function PartnerPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div>
         <h2 style={{ textAlign: "center" }} data-i18n="partner_list_title">Danh sách Các Đối Tác</h2>
         <div id="loading" style={{ textAlign: "center", padding: "20px", fontSize: "16px", color: "gray" }} data-i18n="update_partner">Danh sách đối tác đang cập nhật...</div>

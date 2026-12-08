@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, legacyEval, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall, legacyEval } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -171,7 +171,7 @@ const SCRIPTS = [
 export default function AaaccountPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <div className="account-box">
         <div className="avatar-container">
           <img id="userAvatar" src="/image/avatapayofpi.jpg" alt="Avatar" className="avatar" />

@@ -1,6 +1,6 @@
 'use client';
 
-import LegacyShell, { legacyCall, reloadOnLocaleChange } from '@/components/legacy-shell';
+import LegacyShell, { legacyCall } from '@/components/legacy-shell';
 import SiteHeader from '@/components/site-header';
 
 const STYLES = String.raw`body {
@@ -53,7 +53,7 @@ const SCRIPTS = [
 export default function AppTosPage() {
   return (
     <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
-      <SiteHeader onLanguageChange={reloadOnLocaleChange} onCountryChange={reloadOnLocaleChange} />
+      <SiteHeader showLocale={false} />
       <p data-i18n="policy_terms_btn_and" style={{ fontSize: "35px", fontWeight: "bold", textAlign: "center", margin: "0px", color: "#6898b3" }}>{"Điều khoản dịch vụ &"}</p>
       <p data-i18n="policy_privacy_btn" style={{ fontSize: "35px", fontWeight: "bold", textAlign: "center", margin: "0px", color: "#6898b3" }}>Chính sách bảo mật</p>
       <div className="button-container">
