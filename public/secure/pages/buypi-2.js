@@ -56,7 +56,7 @@ const PI_OAUTH_CLIENT_ID =
 		"mxolE879h3VhRn8nL18FiT026xjZMy3m8HUXYhgyYEk";
 
 const PI_OAUTH_REDIRECT_URI =
-		"https://payofpi.click/signin/callback.html";
+		"https://pay.onlypi.me/signin/callback.html";
 
 // =====================================
 // CHECK PI BROWSER

@@ -1,5 +1,5 @@
-    const API_BASE = "https://payofpi.click/payment-backend/api-proxy";
-    const FILE_BASE = "https://payofpi.click/payment-backend/api-proxy";
+    const API_BASE = "https://api.onlypi.me/server/payofpi/api-proxy";
+    const FILE_BASE = "https://api.onlypi.me/server/payofpi/api-proxy";
     const uid = new URLSearchParams(window.location.search).get("uid");
     const admin_user = localStorage.getItem("username") || "admin";
 

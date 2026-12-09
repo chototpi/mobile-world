@@ -1,4 +1,4 @@
-    const API_BASE = "https://payofpi.click/payment-backend/api-proxy";
+    const API_BASE = "https://api.onlypi.me/server/payofpi/api";
 
 async function loadKYCStatus() {
   try {

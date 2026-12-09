@@ -14,38 +14,47 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =======================================================
   async function updateKycStatus() {
     try {
-      const URL_VERIFY = `https://api.onlypi.me/server/payofpi/api/status-kyc?uid=${uid}&username=${username}`;
-      const URL_PAYMENT = `https://payofpi.click/payment-backend/api-proxy/status-kyc?uid=${uid}&username=${username}`;
+      const params = new URLSearchParams({
+        uid: String(uid),
+        username: String(username)
+      });
 
-      console.log("🔍 Kiểm tra KYC từ 2 nguồn...");
+      const URL_VERIFY =
+        `https://api.onlypi.me/server/payofpi/api/status-kyc?${params}`;
 
-      const [verifyRes, paymentRes] = await Promise.allSettled([
-        fetch(URL_VERIFY, { headers: { Accept: "application/json" } }),
-        fetch(URL_PAYMENT, { headers: { Accept: "application/json" } }),
-      ]);
+      console.log("🔍 Kiểm tra KYC từ API chính...");
 
-      let kycMain = null;
-      let kycPayment = null;
+      const response = await fetch(URL_VERIFY, {
+        method: "GET",
+        headers: {
+          Accept: "application/json"
+        },
+        cache: "no-store"
+      });
 
-      if (verifyRes.status === "fulfilled") {
-        const data = await verifyRes.value.json();
-        if (data.success && data.kyc?.status) kycMain = data.kyc.status;
+      if (!response.ok) {
+        throw new Error(`KYC API HTTP ${response.status}`);
       }
-      if (paymentRes.status === "fulfilled") {
-        const data = await paymentRes.value.json();
-        if (data.success && data.kyc?.status) kycPayment = data.kyc.status;
-      }
 
-      // 🧠 Ưu tiên lấy trạng thái "cao nhất"
-      if (kycMain === "approved" || kycPayment === "approved") kycStatus = "approved";
-      else if (kycMain === "pending" || kycPayment === "pending") kycStatus = "pending";
-      else if (kycMain === "rejected" || kycPayment === "rejected") kycStatus = "rejected";
-      else kycStatus = "unknown";
+      const data = await response.json();
+
+      if (
+        data.success &&
+        ["approved", "pending", "rejected"].includes(data.kyc?.status)
+      ) {
+        kycStatus = data.kyc.status;
+      } else {
+        kycStatus = "unknown";
+      }
 
       localStorage.setItem("kycStatus", kycStatus);
-      console.log(`✅ KYC tổng hợp: ${kycStatus}`);
+
+      console.log(`✅ KYC status: ${kycStatus}`);
+
     } catch (err) {
       console.error("❌ Lỗi kiểm tra KYC:", err);
+
+      kycStatus = "unknown";
       localStorage.setItem("kycStatus", "unknown");
     }
   }
