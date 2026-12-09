@@ -5,6 +5,10 @@ import { usePathname, useRouter } from 'next/navigation';
 import FooterNav from '@/components/footer-nav';
 import { FOOTER_ROUTES } from '@/lib/footer-routes';
 import { resolveInternalUrl } from '@/components/legacy-shell';
+import { installPiPriceCache, warmPiPrice } from '@/lib/services/pi-price-cache';
+
+// Installed as early as possible (module load), before any page script asks for the price.
+installPiPriceCache();
 
 type Labels = { home?: string; pifind?: string; assets?: string; chat?: string; account?: string };
 const dictionaryCache = new Map<string, Record<string, string>>();
@@ -32,6 +36,14 @@ export default function AppChrome() {
       else router.push(target);
     };
   }, [router]);
+
+  // Keep the Pi price warm so the next page already has it when its scripts start.
+  useEffect(() => { warmPiPrice(); }, [pathname]);
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === 'visible') warmPiPrice(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;

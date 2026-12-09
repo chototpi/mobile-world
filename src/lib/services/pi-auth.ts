@@ -161,6 +161,8 @@ function isPiProtectedApi(input: RequestInfo | URL): boolean {
     const path = url.pathname;
     const isApi = path.includes('/server/payofpi/api/') || path.startsWith('/api/payofpi-proxy/api/');
     if (!isApi) return false;
+    // Public price feed: no login needed, and it must never wait for Pi authentication.
+    if (/\/pi-price\/?$/i.test(path)) return false;
     if (/\/(?:signin(?:-v2|2)?|verify-user|verify-admin|register|login|change-password|login-otp|confirm-login-otp|cancel-login-otp|deposit-webhook|payos-status)(?:\/|$)/i.test(path)) return false;
     return true;
   } catch {

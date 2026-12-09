@@ -138,6 +138,7 @@ const STYLES = String.raw`html, body {
 const SCRIPTS = [
   "https://sdk.minepi.com/pi-sdk.js",
   "/secure/pisdk314.js",
+  "/secure/train.js",
   "/secure/pages/train-1.js",
   "/secure/pages/train-2.js",
   "/secure/lang.js",

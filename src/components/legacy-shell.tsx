@@ -8,7 +8,8 @@
  * original order, after the markup is mounted. Replace a page's SCRIPTS with native React
  * code one flow at a time.
  */
-import { useEffect, useRef, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
+import { paintCachedPiPrice } from '@/lib/services/pi-price-cache';
 
 type ScriptSpec = string | { src: string; type?: string };
 
@@ -249,6 +250,9 @@ function installLegacyRuntime() {
 
 export default function LegacyShell({ styles, stylesheets, scripts = [], bodyStyle, bodyClassName, children }: Props) {
   const started = useRef(false);
+
+  // Show the cached Pi price in the first frame (before the page scripts have loaded).
+  useLayoutEffect(() => { paintCachedPiPrice(); }, []);
 
   // Runs the page's legacy scripts without reloading the document (see the notes above).
   useEffect(() => {

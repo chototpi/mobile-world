@@ -138,10 +138,10 @@ const STYLES = String.raw`html, body {
 const SCRIPTS = [
   "https://sdk.minepi.com/pi-sdk.js",
   "/secure/pisdk314.js",
+  "/secure/airline.js",
   "/secure/pages/airline-1.js",
   "/secure/pages/airline-2.js",
   "/secure/lang.js",
-  "/secure/otherpayment.js",
 ];
 
 export default function AirlinePage() {

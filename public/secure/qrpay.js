@@ -6,6 +6,7 @@ let uid = localStorage.getItem("uid") || "";
 // GIÁ PI - LẤY TỪ API NỘI BỘ PAY OF PI
 // =========================================
 let piPrice = null;
+let piPriceVND = 0;
 let piPriceReady = false;
 let priceFetching = false;
 
@@ -30,20 +31,24 @@ async function fetchPiPrice() {
         const data = await res.json();
 
         const newPrice = Number(data.priceUSDT);
+        const usdtBuy = Number(data.usdtBuy);
+        const newPriceVND = newPrice * usdtBuy;
 
         if (
             data.success !== true ||
-            !Number.isFinite(newPrice) ||
-            newPrice <= 0
+            !Number.isFinite(newPrice) || newPrice <= 0 ||
+            !Number.isFinite(usdtBuy) || usdtBuy <= 0 ||
+            !Number.isFinite(newPriceVND) || newPriceVND <= 0
         ) {
             throw new Error("Giá không hợp lệ");
         }
 
         piPrice = newPrice;
+        piPriceVND = newPriceVND;
         piPriceReady = true;
 
         document.getElementById("pi-price").innerText =
-            `${window.i18n?.pi_current_rate || "💱 Tỷ giá Pi hiện tại"}: ${piPrice.toFixed(5)} USDT`;
+            `${window.i18n?.pi_current_rate || "💱 Giá Pi"}: ${piPrice.toFixed(5)} USDT`;
 
         updatePiAmount();
 
@@ -82,8 +87,8 @@ function updatePiAmount() {
     // Chưa có giá Pi hợp lệ thì không tính
     if (
         !piPriceReady ||
-        !Number.isFinite(piPrice) ||
-        piPrice <= 0
+        !Number.isFinite(piPrice) || piPrice <= 0 ||
+        !Number.isFinite(piPriceVND) || piPriceVND <= 0
     ) {
         document.getElementById("pi-amount").innerText =
             "0.000000 π";
@@ -100,7 +105,7 @@ function updatePiAmount() {
 
     const totalVND = amount * 1.05;
 
-    const piNeeded = totalVND / (piPrice * 25200);
+    const piNeeded = totalVND / (piPriceVND);
 
     if (!Number.isFinite(piNeeded) || piNeeded <= 0) {
         document.getElementById("pi-amount").innerText =
@@ -123,31 +128,36 @@ let countdown = 10;
 let countdownTimer = null;
 
 function startCountdown() {
-
-    // Tránh tạo nhiều bộ đếm nếu hàm được gọi nhiều lần
-    if (countdownTimer !== null) {
-        clearInterval(countdownTimer);
+    // Dùng mốc thời gian tuyệt đối, không giảm biến theo số lần callback.
+    // Nhờ vậy timer không chạy nhanh khi interval bị gọi lặp hoặc trình duyệt trễ nhịp.
+    if (window.__payofpiPriceCountdownTimer) {
+      clearInterval(window.__payofpiPriceCountdownTimer);
     }
 
-    // Lấy giá ngay lần đầu
-	fetchPiPrice();
+    let nextRefreshAt = Date.now() + 10000;
+    const countdownEl = document.getElementById("countdown");
 
-    countdown = 10;
+    const renderCountdown = () => {
+      const remainingMs = nextRefreshAt - Date.now();
+      const remainingSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
 
-    countdownTimer = setInterval(() => {
+      if (remainingMs <= 0) {
+        // Đặt mốc mới trước khi gọi fetch để không thể gọi lặp trong cùng chu kỳ.
+        nextRefreshAt = Date.now() + 10000;
+        fetchPiPrice();
+      }
 
-        countdown--;
+      if (countdownEl && countdownEl.isConnected) {
+        const shownSeconds = remainingMs <= 0 ? 10 : remainingSeconds;
+        countdownEl.innerText = `${window.i18n?.countdown_update || "⏳ Cập nhật giá sau"}: ${shownSeconds}s`;
+      }
+    };
 
-        if (countdown <= 0) {
-            countdown = 10;
-            fetchPiPrice();
-        }
-
-        document.getElementById("countdown").innerText =
-            `${window.i18n?.countdown_update || "⏳ Cập nhật giá sau"}: ${countdown}s`;
-
-    }, 1000);
-}
+    // Lấy giá ngay khi mở trang; chu kỳ cập nhật kế tiếp là 10 giây sau đó.
+    fetchPiPrice();
+    renderCountdown();
+    window.__payofpiPriceCountdownTimer = setInterval(renderCountdown, 250);
+  }
 
     // ====== Submit payment ======
 
