@@ -19,7 +19,7 @@ const STYLESHEETS = ["/styles/account.css"];
 
 export default function Account1Page() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS}>
       <SiteHeader showLocale={false} />
       <div className="account-box">
         <div className="avatar-container">
@@ -63,7 +63,7 @@ export default function Account1Page() {
           <img src="/image/youtube.png" alt="YouTube" />
         </a>
         {' '}
-        <img id="adminIcon" src="/image/admin.png" alt="Admin" style={{ cursor: "pointer", display: "none" }} onClick={() => { window.location.href = "/ad4525"; }} />
+        <img id="adminIcon" src="/image/admin.png" alt="Admin" style={{ cursor: "pointer", display: "none" }} onClick={() => { window.__legacyGo?.("/ad4525"); }} />
       </div>
       <br />
       <br />

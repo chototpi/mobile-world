@@ -35,7 +35,7 @@ const SCRIPTS = [
 
 export default function DepositpiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 style={{ textAlign: "center", display: "none" }} data-i18n="receive_pi_title">NẠP PI</h2>

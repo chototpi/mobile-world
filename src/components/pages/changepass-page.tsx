@@ -55,7 +55,7 @@ const SCRIPTS = [
 
 export default function ChangepassPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2>Đổi mật khẩu tài khoản liên kết</h2>
       <div className="form-group">

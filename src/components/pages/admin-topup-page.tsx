@@ -165,20 +165,20 @@ const SCRIPTS = [
 
 export default function AdminTopupPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div id="username" style={{ display: "none" }}></div>
       <div className="boddy">
         <div className="social-icons">
-          <img src="/image/telegram.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/donatee"; }} />
+          <img src="/image/telegram.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/donatee"); }} />
           {' '}
-          <img src="/image/facebook.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/affiliate/affiliate"; }} />
+          <img src="/image/facebook.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/affiliate/affiliate"); }} />
           {' '}
-          <img src="/image/x.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/affiliate/commission"; }} />
+          <img src="/image/x.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/affiliate/commission"); }} />
           {' '}
-          <img src="/image/youtube.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/buypiq"; }} />
+          <img src="/image/youtube.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/buypiq"); }} />
           {' '}
-          <img src="/image/admin.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/verify-user"; }} />
+          <img src="/image/admin.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/verify-user"); }} />
         </div>
         <h2>📋 Các giao dịch chờ duyệt</h2>
         <table className="history-table">

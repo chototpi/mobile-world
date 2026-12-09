@@ -175,7 +175,7 @@ const SCRIPTS = [
 
 export default function AccounttPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="account-box">
         <div className="avatar-container">
@@ -200,49 +200,49 @@ export default function AccounttPage() {
         </div>
       </div>
       <div className="menu">
-        <div className="menu-item" onClick={() => { window.location.href = "/account-info"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/account-info"); }}>
           <i className="fas fa-user"></i>
           {' '}
           <span data-i18n="menu_user_info">Thông tin người dùng</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/app-tos"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/app-tos"); }}>
           <i className="fas fa-lock"></i>
           {' '}
           <span data-i18n="menu_policy_terms">{"Chính sách bảo mật & Điều khoản dịch vụ"}</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/earnpi"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/earnpi"); }}>
           <i className="fas fa-gift"></i>
           {' '}
           <span data-i18n="earnpi">Kiếm Pi hàng ngày</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/notify"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/notify"); }}>
           <i className="fas fa-gift"></i>
           {' '}
           <span data-i18n="notification">Thông báo</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/donate"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/donate"); }}>
           <i className="fas fa-gift"></i>
           {' '}
           <span data-i18n="donate">Donate</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/inviter"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/inviter"); }}>
           <i className="fas fa-gift"></i>
           {' '}
           <span data-i18n="menu_about">Giới thiệu</span>
           {' '}
           <i className="fas fa-chevron-right"></i>
         </div>
-        <div className="menu-item" onClick={() => { window.location.href = "/support"; }}>
+        <div className="menu-item" onClick={() => { window.__legacyGo?.("/support"); }}>
           <i className="fas fa-headset"></i>
           {' '}
           <span data-i18n="menu_support">Hỗ trợ</span>
@@ -267,7 +267,7 @@ export default function AccounttPage() {
           <img src="/image/youtube.png" alt="YouTube" />
         </a>
         {' '}
-        <img id="adminIcon" src="/image/admin.png" alt="Admin" style={{ cursor: "pointer", display: "none" }} onClick={() => { window.location.href = "/ad4525"; }} />
+        <img id="adminIcon" src="/image/admin.png" alt="Admin" style={{ cursor: "pointer", display: "none" }} onClick={() => { window.__legacyGo?.("/ad4525"); }} />
       </div>
       <br />
       <br />

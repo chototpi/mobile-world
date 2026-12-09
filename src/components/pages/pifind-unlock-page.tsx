@@ -267,7 +267,7 @@ const SCRIPTS = [
 
 export default function PifindUnlockPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <header>
         <div className="wrap nav">
           <a href="#" className="brand">

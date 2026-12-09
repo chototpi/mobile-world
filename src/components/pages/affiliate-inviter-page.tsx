@@ -355,7 +355,7 @@ const SCRIPTS = [
 
 export default function AffiliateInviterPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="container">
         <div className="section">

@@ -29,7 +29,7 @@ const SCRIPTS = [
 
 export default function SupportPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div id="loading" style={{ textAlign: "center", padding: "20px", fontSize: "16px", color: "gray" }} data-i18n="update">Chức năng đang cập nhật...</div>
     </LegacyShell>

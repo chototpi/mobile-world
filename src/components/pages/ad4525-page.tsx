@@ -91,19 +91,19 @@ const SCRIPTS = [
 
 export default function Ad4525Page() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <div className="social-icons">
-          <img src="/image/telegram.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/donatee"; }} />
+          <img src="/image/telegram.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/donatee"); }} />
           {' '}
-          <img src="/image/facebook.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/buypiq"; }} />
+          <img src="/image/facebook.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/buypiq"); }} />
           {' '}
-          <img src="/image/x.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/pifind/pifind"; }} />
+          <img src="/image/x.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/pifind/pifind"); }} />
           {' '}
-          <img src="/image/youtube.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/-"; }} />
+          <img src="/image/youtube.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/-"); }} />
           {' '}
-          <img src="/image/admin.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.location.href = "/sendpi_cu"; }} />
+          <img src="/image/admin.png" alt="Admin" style={{ cursor: "pointer" }} onClick={() => { window.__legacyGo?.("/sendpi_cu"); }} />
         </div>
         <p id="username" style={{ display: "none" }}></p>
         <h2 style={{ marginBottom: "20px" }}>Duyệt giao dịch Pay Of Pi</h2>

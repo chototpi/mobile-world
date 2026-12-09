@@ -110,7 +110,7 @@ const SCRIPTS = [
 
 export default function DonateePage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h3>ỦNG HỘ</h3>

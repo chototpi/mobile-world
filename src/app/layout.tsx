@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import PiAutoAuth from '@/components/pi-auto-auth';
+import AppChrome from '@/components/app-chrome';
 
 export const metadata: Metadata = {
   title: 'Pay Of Pi',
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi"><body><PiAutoAuth />{children}</body></html>;
+  return <html lang="vi"><body><PiAutoAuth />{children}<AppChrome /></body></html>;
 }

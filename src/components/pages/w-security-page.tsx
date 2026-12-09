@@ -71,7 +71,7 @@ const SCRIPTS = [
 
 export default function WSecurityPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2>Cập nhật thông tin tài khoản</h2>
       <p id="notice" style={{ display: "none", color: "red" }}></p>
@@ -98,7 +98,7 @@ export default function WSecurityPage() {
       </form>
       <div id="successModal" style={{ display: "none", position: "fixed", top: "40%", left: "50%", transform: "translate(-50%, -50%)", background: "white", border: "2px solid #4CAF50", padding: "20px 30px", borderRadius: "8px", boxShadow: "0 0 10px rgba(0,0,0,0.2)", zIndex: "999" }}>
         <p style={{ color: "#4CAF50", fontWeight: "bold" }}>Cập nhật thành công!</p>
-        <button onClick={() => { window.location.href = "/account"; }} style={{ marginTop: "10px", padding: "6px 12px" }}>Thoát</button>
+        <button onClick={() => { window.__legacyGo?.("/account"); }} style={{ marginTop: "10px", padding: "6px 12px" }}>Thoát</button>
       </div>
     </LegacyShell>
   );

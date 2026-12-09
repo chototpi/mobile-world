@@ -152,7 +152,7 @@ const SCRIPTS = [
 
 export default function AssetsPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 data-i18n="personal_assets">TÀI SẢN CỦA BẠN</h2>

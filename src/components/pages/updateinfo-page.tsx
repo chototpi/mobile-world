@@ -111,7 +111,7 @@ const SCRIPTS = [
 
 export default function UpdateinfoPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 data-i18n="update_info_title">Cập nhật thông tin tài khoản</h2>
@@ -154,7 +154,7 @@ export default function UpdateinfoPage() {
       <br />
       <div id="successModal" style={{ display: "none", position: "fixed", top: "40%", left: "50%", transform: "translate(-50%, -50%)", background: "white", border: "2px solid #4CAF50", padding: "20px 30px", borderRadius: "8px", boxShadow: "0 0 10px rgba(0,0,0,0.2)", zIndex: "999" }}>
         <p style={{ color: "#4CAF50", fontWeight: "bold" }} data-i18n="update_success">Cập nhật thành công!</p>
-        <button onClick={() => { window.location.href = "/account-info"; }} style={{ marginTop: "10px", padding: "6px 12px" }} data-i18n="btn_exit">Thoát</button>
+        <button onClick={() => { window.__legacyGo?.("/account-info"); }} style={{ marginTop: "10px", padding: "6px 12px" }} data-i18n="btn_exit">Thoát</button>
       </div>
     </LegacyShell>
   );

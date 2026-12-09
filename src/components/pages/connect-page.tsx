@@ -40,7 +40,7 @@ const SCRIPTS = [
 
 export default function ConnectPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h4 data-i18n="note_register">
         Note: Đăng ký tài khoản liên kết để có thể đăng nhập khi sử dụng các trình duyệt Web2, ứng dụng Pay of Pi cho iPhone và Android

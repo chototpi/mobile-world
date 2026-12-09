@@ -103,7 +103,7 @@ const STYLESHEETS = ["/secure/style.css"];
 
 export default function PopupBuypiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS} stylesheets={STYLESHEETS}>
       <SiteHeader showLocale={false} />
       <div className="container">
         <h2 data-i18n="buypi_title">Yêu cầu thanh toán</h2>

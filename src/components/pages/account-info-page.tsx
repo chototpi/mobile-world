@@ -159,7 +159,7 @@ const SCRIPTS = [
 
 export default function AccountInfoPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2 data-i18n="user_info_title">User information</h2>
       <span style={{ width: "20px" }}></span>

@@ -1,7 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import FooterNav from '@/components/footer-nav';
 type Point=[number,number];type Market={price:number;high:number;low:number;volume:number;value:number;change:number};
 const ranges=[{key:'1',label:'24H',bar:'15m',limit:96},{key:'7',label:'7D',bar:'1H',limit:168},{key:'30',label:'30D',bar:'4H',limit:180},{key:'365',label:'1Y',bar:'1D',limit:365},{key:'max',label:'ALL',bar:'1D',limit:300}];
 const compact=(v:number)=>!Number.isFinite(v)?'—':v>=1e9?(v/1e9).toFixed(2)+'B PI':v>=1e6?(v/1e6).toFixed(2)+'M PI':v.toLocaleString('en-US',{maximumFractionDigits:2})+' PI';
@@ -21,5 +20,5 @@ export default function PiFindPage(){
  <div className="market-chart">{loading&&points.length===0?<div className="chart-placeholder">Đang tải biểu đồ...</div>:points.length>1?<svg viewBox="0 0 1000 240" preserveAspectRatio="none" role="img" aria-label="Biểu đồ giá PI"><defs><linearGradient id="piChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#8b5cf6" stopOpacity=".28"/><stop offset="100%" stopColor="#8b5cf6" stopOpacity="0"/></linearGradient></defs><path d={`${chartPath} L 1000 240 L 0 240 Z`} fill="url(#piChartFill)"/><path d={chartPath} fill="none" stroke="#9b6cff" strokeWidth="3" vectorEffect="non-scaling-stroke"/></svg>:<div className="chart-placeholder">Chưa có dữ liệu biểu đồ.</div>}</div>
  <div className="chart-dates"><span>{points[0]?new Date(points[0][0]).toLocaleDateString('vi-VN'):'—'}</span><span>{points.length?new Date(points[points.length-1][0]).toLocaleDateString('vi-VN'):'—'}</span></div>
  <div className="market-stats"><div><span>24h High</span><strong>{market?usd(market.high):'—'}</strong></div><div><span>24h Low</span><strong>{market?usd(market.low):'—'}</strong></div><div><span>24h Volume</span><strong>{market?compact(market.volume):'—'}</strong></div><div><span>Volume Value</span><strong>{market?'$'+market.value.toLocaleString('en-US',{maximumFractionDigits:0}):'—'}</strong></div></div>
- <p className="market-source">Nguồn dữ liệu: OKX · {updated?`Cập nhật ${updated}`:'Chưa cập nhật'} {error&&<span>{error}</span>}</p></section><p className="pifind-disclaimer">Dữ liệu tham khảo, không phải lời khuyên đầu tư. Số liệu nguồn cung lấy từ API Pay Of Pi.</p><div className="page-bottom-space"/><FooterNav/></main>;
+ <p className="market-source">Nguồn dữ liệu: OKX · {updated?`Cập nhật ${updated}`:'Chưa cập nhật'} {error&&<span>{error}</span>}</p></section><p className="pifind-disclaimer">Dữ liệu tham khảo, không phải lời khuyên đầu tư. Số liệu nguồn cung lấy từ API Pay Of Pi.</p><div className="page-bottom-space"/></main>;
 }

@@ -52,7 +52,7 @@ const SCRIPTS = [
 
 export default function AppTosPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <p data-i18n="policy_terms_btn_and" style={{ fontSize: "35px", fontWeight: "bold", textAlign: "center", margin: "0px", color: "#6898b3" }}>{"Điều khoản dịch vụ &"}</p>
       <p data-i18n="policy_privacy_btn" style={{ fontSize: "35px", fontWeight: "bold", textAlign: "center", margin: "0px", color: "#6898b3" }}>Chính sách bảo mật</p>

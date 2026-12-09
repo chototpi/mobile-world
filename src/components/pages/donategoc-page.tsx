@@ -64,7 +64,7 @@ const SCRIPTS = [
 
 export default function DonategocPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2>Donate for Pay Of Pi</h2>
       <br />

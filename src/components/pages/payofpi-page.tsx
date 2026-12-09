@@ -93,7 +93,7 @@ const SCRIPTS = [
 
 export default function PayofpiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <aside className="sidebar right-sidebar"></aside>
     </LegacyShell>

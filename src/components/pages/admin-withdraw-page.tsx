@@ -133,7 +133,7 @@ const SCRIPTS = [
 
 export default function AdminWithdrawPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="boddy">
         <p style={{ alignItems: "center", textAlign: "center" }}>

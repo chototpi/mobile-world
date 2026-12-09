@@ -221,7 +221,7 @@ const SCRIPTS = [
 
 export default function BuypiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <main className="main-container">
         <div className="bodyy">

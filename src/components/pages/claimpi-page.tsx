@@ -71,7 +71,7 @@ const SCRIPTS = [
 
 export default function ClaimpiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2>📤 Yêu cầu Pi Mainnet</h2>
       <div className="box">

@@ -58,7 +58,7 @@ const SCRIPTS = [
 
 export default function ApploginPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2 data-i18n="login_linked_account">Đăng nhập tài khoản liên kết</h2>
       <div id="notice" style={{ display: "none", color: "red" }}></div>

@@ -95,7 +95,7 @@ const SCRIPTS = [
 
 export default function NotifyPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div>
         <h2 style={{ textAlign: "center" }}>Notification</h2>

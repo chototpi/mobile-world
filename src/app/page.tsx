@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import FooterNav from '@/components/footer-nav';
 import SiteHeader from '@/components/site-header';
 
 type Language = 'en' | 'vi' | 'id' | 'ms' | 'zh' | 'ko' | 'jp' | 'hi';
@@ -54,14 +53,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      <FooterNav labels={{
-        home: t.footer_home || 'Trang chủ',
-        pifind: 'Pi find',
-        assets: t.footer_asset || 'Tài sản',
-        chat: t.footer_speech || 'Trò chuyện',
-        account: t.footer_account || 'Của tôi',
-      }} />
 
     </main>
   );

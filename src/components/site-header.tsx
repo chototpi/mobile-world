@@ -54,6 +54,7 @@ export default function SiteHeader({ onLanguageChange, onCountryChange, showLoca
     setLanguage(draftLanguage);
     onLanguageChange?.(draftLanguage);
     localStorage.setItem('lang', draftLanguage);
+    window.dispatchEvent(new Event('payofpi:lang'));
     setModalOpen(false);
   };
   const saveCountry = () => {

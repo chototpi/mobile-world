@@ -125,7 +125,7 @@ const SCRIPTS = [
 
 export default function SendpiPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2 style={{ textAlign: "center" }} data-i18n="withdraw_title">CHUYỂN PI</h2>
       <div className="bodyy">

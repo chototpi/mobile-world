@@ -315,7 +315,7 @@ const SCRIPTS = [
 
 export default function QrpayPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <div id="imageModal" style={{ display: "none", position: "fixed", top: "0", left: "0", width: "100%", height: "100%", background: "rgba(0,0,0,0.8)", textAlign: "center", zIndex: "9999" }}>
         <span onClick={(event) => legacyCall("closeImage")} style={{ color: "red", position: "absolute", top: "35px", right: "50px", fontSize: "30px", cursor: "pointer" }}>×</span>
         {' '}

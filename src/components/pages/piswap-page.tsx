@@ -215,7 +215,7 @@ const SCRIPTS = [
 
 export default function PiswapPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div style={{ textAlign: "center", padding: "20px", fontSize: "16px", color: "gray" }}>Coming soon...</div>
     </LegacyShell>

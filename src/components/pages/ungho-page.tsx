@@ -68,7 +68,7 @@ const SCRIPTS = [
 
 export default function UnghoPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <h2>🙏 Donate</h2>
       <p>Thank you for supporting us</p>

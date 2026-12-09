@@ -99,7 +99,7 @@ const SCRIPTS = [
 
 export default function AffiliateCommissionPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="container">
         <div className="section">
@@ -118,7 +118,7 @@ export default function AffiliateCommissionPage() {
         <div className="section">
           <div className="section-title">Chương trình giới thiệu</div>
           <div className="balance-box">
-            <button type="button" onClick={() => { window.location.href = "/affiliate/inviter"; }} className="claim-btn">Mở chương trình giới thiệu</button>
+            <button type="button" onClick={() => { window.__legacyGo?.("/affiliate/inviter"); }} className="claim-btn">Mở chương trình giới thiệu</button>
           </div>
         </div>
         <div className="section">

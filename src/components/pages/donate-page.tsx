@@ -107,7 +107,7 @@ const SCRIPTS = [
 
 export default function DonatePage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div className="bodyy">
         <h2 data-i18n="donate" style={{ textTransform: "uppercase" }}>DONATE</h2>

@@ -29,7 +29,7 @@ const SCRIPTS = [
 
 export default function AdminKycPage() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div id="username" style={{ display: "none" }}></div>
       <div className="container">

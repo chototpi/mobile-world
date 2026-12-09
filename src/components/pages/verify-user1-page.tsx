@@ -181,7 +181,7 @@ const SCRIPTS = [
 
 export default function VerifyUser1Page() {
   return (
-    <LegacyShell styles={STYLES} scripts={SCRIPTS} footer>
+    <LegacyShell styles={STYLES} scripts={SCRIPTS}>
       <SiteHeader showLocale={false} />
       <div style={{ padding: "16px" }}>
         <h2 data-i18n="title_kyc">XÁC MINH KYC</h2>
