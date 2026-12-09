@@ -11,7 +11,7 @@
         accessToken = auth.user.accessToken;
         localStorage.setItem("username", username);
         localStorage.setItem("uid", uid);
-        /* Pi accessToken is held server-side in the HttpOnly session. */
+        localStorage.setItem("accessToken", accessToken);
       })
       .catch(err => {
         console.error("❌ Auth error:", err);

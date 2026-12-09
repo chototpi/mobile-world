@@ -28,7 +28,7 @@ Pi.init({
 
     localStorage.setItem("username", username);
     localStorage.setItem("uid", uid);
-    /* Pi accessToken is held server-side in the HttpOnly session. */
+    localStorage.setItem("accessToken", accessToken);
 
     console.log("✅ Pi login success:", {
       username,

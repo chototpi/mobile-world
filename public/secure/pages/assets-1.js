@@ -66,7 +66,7 @@ async function signIn() {
     // ✅ lưu local
     localStorage.setItem("username", auth.user.username);
     localStorage.setItem("uid", auth.user.uid);
-    /* Pi accessToken is held server-side in the HttpOnly session. */
+    localStorage.setItem("accessToken", auth.accessToken);
 
     console.log("✅ Login success");
 

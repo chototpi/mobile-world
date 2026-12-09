@@ -1,8 +1,9 @@
-const API_BASE = "https://api.onlypi.me/server/payofpi/api-proxy";
+const API_BASE = "https://api.onlypi.me/server/payofpi/api";
 
 async function loadKYCStatus() {
   try {
     const el = document.getElementById("kyc");
+    if (!el) return;
     const uid = localStorage.getItem("uid");
     const username = localStorage.getItem("username");
 
@@ -11,7 +12,8 @@ async function loadKYCStatus() {
       return;
     }
 
-    const url = `${API_BASE}/status-kyc?uid=${uid || ""}&username=${username || ""}`;
+    const params = new URLSearchParams({ uid: uid || "", username: username || "" });
+    const url = `${API_BASE}/status-kyc?${params.toString()}`;
     console.log("🔍 Gọi API:", url);
 
     const res = await fetch(url, { headers: { Accept: "application/json" } });
@@ -55,7 +57,8 @@ if (window.i18n) {
 
   } catch (err) {
     console.error("❌ Lỗi load KYC status:", err);
-    document.getElementById("kyc").innerHTML = "";
+    const el = document.getElementById("kyc");
+    if (el) el.innerHTML = "";
   }
 }
 
