@@ -347,10 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 uid
             );
 
-            localStorage.setItem(
-                "accessToken",
-                accessToken
-            );
+            /* Pi accessToken is held server-side in the HttpOnly session. */
 
 
             console.log(
@@ -381,28 +378,23 @@ document.addEventListener("DOMContentLoaded", () => {
     // 🚪 LOGOUT
     // =====================================
 
-    window.signOut = function () {
+    window.signOut = async function () {
+        console.log("🚪 Đang đăng xuất Pay Of Pi");
 
-        console.log(
-            "🚪 Đã đăng xuất"
-        );
-
-        localStorage.removeItem(
-            "username"
-        );
-
-        localStorage.removeItem(
-            "uid"
-        );
-
-        localStorage.removeItem(
-            "accessToken"
-        );
-
-
-        // Cập nhật UI ngay
-        updateUI();
-
+        try {
+            await fetch("https://api.onlypi.me/server/payofpi/api/logout", {
+                method: "POST",
+                credentials: "include",
+                headers: { "X-PayOfPi-Request": "1" }
+            });
+        } catch (error) {
+            console.error("Logout API error:", error);
+        } finally {
+            localStorage.removeItem("username");
+            localStorage.removeItem("uid");
+            localStorage.removeItem("accessToken");
+            updateUI();
+        }
     };
 
     // =====================================

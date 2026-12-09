@@ -63,10 +63,57 @@ const pagesWithFooter = new Set([
   "w-deposit.html", "w-security.html", "water.html", "withdrawpi.html",
 ]);
 
-function installLegacyFetchBridge() {
-  const w = window as typeof window & { __payOfPiFetchBridge?: boolean };
-  if (w.__payOfPiFetchBridge) return;
+function installLegacyFetchBridge(): Promise<void> {
+  const w = window as typeof window & {
+    __payOfPiFetchBridge?: boolean;
+    __payOfPiSessionReady?: boolean;
+    __payOfPiSessionBootstrap?: Promise<void>;
+    PayOfPiAuth?: {
+      getSession: () => Promise<unknown>;
+      logout: () => Promise<void>;
+    };
+  };
+
+  if (w.__payOfPiFetchBridge) {
+    return w.__payOfPiSessionBootstrap || Promise.resolve();
+  }
   w.__payOfPiFetchBridge = true;
+
+  // Compatibility for legacy scripts: they may still ask for an accessToken
+  // from localStorage. Return a non-secret marker only while an HttpOnly
+  // server session exists. The backend replaces this marker with its
+  // decrypted server-side token before legacy handlers run.
+  const storageProto = Storage.prototype;
+  const nativeGetItem = storageProto.getItem;
+  const nativeSetItem = storageProto.setItem;
+  const nativeRemoveItem = storageProto.removeItem;
+
+  w.__payOfPiSessionReady = Boolean(
+    nativeGetItem.call(window.localStorage, "uid") &&
+    nativeGetItem.call(window.localStorage, "username")
+  );
+  // Remove any access token left by the previous localStorage-based login.
+  nativeRemoveItem.call(window.localStorage, "accessToken");
+
+  storageProto.getItem = function (key: string) {
+    if (this === window.localStorage && key === "accessToken") {
+      return w.__payOfPiSessionReady ? "PAYOFPI_HTTPONLY_SESSION" : null;
+    }
+    return nativeGetItem.call(this, key);
+  };
+  storageProto.setItem = function (key: string, value: string) {
+    if (this === window.localStorage && key === "accessToken") {
+      // Never persist the Pi access token in browser storage.
+      return;
+    }
+    return nativeSetItem.call(this, key, value);
+  };
+  storageProto.removeItem = function (key: string) {
+    if (this === window.localStorage && key === "accessToken") {
+      return nativeRemoveItem.call(this, key);
+    }
+    return nativeRemoveItem.call(this, key);
+  };
 
   const originalFetch = window.fetch.bind(window);
   window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -97,13 +144,48 @@ function installLegacyFetchBridge() {
       // Leave non-URL fetch inputs unchanged.
     }
 
-    const response = await originalFetch(target, init);
+    const requestUrl = new URL(target, window.location.href);
+    const isPayOfPiApi = (
+      requestUrl.hostname === "api.onlypi.me" &&
+      requestUrl.pathname.startsWith("/server/payofpi/")
+    ) || (
+      requestUrl.origin === window.location.origin &&
+      requestUrl.pathname.startsWith("/api/payofpi-proxy/")
+    );
+    let requestInit = init;
+
+    if (isPayOfPiApi) {
+      // Route API traffic through the Next.js origin. This makes the
+      // HttpOnly cookie first-party and avoids browser third-party-cookie
+      // restrictions between payofpi.click and api.onlypi.me.
+      if (requestUrl.hostname === "api.onlypi.me") {
+        target = `${window.location.origin}/api/payofpi-proxy${requestUrl.pathname.replace(/^\/server\/payofpi/, "")}${requestUrl.search}`;
+      }
+      const headers = new Headers(
+        init?.headers || (input instanceof Request ? input.headers : undefined)
+      );
+      headers.set("X-PayOfPi-Request", "1");
+      requestInit = {
+        ...init,
+        headers,
+        credentials: "same-origin",
+      };
+    }
+
+    const response = await originalFetch(target, requestInit);
+
+    if (isPayOfPiApi && /\/api\/signin(?:-v2)?$/.test(requestUrl.pathname) && response.ok) {
+      w.__payOfPiSessionReady = true;
+    }
+
+    if (isPayOfPiApi && requestUrl.pathname.endsWith("/api/logout") && response.ok) {
+      w.__payOfPiSessionReady = false;
+    }
+
     const isLegacyFragment = /\/legacy-html\/(?:footer|setting|header)\.html(?:\?|$)/i.test(target);
     if (!response.ok || !isLegacyFragment) return response;
 
     const html = await response.text();
-    // Fragment HTML is inserted with innerHTML, so normalize its image paths
-    // before insertion (relative paths otherwise resolve against the app route).
     const normalized = html
       .replace(/((?:src|poster)\s*=\s*["'])\/?(?!image\/|secure\/|QR\/|country\/|lang\/|legacy-html\/)([^"'?#]+\.(?:png|jpe?g|gif|webp|svg|ico|avif))(["'])/gi, (_match, before, path, after) => `${before}/image/${String(path).replace(/^(?:\.\.\/)+/, "")}${after}`)
       .replace(/url\(\s*["']?\/?(?!image\/|secure\/|QR\/|country\/|lang\/|legacy-html\/)([^)'"]+\.(?:png|jpe?g|gif|webp|svg|ico|avif))["']?\s*\)/gi, (_match, path) => `url(/image/${String(path).replace(/^(?:\.\.\/)+/, "")})`);
@@ -113,6 +195,47 @@ function installLegacyFetchBridge() {
       headers: response.headers,
     });
   }) as typeof window.fetch;
+
+  w.PayOfPiAuth = {
+    getSession: async () => {
+      const response = await originalFetch(
+        "/api/payofpi-proxy/api/session",
+        { credentials: "include", cache: "no-store", headers: { "X-PayOfPi-Request": "1" } }
+      );
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data?.success && data?.user?.uid && data?.user?.username) {
+        w.__payOfPiSessionReady = true;
+        nativeSetItem.call(window.localStorage, "uid", String(data.user.uid));
+        nativeSetItem.call(window.localStorage, "username", String(data.user.username));
+        return data.user;
+      }
+      w.__payOfPiSessionReady = false;
+      nativeRemoveItem.call(window.localStorage, "accessToken");
+      nativeRemoveItem.call(window.localStorage, "uid");
+      nativeRemoveItem.call(window.localStorage, "username");
+      return null;
+    },
+    logout: async () => {
+      await originalFetch("/api/payofpi-proxy/api/logout", {
+        method: "POST",
+        credentials: "include",
+        headers: { "X-PayOfPi-Request": "1", "Content-Type": "application/json" },
+      });
+      w.__payOfPiSessionReady = false;
+      nativeRemoveItem.call(window.localStorage, "accessToken");
+      nativeRemoveItem.call(window.localStorage, "uid");
+      nativeRemoveItem.call(window.localStorage, "username");
+      sessionStorage.clear();
+    },
+  };
+
+  // Verify the cookie before executing legacy page scripts. This avoids
+  // treating stale localStorage identity values as an authenticated user.
+  w.__payOfPiSessionBootstrap = w.PayOfPiAuth.getSession().then(() => undefined).catch((error) => {
+    console.warn("Pay Of Pi session check failed:", error);
+  });
+
+  return w.__payOfPiSessionBootstrap;
 }
 
 export default function LegacyPage({ htmlPath }: Props) {
@@ -125,7 +248,7 @@ export default function LegacyPage({ htmlPath }: Props) {
 
     const run = async () => {
       try {
-        installLegacyFetchBridge();
+        await installLegacyFetchBridge();
 
         const response = await fetch(`/legacy-html/${htmlPath}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`Không tải được trang nguồn (${response.status}): ${htmlPath}`);

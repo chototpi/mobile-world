@@ -56,7 +56,7 @@ async function loginWithPi() {
     // 💾 LƯU LOCAL
     localStorage.setItem("username", username);
     localStorage.setItem("uid", uid);
-    localStorage.setItem("accessToken", accessToken);
+    /* Pi accessToken is held server-side in the HttpOnly session. */
 
     // 🔄 update UI
     updateUI();

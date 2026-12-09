@@ -80,11 +80,13 @@
 
         // Gửi token đến backend hiện tại
         const response = await fetch(
-          "https://api.onlypi.me/server/payofpi/api/signin",
+          "/api/payofpi-proxy/api/signin",
           {
             method: "POST",
+            credentials: "same-origin",
             headers: {
-              "Content-Type": "application/json"
+              "Content-Type": "application/json",
+              "X-PayOfPi-Request": "1"
             },
             body: JSON.stringify({ accessToken })
           }
@@ -107,8 +109,8 @@
 
         // Lưu thông tin đăng nhập theo cấu trúc Pay Of Pi hiện tại
         localStorage.setItem("username", user.username);
-				localStorage.setItem("uid", user.uid);
-        localStorage.setItem("accessToken", accessToken);
+        localStorage.setItem("uid", String(user.uid));
+        localStorage.removeItem("accessToken");
 
         status.textContent = "Đăng nhập thành công! Đang quay lại Pay Of Pi...";
 

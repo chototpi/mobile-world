@@ -6,52 +6,45 @@ function onIncompletePaymentFound(payment) {
 
 async function signIn() {
   try {
-    console.log("🔥 Start login");
+    console.log("🔥 Bắt đầu đăng nhập Pay Of Pi");
 
-    const scopes = ["username", "payments"];
-    const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
+    const auth = await Pi.authenticate(
+      ["username", "payments"],
+      onIncompletePaymentFound
+    );
 
-    console.log("✅ AUTH:", auth);
-
-    // 🔥 gửi backend
-    const res = await fetch("https://api.onlypi.me/server/payofpi/api/signin", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        accessToken: auth.accessToken
-      })
-    });
-
-    // 🔍 debug response
-    const text = await res.text();
-    console.log("🔥 RESPONSE:", text);
-
-    let data;
-    try {
-      data = JSON.parse(text);
-    } catch (e) {
-      alert("Server không trả JSON");
-      return;
+    if (!auth?.accessToken) {
+      throw new Error("Pi không trả về accessToken");
     }
 
-    if (!res.ok) {
-      console.error("❌ Verify fail:", data);
-      alert("❌ Verify thất bại");
-      return;
+    const response = await fetch(
+      "/api/payofpi-proxy/api/signin",
+      {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "X-PayOfPi-Request": "1"
+        },
+        body: JSON.stringify({ accessToken: auth.accessToken })
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success || !data.user) {
+      throw new Error(data.error || "Không thể xác thực tài khoản Pi");
     }
 
-    // ✅ lưu local
-    localStorage.setItem("username", auth.user.username);
-    localStorage.setItem("uid", auth.user.uid);
-    localStorage.setItem("accessToken", auth.accessToken);
+    // Chỉ lưu UID và username; accessToken chỉ tồn tại tạm trong bộ nhớ.
+    localStorage.setItem("username", data.user.username);
+    localStorage.setItem("uid", String(data.user.uid));
+    localStorage.removeItem("accessToken");
 
-    console.log("✅ Login success");
-
+    console.log("✅ Đăng nhập Pay Of Pi thành công");
     location.reload();
-
-  } catch (err) {
-    console.error("❌ Auth error:", err);
+  } catch (error) {
+    console.error("❌ Lỗi đăng nhập:", error);
+    alert(error.message || "Đăng nhập thất bại. Vui lòng thử lại.");
   }
 }
