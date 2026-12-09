@@ -49,7 +49,7 @@ async function fetchPiPrice() {
             let res;
             try {
                 res = await fetch(
-                    "https://payofpi.click/payment-backend/api/pi-price?t=" + Date.now(),
+                    "https://api.onlypi.me/server/payofpi/api/pi-price?t=" + Date.now(),
                     { cache: "no-store", signal: controller.signal }
                 );
             } finally {

@@ -18,7 +18,7 @@ async function fetchPiPrice() {
 
     try {
         const res = await fetch(
-            "https://payofpi.click/payment-backend/api/pi-price",
+            "https://api.onlypi.me/server/payofpi/api/pi-price",
             { cache: "no-store" }
         );
 
