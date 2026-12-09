@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import legacyRoutes from "@/lib/legacy-routes.json";
 import FooterNav from "@/components/footer-nav";
-import { validateStoredPiAuth } from "@/lib/services/pi-auth";
+import { fetchWithPiAuth } from "@/lib/services/pi-auth";
 
 type Props = { htmlPath: string };
 
@@ -107,6 +107,10 @@ function installLegacyFetchBridge() {
   const originalFetch = window.fetch.bind(window);
   window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const rawUrl = input instanceof Request ? input.url : String(input);
+    const authUrl = (() => { try { return new URL(rawUrl, window.location.href).pathname; } catch { return ""; } })();
+    if (authUrl.includes("/server/payofpi/api/") || authUrl.startsWith("/api/payofpi-proxy/api/")) {
+      return fetchWithPiAuth(originalFetch, input, init);
+    }
     let target = rawUrl;
 
     try {
@@ -184,11 +188,6 @@ export default function LegacyPage({ htmlPath }: Props) {
     const run = async () => {
       try {
         installLegacyFetchBridge();
-
-        // Restore/validate an existing Pi login on every legacy-page mount.
-        // Validation is cached for five minutes; transient API failures never log the user out.
-        await validateStoredPiAuth();
-        if (cancelled) return;
 
         const response = await fetch(`/legacy-html/${htmlPath}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`Không tải được trang nguồn (${response.status}): ${htmlPath}`);

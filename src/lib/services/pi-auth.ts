@@ -83,6 +83,7 @@ declare global {
 }
 
 let sdkPromise: Promise<void> | null = null;
+let piInitialized = false;
 function loadPiSdk() {
   if (typeof window === 'undefined') return Promise.reject(new Error('Pi SDK chỉ chạy trên trình duyệt'));
   if (window.Pi) return Promise.resolve();
@@ -99,10 +100,15 @@ function loadPiSdk() {
   return sdkPromise;
 }
 
-export async function signInWithPi(): Promise<PiAuthResult> {
+let piRefreshPromise: Promise<PiAuthResult> | null = null;
+
+export async function signInWithPi(expectedUid?: string): Promise<PiAuthResult> {
   await loadPiSdk();
   if (!window.Pi) throw new Error('Pi SDK chưa sẵn sàng. Vui lòng mở bằng Pi Browser.');
-  window.Pi.init({ version: '2.0', sandbox: false });
+  if (!piInitialized) {
+    window.Pi.init({ version: '2.0', sandbox: false });
+    piInitialized = true;
+  }
   const auth = await window.Pi.authenticate(['username', 'payments'], () => undefined);
   const response = await fetch(API_SIGNIN, {
     method: 'POST',
@@ -115,5 +121,124 @@ export async function signInWithPi(): Promise<PiAuthResult> {
   const username = String(user.username || auth.user.username || '');
   const uid = String(user.uid || auth.user.uid || '');
   if (!username || !uid || !auth.accessToken) throw new Error('Backend không trả về danh tính Pi hợp lệ');
+  if (expectedUid && uid !== expectedUid) {
+    clearPiAuth();
+    throw new Error('Tài khoản Pi hiện tại không khớp với tài khoản đang sử dụng.');
+  }
   return persistPiAuth({ accessToken: auth.accessToken, username, uid });
+}
+
+/** One shared Pi SDK re-authentication for concurrent failed API requests. */
+export function reauthenticatePi(expectedUid?: string): Promise<PiAuthResult> {
+  if (!piRefreshPromise) {
+    piRefreshPromise = signInWithPi(expectedUid).finally(() => {
+      piRefreshPromise = null;
+    });
+  }
+  return piRefreshPromise;
+}
+
+/** Restore an existing login, or silently authenticate when this app first opens in Pi Browser. */
+export async function ensurePiAuthOnStartup(): Promise<boolean> {
+  const stored = getStoredPiAuth();
+  if (stored) {
+    const valid = await validateStoredPiAuth();
+    if (valid) return true;
+  }
+  try {
+    await reauthenticatePi(stored?.uid);
+    return true;
+  } catch (error) {
+    console.warn('[Pay Of Pi] Pi auto-authentication is not available yet:', error);
+    return false;
+  }
+}
+
+function isPiProtectedApi(input: RequestInfo | URL): boolean {
+  try {
+    const raw = input instanceof Request ? input.url : String(input);
+    const url = new URL(raw, window.location.href);
+    const path = url.pathname;
+    const isApi = path.includes('/server/payofpi/api/') || path.startsWith('/api/payofpi-proxy/api/');
+    if (!isApi) return false;
+    if (/\/(?:signin(?:-v2|2)?|verify-user|verify-admin|register|login|change-password|login-otp|confirm-login-otp|cancel-login-otp|deposit-webhook|payos-status)(?:\/|$)/i.test(path)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Authenticated fetch for legacy API calls. Adds the current token to both Bearer header and
+ * JSON body. On the backend's explicit Pi-token-expired response, re-authenticates once and
+ * retries the exact request once. Other 401s, 403s, 5xx and network failures are not retried.
+ */
+export async function fetchWithPiAuth(
+  originalFetch: typeof fetch,
+  input: RequestInfo | URL,
+  init?: RequestInit,
+): Promise<Response> {
+  if (!isPiProtectedApi(input)) return originalFetch(input, init);
+
+  const baseRequest = new Request(input, init);
+  const method = baseRequest.method.toUpperCase();
+  const canHaveBody = method !== 'GET' && method !== 'HEAD';
+
+  async function buildRequest(accessToken: string): Promise<Request> {
+    const request = baseRequest.clone();
+    const headers = new Headers(request.headers);
+    headers.set('Authorization', `Bearer ${accessToken}`);
+    let body: BodyInit | null | undefined;
+
+    if (canHaveBody && request.body) {
+      const contentType = headers.get('content-type') || '';
+      if (contentType.includes('application/json') || (!contentType && canHaveBody)) {
+        const raw = await request.clone().text();
+        let payload: unknown = {};
+        try { payload = raw ? JSON.parse(raw) : {}; } catch { payload = {}; }
+        if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+          (payload as Record<string, unknown>).accessToken = accessToken;
+          headers.set('content-type', 'application/json');
+          body = JSON.stringify(payload);
+        } else {
+          body = raw;
+        }
+      } else if (contentType.includes('application/x-www-form-urlencoded')) {
+        const params = new URLSearchParams(await request.clone().text());
+        params.set('accessToken', accessToken);
+        body = params;
+      } else if (contentType.includes('multipart/form-data')) {
+        const form = await request.clone().formData();
+        form.set('accessToken', accessToken);
+        headers.delete('content-type');
+        body = form;
+      } else {
+        body = request.clone().body;
+      }
+    }
+
+    return new Request(request, canHaveBody && body !== undefined ? { headers, body } : { headers });
+  }
+
+  let stored = getStoredPiAuth();
+  if (!stored) {
+    await reauthenticatePi();
+    stored = getStoredPiAuth();
+  }
+  if (!stored) throw new Error('Không thể tự xác thực tài khoản Pi. Vui lòng mở Pay Of Pi trong Pi Browser.');
+
+  let response = await originalFetch(await buildRequest(stored.accessToken));
+  if (response.status !== 401) return response;
+
+  const errorData = await response.clone().json().catch(() => ({} as Record<string, unknown>));
+  if (errorData?.code !== 'PI_ACCESS_TOKEN_INVALID' && errorData?.code !== 'PI_ACCESS_TOKEN_REQUIRED') {
+    return response;
+  }
+
+  await reauthenticatePi(stored.uid);
+  const refreshed = getStoredPiAuth();
+  if (!refreshed || refreshed.uid !== stored.uid) return response;
+
+  response = await originalFetch(await buildRequest(refreshed.accessToken));
+  return response;
 }

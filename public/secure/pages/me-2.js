@@ -65,14 +65,20 @@ avatarInput.addEventListener("change", async (e) => {
   // preview ngay
   avatarImg.src = base64;
 
-  if (!userUid || !userName) {
+  // Lấy đúng thông tin đăng nhập đang được lưu trong localStorage.
+  const uid = localStorage.getItem("uid");
+  const username = localStorage.getItem("username");
+
+  if (!uid || !username) {
     alert("⚠️ Vui lòng đăng nhập lại trước khi tải ảnh!");
-    avatarImg.src = DEFAULT_AVATAR;
+    await loadAvatar(true);
+    avatarInput.value = "";
     return;
   }
 
   if (!confirm("Bạn có muốn lưu ảnh này làm ảnh đại diện?")) {
-    avatarImg.src = DEFAULT_AVATAR;
+    await loadAvatar(true);
+    avatarInput.value = "";
     return;
   }
 
@@ -81,20 +87,25 @@ avatarInput.addEventListener("change", async (e) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        uid: userUid,
-        username: userName,
+        uid,
+        username,
         avatar: base64
       })
     });
 
     const data = await res.json();
-    if (!data.success) {
-      alert("❌ Không thể lưu ảnh!");
-      loadAvatar(true);
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || "Không thể lưu ảnh lên máy chủ.");
     }
+
+    // Chỉ xác nhận thành công sau khi backend đã lưu xong.
+    await loadAvatar(true);
+    avatarInput.value = "";
   } catch (err) {
-    alert("❌ Không thể kết nối máy chủ!");
-    loadAvatar(true);
+    console.error("❌ Upload avatar thất bại:", err);
+    alert(err.message || "❌ Không thể lưu ảnh. Vui lòng thử lại.");
+    await loadAvatar(true);
+    avatarInput.value = "";
   }
 });
 
