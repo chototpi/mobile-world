@@ -505,7 +505,7 @@ const addToCart = (
         </section>
 
         <section id="products" className="scroll-mt-36">
-          <div className="mb-3 flex items-end justify-between">
+          <div className="mb-3 flex items-end justify-between px-1">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-700">The collection</p>
               <h2 className="text-xl font-extrabold tracking-tight text-slate-900">Explore products</h2>
