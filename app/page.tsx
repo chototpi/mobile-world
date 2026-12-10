@@ -400,7 +400,7 @@ const addToCart = (
           {/* Search */}
           {isSearchOpen&&(
 
-            <div className="mb-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div className="mb-1 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2 py-2">
 
               <Search className="w-4 h-4 text-gray-500 flex-shrink-0"/>
 
@@ -413,7 +413,7 @@ const addToCart = (
                     e.target.value
                   )
                 }
-                className="border-0 bg-transparent shadow-none focus-visible:ring-0 placeholder:text-slate-400"
+                className="border-0 bg-transparent shadow-none focus-visible:ring-0 placeholder:text-slate-300"
                 autoFocus
               />
 
@@ -489,7 +489,7 @@ const addToCart = (
           </div>
         </section>
 
-        <section className="mb-4 grid grid-cols-3 gap-2">
+        <section className="mb-5 grid grid-cols-3 gap-2">
           <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-100 bg-white px-2 py-3 text-center shadow-sm">
             <Truck className="h-5 w-5 text-emerald-700" />
             <span className="text-[10px] font-semibold leading-tight text-slate-600">Shopping made easy</span>
@@ -529,7 +529,7 @@ const addToCart = (
 
         ):(
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
 
             {filteredProducts.map(
               (product)=>(
