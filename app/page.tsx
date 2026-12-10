@@ -466,18 +466,18 @@ const addToCart = (
           <div className="pointer-events-none absolute bottom-0 right-8 text-amber-100/10">
             <Gift className="h-36 w-36" strokeWidth={1} />
           </div>
-          <div className="relative z-10 max-w-xl">
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-200">
+          <div className="relative z-8 max-w-xl">
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-200">
               <Snowflake className="h-3.5 w-3.5" />
               Christmas collection
             </div>
-            <h2 className="max-w-md text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl">
+            <h2 className="max-w-md text-2xl font-black leading-[1.08] tracking-tight sm:text-4xl">
               Make this season <span className="text-amber-300">brighter.</span>
             </h2>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-emerald-50/85">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-emerald-50/85">
               Discover technology for the moments that matter. Find your next favorite device at Mobile World.
             </p>
-            <a href="#products" className="mt-5 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-200">
+            <a href="#products" className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-200">
               Explore products <ArrowRight className="h-4 w-4" />
             </a>
           </div>
