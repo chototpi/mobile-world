@@ -218,7 +218,7 @@ export default function AccountPage(){
         .clipboard
         .writeText(wallet);
 
-      alert("Copied! Please deposit Pi into your Muxed account to test the payment functionality. Note that the platform does not currently support Pi withdrawals.");
+      alert("Copied! Please deposit Pi into your Muxed account and try out the payment functionality. Your deposited Pi will appear in approximately 1 hour. Please note that the platform does not currently support Pi withdrawals.");
 
     }catch{
 
