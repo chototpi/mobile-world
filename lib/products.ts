@@ -42,7 +42,7 @@ export async function getProducts(){
 
     const response =
       await fetch(
-        "https://api.onlypi.me/server/mw/api/products",
+        `${process.env.NEXT_PUBLIC_MW_API}/products`,
         {
           cache:"no-store"
         }
@@ -78,7 +78,7 @@ export async function getProductById(
 
     const response =
       await fetch(
-        `https://api.onlypi.me/server/mw/api/product/${id}`,
+        `${process.env.NEXT_PUBLIC_MW_API}/product/${id}`,
         {
           cache:"no-store"
         }

@@ -6,11 +6,11 @@ import { usePiAuth } from "@/contexts/pi-auth-context";
 import { Button } from "@/components/ui/button";
 import { PRODUCT_CONFIG } from "@/lib/product-config";
 
-const BUY_API=
-  "https://api.onlypi.me/server/mw/api/buy-product";
+const MW_API = process.env.NEXT_PUBLIC_MW_API;
 
-const GET_USER_API=
-  "https://api.onlypi.me/server/mw/api/get-user";
+const BUY_API = `${MW_API}/buy-product`;
+
+const GET_USER_API = `${MW_API}/get-user`;
 
 export function BuyNowButton({
   product,
