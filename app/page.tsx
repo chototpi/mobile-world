@@ -474,7 +474,7 @@ const addToCart = (
             <h2 className="max-w-md px-2 text-2xl font-black leading-[1.08] tracking-tight sm:text-4xl">
               Make this season <span className="text-amber-300">brighter.</span>
             </h2>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-emerald-50/85">
+            <p className="mt-2 px-2 max-w-sm text-sm leading-relaxed text-emerald-50/85">
               Discover technology for the moments that matter. Find your next favorite device at Mobile World.
             </p>
             <a href="#products" className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-200">
