@@ -47,9 +47,8 @@ class PiService {
   }
 
   private onIncompletePaymentFound = async (payment: any) => {
-    // Do not send incomplete payments to the retired App Studio backend.
-    // A payment not completed through the MW backend must be reconciled there
-    // before it can be treated as a paid Mobile World order.
+    // Incomplete payments must be reconciled by the Mobile World backend
+    // before they can be treated as paid orders.
     console.warn("[PiService] Incomplete Pi payment requires reconciliation:", {
       paymentId: payment?.identifier,
       status: payment?.status,

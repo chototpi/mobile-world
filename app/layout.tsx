@@ -8,9 +8,8 @@ import { Analytics } from "@vercel/analytics/next"
 import Eruda from "@/components/eruda";
 
 export const metadata: Metadata = {
-  title: "Made with App Studio",
+  title: "Mobile World",
   description: "Pi Network app",
-    generator: 'v0.app'
 };
 
 export default function RootLayout({
