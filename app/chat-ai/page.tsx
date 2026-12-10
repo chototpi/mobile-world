@@ -177,7 +177,7 @@ export default function ChatAIPage() {
               <ArrowLeft className="w-5 h-5" />
             </Button>
           </Link>
-          <h1 className="text-xl font-bold">ChatAI Assistant</h1>
+          <h1 className="text-xl font-bold">Mobile World Assistant</h1>
         </div>
       </header>
 
