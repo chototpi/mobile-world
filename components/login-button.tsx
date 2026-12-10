@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   UserRound, LogOut, Loader2, ShieldCheck, Wallet, Store,
-  ArrowRight, ShoppingBag, ChevronDown,
+  ArrowRight, ShoppingBag, ChevronDown, Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -60,12 +60,12 @@ export function LoginButton() {
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-gray-900">{username}</p>
-              <p className="text-xs text-gray-500">Connected with Pi Network</p>
+              <p className="text-xs text-gray-500">Your Pi Username</p>
             </div>
           </div>
-          <DropdownMenuSeparator />
+          <DropdownMenuSeparator />        
           <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
-            <Link href="/account"><UserRound className="mr-2 h-4 w-4" />Account</Link>
+            <Link href="/settings"><UserRound className="mr-2 h-4 w-4"/>Account info</Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
             <Link href="/orders"><ShoppingBag className="mr-2 h-4 w-4" />Orders</Link>

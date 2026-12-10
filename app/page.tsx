@@ -386,20 +386,7 @@ const addToCart = (
 
                 </Link>
 
-              </Button>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="flex-shrink-0"
-                asChild
-              >
-
-                <Link href="/settings">
-                  <Settings className="w-5 h-5"/>
-                </Link>
-
-              </Button>
+              </Button>              
 
               <LoginButton/>
 
