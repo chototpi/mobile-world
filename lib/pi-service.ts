@@ -4,7 +4,7 @@ import { PI_NETWORK_CONFIG } from "@/lib/system-config";
 
 export interface PiUser { uid: string; username: string; }
 export interface PiLoginResult { success: boolean; accessToken?: string; user?: PiUser; error?: string; }
-export interface PiVerifyResult { success: boolean; user?: PiUser; error?: string; }
+export interface PiVerifyResult { success: boolean; user?: PiUser; error?: string; statusCode?: number; }
 
 let sdkLoadPromise: Promise<void> | null = null;
 let initPromise: Promise<void> | null = null;
@@ -106,14 +106,64 @@ class PiService {
       });
       const data = await response.json();
       if (!response.ok || !data.success || !data.user?.username || !data.user?.uid) {
-        return { success: false, error: data.error || "Server rejected Pi access token" };
+        return {
+          success: false,
+          error: data.error || "Server rejected Pi access token",
+          statusCode: response.status,
+        };
       }
       this.user = { uid: data.user.uid, username: data.user.username };
-      return { success: true, user: this.user };
+      return { success: true, user: this.user, statusCode: response.status };
     } catch (error) {
       console.error("[PiService] Backend verification error:", error);
       return { success: false, error: error instanceof Error ? error.message : "Verification failed" };
     }
+  }
+
+
+  /**
+   * Verify the saved Pi token before a sensitive action. If Pi explicitly
+   * rejects it with 401/403, authenticate again in Pi Browser and persist
+   * the newly verified token before returning it to the caller.
+   */
+  async getValidAccessToken(): Promise<string> {
+    if (typeof window === "undefined") throw new Error("Pi authentication is only available in the browser");
+
+    const savedToken = localStorage.getItem("accessToken");
+    const savedUid = localStorage.getItem("uid");
+    if (!savedToken || !savedUid) throw new Error("Please sign in with Pi before paying.");
+
+    const current = await this.verifyWithBackend(savedToken);
+    if (current.success && current.user) {
+      if (current.user.uid !== savedUid) throw new Error("The signed-in Pi account does not match this session. Please sign in again.");
+      return savedToken;
+    }
+
+    // Only refresh on an explicit expired/invalid-token response. Network or
+    // server errors should not trigger an unexpected Pi authentication popup.
+    if (current.statusCode !== 401 && current.statusCode !== 403) {
+      throw new Error(current.error || "Could not verify your Pi login. Please try again.");
+    }
+
+    console.warn("[PiService] Saved accessToken expired/rejected. Re-authenticating before payment.");
+    const login = await this.login();
+    if (!login.success || !login.accessToken || !login.user) {
+      throw new Error(login.error || "Pi re-authentication failed. Payment was not started.");
+    }
+
+    const refreshed = await this.verifyWithBackend(login.accessToken);
+    if (!refreshed.success || !refreshed.user) {
+      throw new Error(refreshed.error || "Pi rejected the refreshed access token. Payment was not started.");
+    }
+    if (refreshed.user.uid !== savedUid || refreshed.user.uid !== login.user.uid) {
+      throw new Error("The authenticated Pi account changed. Please check your account before paying.");
+    }
+
+    localStorage.setItem("accessToken", login.accessToken);
+    localStorage.setItem("uid", refreshed.user.uid);
+    localStorage.setItem("pi_username", refreshed.user.username);
+    this.user = refreshed.user;
+    return login.accessToken;
   }
 
   async init(): Promise<void> { await this.ensureInitialized(); }
