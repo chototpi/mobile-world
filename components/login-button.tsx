@@ -89,13 +89,13 @@ export function LoginButton() {
     <>
       <Button
         onClick={() => setLoginOpen(true)}
-        variant="default"
+        variant={hasError ? "destructive" : "default"}
         size="sm"
-        className="flex items-center gap-2 rounded-full bg-blue-600 px-4 text-white shadow-sm transition-colors hover:bg-blue-700"
+        className={hasError ? "flex items-center gap-2" : "flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white"}
       >
-        <UserRound className="h-4 w-4" />
-        <span className="hidden sm:inline">Login with Pi</span>
-        <span className="sm:hidden">Login</span>
+        <UserRound className="w-4 h-4" />
+        <span className="hidden sm:inline">{hasError ? "Retry Login" : "Login with Pi"}</span>
+        <span className="sm:hidden">{hasError ? "Retry" : "Login"}</span>
       </Button>
 
       <Dialog open={loginOpen} onOpenChange={(open) => !isLoading && setLoginOpen(open)}>
