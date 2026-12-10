@@ -400,7 +400,7 @@ const addToCart = (
           {/* Search */}
           {isSearchOpen&&(
 
-            <div className="mb-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div className="mb-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
 
               <Search className="w-4 h-4 text-gray-500 flex-shrink-0"/>
 
@@ -460,7 +460,7 @@ const addToCart = (
 
       {/* Seasonal hero and shopping benefits */}
       <main className="flex-1 px-3 pb-4 pt-4">
-        <section className="relative mb-5 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#12372d] via-[#174638] to-[#0d2923] px-5 py-6 text-white shadow-lg sm:px-8 sm:py-8">
+        <section className="relative mb-3 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#12372d] via-[#174638] to-[#0d2923] px-4 py-4 text-white shadow-lg sm:px-8 sm:py-8">
           <div className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-amber-100/15" />
           <div className="pointer-events-none absolute -right-1 -top-1 h-28 w-28 rounded-full border border-amber-100/10" />
           <div className="pointer-events-none absolute bottom-0 right-8 text-amber-100/10">
@@ -489,7 +489,7 @@ const addToCart = (
           </div>
         </section>
 
-        <section className="mb-6 grid grid-cols-3 gap-2">
+        <section className="mb-3 grid grid-cols-3 gap-2">
           <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-100 bg-white px-2 py-3 text-center shadow-sm">
             <Truck className="h-5 w-5 text-emerald-700" />
             <span className="text-[10px] font-semibold leading-tight text-slate-600">Shopping made easy</span>
