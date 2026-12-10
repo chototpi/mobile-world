@@ -343,7 +343,7 @@ const addToCart = (
               Mobile World
             </h1>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
 
               <Button
                 variant="ghost"
@@ -362,31 +362,7 @@ const addToCart = (
                   :<Search className="w-5 h-5"/>
                 }
 
-              </Button>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="relative flex-shrink-0"
-                asChild
-              >
-
-                <Link href="/cart">
-
-                  <ShoppingCart className="w-5 h-5"/>
-
-                  {cartCount>0&&(
-
-                    <Badge className="absolute -top-1 -right-1 h-3.5 min-w-3.5 px-1 flex items-center justify-center text-[10px] leading-none">
-
-                      {cartCount}
-
-                    </Badge>
-                  )}
-
-                </Link>
-
-              </Button>              
+              </Button>                   
 
               <LoginButton/>
 
