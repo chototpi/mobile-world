@@ -46,14 +46,11 @@ export function LoginButton() {
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className="flex max-w-[190px] items-center gap-2 rounded-full border-blue-200 bg-blue-50 px-3 hover:bg-blue-100">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-              <UserRound className="h-4 w-4" />
-            </span>
-            <span className="truncate text-sm font-semibold text-blue-700">
+          <Button variant="outline" size="sm" className="flex items-center gap-2 bg-blue-50 border-blue-200 hover:bg-blue-100">
+            <UserRound className="w-4 h-4 text-blue-600" />
+            <span className="text-sm font-medium text-blue-600 truncate max-w-32">
               {username.length > 13 ? `${username.slice(0, 4)}...${username.slice(-4)}` : username}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 text-blue-600" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60 rounded-xl p-2">
