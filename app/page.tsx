@@ -460,7 +460,7 @@ const addToCart = (
 
       {/* Seasonal hero and shopping benefits */}
       <main className="flex-1 px-2 pb-3 pt-3">
-        <section className="relative mb-3 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#12372d] via-[#174638] to-[#0d2923] px-4 py-4 text-white shadow-lg sm:px-8 sm:py-8">
+        <section className="relative mb-4 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#12372d] via-[#174638] to-[#0d2923] px-4 py-4 text-white shadow-lg sm:px-8 sm:py-8">
           <div className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-amber-100/15" />
           <div className="pointer-events-none absolute -right-1 -top-1 h-28 w-28 rounded-full border border-amber-100/10" />
           <div className="pointer-events-none absolute bottom-0 right-8 text-amber-100/10">
