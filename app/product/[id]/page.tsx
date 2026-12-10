@@ -265,6 +265,10 @@ export default function ProductPage(){
               Stock: {product.stockQuantity}
             </Badge>
 
+            <Badge variant="outline">
+              Test Product
+            </Badge>
+
           </div>
 
           <div>
