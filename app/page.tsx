@@ -471,7 +471,7 @@ const addToCart = (
               <Snowflake className="h-3.5 w-3.5" />
               Christmas collection
             </div>
-            <h2 className="max-w-md text-2xl font-black leading-[1.08] tracking-tight sm:text-4xl">
+            <h2 className="max-w-md px-2 text-2xl font-black leading-[1.08] tracking-tight sm:text-4xl">
               Make this season <span className="text-amber-300">brighter.</span>
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-emerald-50/85">
