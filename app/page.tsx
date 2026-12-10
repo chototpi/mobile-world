@@ -6,10 +6,15 @@ import {
 } from "react";
 
 import {
-  ShoppingCart,
   Search,
   X,
-  Settings
+  Snowflake,
+  Gift,
+  Sparkles,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  ArrowRight
 } from "lucide-react";
 
 import { Button }
@@ -20,9 +25,6 @@ from "@/components/ui/input";
 
 import { Card }
 from "@/components/ui/card";
-
-import { Badge }
-from "@/components/ui/badge";
 
 import Link from "next/link";
 
@@ -330,18 +332,43 @@ const addToCart = (
 };
 
   return(
-    <div className="min-h-screen bg-background pb-20 flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f7f8f6] pb-20">
+
+      {/* Christmas season announcement */}
+      <div className="relative overflow-hidden bg-[#102c25] px-4 py-2 text-center text-xs font-medium tracking-wide text-amber-100">
+        <div className="pointer-events-none absolute -left-2 top-0 opacity-25">
+          <Snowflake className="h-8 w-8" />
+        </div>
+        <div className="pointer-events-none absolute -right-2 -top-1 opacity-25">
+          <Snowflake className="h-9 w-9" />
+        </div>
+        <span className="inline-flex items-center justify-center gap-2">
+          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+          Season of giving · Discover something special
+          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+        </span>
+      </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white border-b">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
 
         <div className="px-3 py-3">
 
-          <div className="flex items-center justify-between gap-1 mb-1">
+          <div className="mb-1 flex items-center justify-between gap-1">
 
-            <h1 className="text-xl font-bold text-blue-600">
-              Mobile World
-            </h1>
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-amber-200 shadow-sm">
+                <Gift className="h-5 w-5" />
+              </div>
+              <div>
+                <h1 className="text-lg font-extrabold leading-tight tracking-tight text-slate-900">
+                  Mobile <span className="text-emerald-700">World</span>
+                </h1>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  Your world of technology
+                </p>
+              </div>
+            </div>
 
             <div className="flex items-center gap-2">
 
@@ -373,7 +400,7 @@ const addToCart = (
           {/* Search */}
           {isSearchOpen&&(
 
-            <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-2 mb-2">
+            <div className="mb-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
 
               <Search className="w-4 h-4 text-gray-500 flex-shrink-0"/>
 
@@ -386,7 +413,7 @@ const addToCart = (
                     e.target.value
                   )
                 }
-                className="bg-transparent border-0 focus-visible:ring-0 placeholder:text-gray-500"
+                className="border-0 bg-transparent shadow-none focus-visible:ring-0 placeholder:text-slate-400"
                 autoFocus
               />
 
@@ -416,7 +443,7 @@ const addToCart = (
                       category
                     )
                   }
-                  className="whitespace-nowrap"
+                  className={`whitespace-nowrap rounded-full px-4 ${selectedCategory === category ? "bg-emerald-800 text-white hover:bg-emerald-900" : "border-slate-200 text-slate-600 hover:border-emerald-700 hover:text-emerald-800"}`}
                 >
 
                   {category}
@@ -431,8 +458,60 @@ const addToCart = (
 
       </header>
 
-      {/* Products */}
-      <main className="px-3 py-3 flex-1">
+      {/* Seasonal hero and shopping benefits */}
+      <main className="flex-1 px-3 pb-4 pt-4">
+        <section className="relative mb-5 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#12372d] via-[#174638] to-[#0d2923] px-5 py-6 text-white shadow-lg sm:px-8 sm:py-8">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full border border-amber-100/15" />
+          <div className="pointer-events-none absolute -right-1 -top-1 h-28 w-28 rounded-full border border-amber-100/10" />
+          <div className="pointer-events-none absolute bottom-0 right-8 text-amber-100/10">
+            <Gift className="h-36 w-36" strokeWidth={1} />
+          </div>
+          <div className="relative z-10 max-w-xl">
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200/30 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-200">
+              <Snowflake className="h-3.5 w-3.5" />
+              Christmas collection
+            </div>
+            <h2 className="max-w-md text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl">
+              Make this season <span className="text-amber-300">brighter.</span>
+            </h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-emerald-50/85">
+              Discover technology for the moments that matter. Find your next favorite device at Mobile World.
+            </p>
+            <a href="#products" className="mt-5 inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-200">
+              Explore products <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="pointer-events-none absolute right-5 top-5 hidden text-amber-200/70 sm:block">
+            <Snowflake className="h-7 w-7" />
+          </div>
+          <div className="pointer-events-none absolute bottom-5 right-28 hidden text-white/25 sm:block">
+            <Snowflake className="h-5 w-5" />
+          </div>
+        </section>
+
+        <section className="mb-6 grid grid-cols-3 gap-2">
+          <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-100 bg-white px-2 py-3 text-center shadow-sm">
+            <Truck className="h-5 w-5 text-emerald-700" />
+            <span className="text-[10px] font-semibold leading-tight text-slate-600">Shopping made easy</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-100 bg-white px-2 py-3 text-center shadow-sm">
+            <ShieldCheck className="h-5 w-5 text-emerald-700" />
+            <span className="text-[10px] font-semibold leading-tight text-slate-600">Secure experience</span>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-100 bg-white px-2 py-3 text-center shadow-sm">
+            <Headphones className="h-5 w-5 text-emerald-700" />
+            <span className="text-[10px] font-semibold leading-tight text-slate-600">Here to help</span>
+          </div>
+        </section>
+
+        <section id="products" className="scroll-mt-36">
+          <div className="mb-3 flex items-end justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-700">The collection</p>
+              <h2 className="text-xl font-extrabold tracking-tight text-slate-900">Explore products</h2>
+            </div>
+            <span className="pb-0.5 text-xs font-medium text-slate-400">{filteredProducts.length} items</span>
+          </div>
 
         {loading?(
           
@@ -459,9 +538,9 @@ const addToCart = (
                   href={`/product/${product.id}`}
                 >
 
-                  <Card className="p-0 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col">
+                  <Card className="h-full cursor-pointer overflow-hidden rounded-2xl border-slate-100 bg-white p-0 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg flex flex-col">
 
-                    <div className="aspect-[6/5] bg-gray-100 relative overflow-hidden">
+                    <div className="relative aspect-[6/5] overflow-hidden bg-slate-50">
 
                       <img
                         src={product.image}
@@ -497,7 +576,7 @@ const addToCart = (
 
                       <div className="mt-2">
 
-                        <p className="font-bold text-blue-600">
+                        <p className="font-extrabold text-emerald-800">
                           Π {Number(product.price).toFixed(4)}
                         </p>
                       
@@ -513,7 +592,7 @@ const addToCart = (
 
           </div>
         )}
-
+        </section>
       </main>
       <BottomNavigation/>
 
