@@ -178,31 +178,36 @@ const handlePiPayment = async () => {
     return;
   }
 
-  const uid =
-    localStorage.getItem("uid");
-
-  const username =
-    localStorage.getItem("pi_username");
-
-  if (!uid || !username) {
-    alert("User not logged in");
-    return;
-  }
-
-  const totalAmount =
-    Number(total.toFixed(4));
-
-  if (
-    !Number.isFinite(totalAmount) ||
-    totalAmount <= 0
-  ) {
-    alert("Invalid payment amount");
+  const uid = localStorage.getItem("uid");
+  const username = localStorage.getItem("pi_username");
+  const accessToken = localStorage.getItem("accessToken");
+  if (!uid || !username || !accessToken) {
+    alert("Please sign in with Pi again before paying.");
     return;
   }
 
   setIsProcessing(true);
 
   try {
+    // Ask our backend to verify the Pi identity, catalog prices and cart total.
+    const prepareResponse = await fetch(`${MW_API}/payment/prepare`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        accessToken,
+        items: cart.map((item) => ({
+          productId: item.productId || item.id,
+          quantity: Number(item.quantity),
+        })),
+      }),
+    });
+    const prepared = await prepareResponse.json();
+    if (!prepareResponse.ok || !prepared.success) {
+      throw new Error(prepared.error || "Could not prepare Pi payment");
+    }
+
+    const totalAmount = Number(prepared.amount);
+    const intentId = String(prepared.intentId);
 
     // ================================================
     // PAYMENT METADATA
@@ -213,36 +218,12 @@ const handlePiPayment = async () => {
     // ================================================
 
     const metadata = {
-
       type: "mobile_world_purchase",
-
-      uid,
-
-      username,
-
-      items: cart.map((item) => ({
-        productId:
-          item.productId || item.id,
-
-        name:
-          item.name,
-
-        quantity:
-          Number(item.quantity),
-
-        price:
-          Number(item.price),
-      })),
-
-      itemCount:
-        cart.reduce(
-          (sum, item) =>
-            sum + Number(item.quantity),
-          0
-        ),
-
-      amount:
-        totalAmount,
+      intentId,
+      uid: prepared.uid,
+      username: prepared.username,
+      items: prepared.items,
+      amount: totalAmount,
     };
 
 
@@ -259,7 +240,8 @@ const handlePiPayment = async () => {
         `Mobile World purchase - ${cart.length} item(s)`,
 
       metadata,
-
+      accessToken,
+      intentId,
 
       // ==============================================
       // SUCCESS
@@ -281,72 +263,7 @@ const handlePiPayment = async () => {
             );
 
 
-            // ==========================================
-            // SAVE ORDERS
-            // ==========================================
-
-            for (const item of cart) {
-
-              const response =
-                await fetch(
-                  `${MW_API}/buy-product`,
-                  {
-                    method: "POST",
-
-                    headers: {
-                      "Content-Type":
-                        "application/json",
-                    },
-
-                    body: JSON.stringify({
-
-                      uid,
-
-                      username,
-
-                      product_id:
-                        item.productId ||
-                        item.id,
-
-                      product_name:
-                        item.name,
-
-                      amount:
-                        Number(item.price) *
-                        Number(item.quantity),
-                        quantity:
-                        Number(item.quantity),
-
-                      payment_method:
-                        "pi",
-
-                      payment_id:
-                        result.paymentId,
-
-                      txid:
-                        result.txid,
-                    }),
-                  }
-                );
-
-
-              const data =
-                await response.json();
-
-
-              if (
-                !response.ok ||
-                !data.success
-              ) {
-
-                throw new Error(
-                  data.error ||
-                  `Failed to save order: ${item.name}`
-                );
-
-              }
-
-            }
+            // Backend has already verified Pi completion and recorded all order rows.
 
 
             // ==========================================
@@ -386,24 +303,9 @@ const handlePiPayment = async () => {
             );
 
           } catch (error) {
-
-            console.error(
-              "[CHECKOUT] Payment completed but order save failed:",
-              error
-            );
-
-            const params =
-              new URLSearchParams({
-                transaction: result.txid,
-                paymentId: result.paymentId,
-                amount: totalAmount.toFixed(4),
-                items: String(cart.length),
-              });
-
-            router.push(
-              `/purchase-success?${params.toString()}`
-            );
-
+            console.error("[CHECKOUT] Post-payment handling error:", error);
+            setIsProcessing(false);
+            alert(error instanceof Error ? error.message : "Payment confirmation needs attention. Please contact support with your payment ID.");
           }
 
         },

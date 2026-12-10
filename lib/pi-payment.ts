@@ -27,8 +27,7 @@ import { piService } from "@/lib/pi-service";
 // CONFIG
 // =====================================================
 
-const PI_BACKEND_URL =
-  "https://pi-backend-zeta.vercel.app";
+const MW_API = process.env.NEXT_PUBLIC_MW_API;
 
 
 // =====================================================
@@ -55,10 +54,10 @@ export interface PiPayment {
 
 export interface PaymentOptions {
   amount: number;
-
   memo: string;
-
   metadata: PaymentMetadata;
+  accessToken: string;
+  intentId: string;
 
   onComplete?: (
     result: PaymentCompleteResult
@@ -198,6 +197,9 @@ async function readResponse(
 
 
 // =====================================================
+// Current SDK callback context. Pi SDK callbacks are created per payment.
+let activePaymentOptions: PaymentOptions | null = null;
+
 // APPROVE PAYMENT
 // =====================================================
 async function approvePayment(
@@ -212,16 +214,18 @@ async function approvePayment(
 
   const response =
     await fetch(
-      `${PI_BACKEND_URL}/pi/payments/${encodeURIComponent(
-        paymentId
-      )}/approve`,
+      `${MW_API}/payment/approve`,
       {
         method: "POST",
 
         headers: {
-          "Content-Type":
-            "application/json",
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({
+          paymentId,
+          intentId: activePaymentOptions?.intentId,
+          accessToken: activePaymentOptions?.accessToken,
+        }),
       }
     );
 
@@ -279,9 +283,7 @@ async function completePayment(
 
   const response =
     await fetch(
-      `${PI_BACKEND_URL}/pi/payments/${encodeURIComponent(
-        paymentId
-      )}/complete`,
+      `${MW_API}/payment/complete`,
       {
         method: "POST",
 
@@ -291,7 +293,9 @@ async function completePayment(
         },
 
         body: JSON.stringify({
+          paymentId,
           txid,
+          accessToken: activePaymentOptions?.accessToken,
         }),
       }
     );
@@ -351,6 +355,8 @@ function createPaymentCallbacks(
   // ---------------------------------------------------
   // APPROVAL
   // ---------------------------------------------------
+
+  activePaymentOptions = options;
 
   const onReadyForServerApproval =
     (
@@ -535,6 +541,10 @@ export async function pay(
 
     }
 
+
+    if (!options.accessToken || !options.intentId) {
+      throw new Error("Missing authenticated payment intent");
+    }
 
     if (!options.memo?.trim()) {
 

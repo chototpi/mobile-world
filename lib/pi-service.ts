@@ -6,7 +6,6 @@ export interface PiUser { uid: string; username: string; }
 export interface PiLoginResult { success: boolean; accessToken?: string; user?: PiUser; error?: string; }
 export interface PiVerifyResult { success: boolean; user?: PiUser; error?: string; }
 
-const PI_BACKEND_URL = "https://pi-backend-zeta.vercel.app";
 let sdkLoadPromise: Promise<void> | null = null;
 let initPromise: Promise<void> | null = null;
 
@@ -48,24 +47,13 @@ class PiService {
   }
 
   private onIncompletePaymentFound = async (payment: any) => {
-    try {
-      const paymentId = payment?.identifier;
-      if (!paymentId) return;
-      const txid = payment?.transaction?.txid || null;
-      const response = await fetch(`${PI_BACKEND_URL}/pi/payments/incomplete`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ paymentId, txid }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.success) {
-        console.error("[PiService] Failed to resolve incomplete payment:", data);
-      } else {
-        console.log("[PiService] Incomplete payment response:", data);
-      }
-    } catch (error) {
-      console.error("[PiService] Incomplete payment error:", error);
-    }
+    // Do not send incomplete payments to the retired App Studio backend.
+    // A payment not completed through the MW backend must be reconciled there
+    // before it can be treated as a paid Mobile World order.
+    console.warn("[PiService] Incomplete Pi payment requires reconciliation:", {
+      paymentId: payment?.identifier,
+      status: payment?.status,
+    });
   };
 
   // Pi Browser: keep the existing payments scope and incomplete-payment handler.

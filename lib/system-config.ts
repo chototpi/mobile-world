@@ -2,8 +2,8 @@ export const PI_NETWORK_CONFIG = {
   SDK_URL: "https://sdk.minepi.com/pi-sdk.js",
   SDK_LITE_URL: "https://pi-apps.github.io/pi-sdk-lite/build/production/sdklite.js",
   SANDBOX: false,
-  CLIENT_ID: "hrd-hWz1C9W9oeC7nVP7c0IvXs8NKj09Vw4VVXbgI7s",
-  REDIRECT_URI: "https://mobileworld.onlypi.me.app/callback",
+  CLIENT_ID: "FfeMR82bJTYSIyOdDFdmYaKcRv2uQef9gECIy3FvOwU",
+  REDIRECT_URI: "https://mw-alpha.vercel.app/callback",
 } as const;
 
 export const BACKEND_URLS = {
