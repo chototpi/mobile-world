@@ -365,7 +365,7 @@ const addToCart = (
                   Mobile <span className="text-emerald-700">World</span>
                 </h1>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
-                  Your world of technology
+                  World of technology
                 </p>
               </div>
             </div>
