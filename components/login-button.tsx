@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   UserRound, LogOut, Loader2, ShieldCheck, Wallet, Store,
-  ArrowRight, ShoppingBag, ChevronDown, Settings,
+  ArrowRight, ShoppingBag, ChevronDown, Settings, Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,6 +72,9 @@ export function LoginButton() {
           </DropdownMenuItem>
           <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
             <Link href="/partner"><Store className="mr-2 h-4 w-4" />Merchant</Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild className="cursor-pointer rounded-lg py-2.5">
+            <Link href="/donate"><Heart className="mr-2 h-4 w-4 text-rose-500" />Donate</Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout} className="cursor-pointer rounded-lg py-2.5 text-red-600 focus:text-red-600">
