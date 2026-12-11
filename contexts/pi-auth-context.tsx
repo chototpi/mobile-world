@@ -13,6 +13,7 @@ interface PiAuthContextType {
   accessToken: string | null;
   reinitialize: () => Promise<void>;
   completeOAuthLogin: (accessToken: string) => Promise<void>;
+  refreshPaymentAuth: () => Promise<string>;
   logout: () => void;
 }
 
@@ -55,6 +56,14 @@ export function PiAuthProvider({ children }: { children: ReactNode }) {
       setIsInitializing(false);
     }
   }, [saveLogin]);
+
+  const refreshPaymentAuth = useCallback(async (): Promise<string> => {
+    const expectedUid = uid || localStorage.getItem("uid");
+    if (!expectedUid) throw new Error("Please sign in with Pi before paying.");
+    const result = await piService.authenticateForPayment(expectedUid);
+    saveLogin(result.user.username, result.user.uid, result.accessToken);
+    return result.accessToken;
+  }, [uid, saveLogin]);
 
   const reinitialize = useCallback(async () => {
     setIsInitializing(true);
@@ -115,7 +124,7 @@ export function PiAuthProvider({ children }: { children: ReactNode }) {
   return (
     <PiAuthContext.Provider value={{
       isAuthenticated, isInitializing, authMessage, hasError,
-      username, uid, accessToken, reinitialize, completeOAuthLogin, logout,
+      username, uid, accessToken, reinitialize, completeOAuthLogin, refreshPaymentAuth, logout,
     }}>
       {children}
     </PiAuthContext.Provider>
