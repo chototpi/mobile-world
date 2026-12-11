@@ -10,7 +10,7 @@ import { piService } from "@/lib/pi-service";
 type PaymentState = "idle" | "processing" | "success" | "error";
 
 export default function DonatePage() {
-  const { isAuthenticated, username } = usePiAuth();
+  const { isAuthenticated, username, uid, refreshPaymentAuth } = usePiAuth();
   const [amount, setAmount] = useState("1");
   const [state, setState] = useState<PaymentState>("idle");
   const [message, setMessage] = useState("");
@@ -34,6 +34,7 @@ export default function DonatePage() {
     setTxid("");
 
     try {
+      const accessToken = await refreshPaymentAuth();
       await piService.init();
       const piSdk = typeof window !== "undefined" ? (window as any).Pi : null;
       if (!piSdk || typeof piSdk.createPayment !== "function") {
@@ -44,7 +45,7 @@ export default function DonatePage() {
         {
           amount: value,
           memo: "Donation to Mobile World",
-          metadata: { type: "mobile_world_donation", app: "Mobile World", username: username || "Pi Pioneer" },
+          metadata: { type: "mobile_world_donation", app: "Mobile World", uid: uid || "", username: username || "Pi Pioneer" },
         },
         {
           onReadyForServerApproval: async (paymentId: string) => {
