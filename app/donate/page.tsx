@@ -34,7 +34,7 @@ export default function DonatePage() {
     setTxid("");
 
     try {
-      const accessToken = await refreshPaymentAuth();
+      await refreshPaymentAuth();
       await piService.init();
       const piSdk = typeof window !== "undefined" ? (window as any).Pi : null;
       if (!piSdk || typeof piSdk.createPayment !== "function") {
