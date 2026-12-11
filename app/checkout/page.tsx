@@ -27,7 +27,7 @@ import {
   type PaymentCompleteResult
 } from "@/lib/pi-payment";
 
-import { piService } from "@/lib/pi-service";
+import { usePiAuth } from "@/contexts/pi-auth-context";
 
 import {
   Alert,
@@ -49,6 +49,7 @@ export default function CheckoutPage(){
 
   const router=
     useRouter();
+  const { refreshPaymentAuth } = usePiAuth();
 
   const [cart,setCart]=
     useState<CartItem[]>([]);
@@ -182,7 +183,7 @@ const handlePiPayment = async () => {
 
   const uid = localStorage.getItem("uid");
   const username = localStorage.getItem("pi_username");
-  if (!uid || !username || !localStorage.getItem("accessToken")) {
+  if (!uid || !username) {
     alert("Please sign in with Pi again before paying.");
     return;
   }
@@ -190,9 +191,9 @@ const handlePiPayment = async () => {
   setIsProcessing(true);
 
   try {
-    // Validate the saved token before creating a payment. If Pi returns
-    // 401/403, PiService re-authenticates and saves the new token first.
-    const accessToken = await piService.getValidAccessToken();
+    // Always re-authenticate in Pi Browser to obtain a fresh token with
+    // the payments scope before preparing or creating the payment.
+    const accessToken = await refreshPaymentAuth();
 
     // Ask our backend to verify the Pi identity, catalog prices and cart total.
     const prepareResponse = await fetch(`${MW_API}/payment/prepare`, {
