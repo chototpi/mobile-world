@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect,useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 import Link from "next/link";
 
@@ -71,6 +71,29 @@ export default function AccountPage(){
 
   const MW_API = process.env.NEXT_PUBLIC_MW_API;
 
+  const loadBalance = useCallback(async () => {
+    try {
+      if (!displayUsername || !MW_API) return;
+
+      const response = await fetch(
+        `${MW_API}/get-balance?username=${encodeURIComponent(displayUsername)}`
+      );
+
+      if (!response.ok) {
+        throw new Error(`Get balance failed: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data.success) {
+        setBalance(Number(data.balance || 0));
+      }
+
+    } catch (err) {
+      console.error("Load balance error:", err);
+    }
+  }, [displayUsername, MW_API]);
+
   // load existing wallet
   useEffect(()=>{
 
@@ -104,37 +127,6 @@ export default function AccountPage(){
       }finally{
 
         setLoading(false);
-      }
-    }
-
-    async function loadBalance(){
-
-      try{
-
-        if(
-          !displayUsername
-        ) return;
-
-        const response =
-          await fetch(
-            `${MW_API}/get-balance?username=${displayUsername}`
-          );
-
-        const data =
-          await response.json();
-
-        if(data.success){
-
-          setBalance(
-            Number(
-              data.balance||0
-            )
-          );
-        }
-
-      }catch(err){
-
-        console.error(err);
       }
     }
 
@@ -173,9 +165,10 @@ export default function AccountPage(){
     loadBalance();
     loadOrders();
 
-  },[
-    displayUsername
-  ]);
+    }, [
+      displayUsername,
+      loadBalance
+    ]);
 
   // create wallet
   async function handleCreateWallet() {
